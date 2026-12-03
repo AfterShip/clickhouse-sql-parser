@@ -613,6 +613,27 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.OnCluster, fn) {
 			return false
 		}
+	case *UpdateStmt:
+		if !Walk(n.Table, fn) {
+			return false
+		}
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
+		for _, assignment := range n.Assignments {
+			if !Walk(assignment, fn) {
+				return false
+			}
+		}
+		if !Walk(n.InPartition, fn) {
+			return false
+		}
+		if !Walk(n.WhereExpr, fn) {
+			return false
+		}
+		if !Walk(n.Settings, fn) {
+			return false
+		}
 	case *DeleteClause:
 		if !Walk(n.Table, fn) {
 			return false
