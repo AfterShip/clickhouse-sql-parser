@@ -1,0 +1,632 @@
+[
+  {
+    "ExplainPos": 0,
+    "Type": "",
+    "Statement": {
+      "SelectPos": 8,
+      "StatementEnd": 16,
+      "With": null,
+      "Top": null,
+      "HasDistinct": false,
+      "DistinctOn": null,
+      "SelectItems": [
+        {
+          "Expr": {
+            "NumPos": 15,
+            "NumEnd": 16,
+            "Literal": "1",
+            "Base": 10
+          },
+          "Modifiers": [],
+          "Alias": null
+        }
+      ],
+      "From": null,
+      "Window": null,
+      "Prewhere": null,
+      "Where": null,
+      "GroupBy": null,
+      "WithTotal": false,
+      "Having": null,
+      "Qualify": null,
+      "OrderBy": null,
+      "LimitBy": null,
+      "Limit": null,
+      "Settings": null,
+      "Format": null,
+      "SetQuantifier": "",
+      "Union": null,
+      "Except": null,
+      "Intersect": null
+    }
+  },
+  {
+    "ExplainPos": 18,
+    "Type": "PLAN",
+    "Statement": {
+      "SelectPos": 31,
+      "StatementEnd": 58,
+      "With": null,
+      "Top": null,
+      "HasDistinct": false,
+      "DistinctOn": null,
+      "SelectItems": [
+        {
+          "Expr": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 38,
+            "NameEnd": 39
+          },
+          "Modifiers": [],
+          "Alias": null
+        }
+      ],
+      "From": {
+        "FromPos": 40,
+        "Expr": {
+          "Table": {
+            "TablePos": 45,
+            "TableEnd": 46,
+            "Alias": null,
+            "Expr": {
+              "Database": null,
+              "Table": {
+                "Name": "t",
+                "QuoteType": 1,
+                "NamePos": 45,
+                "NameEnd": 46
+              }
+            },
+            "HasFinal": false
+          },
+          "StatementEnd": 46,
+          "SampleRatio": null,
+          "HasFinal": false
+        }
+      },
+      "Window": null,
+      "Prewhere": null,
+      "Where": {
+        "WherePos": 47,
+        "Expr": {
+          "LeftExpr": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 53,
+            "NameEnd": 54
+          },
+          "Operation": "\u003e",
+          "RightExpr": {
+            "NumPos": 57,
+            "NumEnd": 58,
+            "Literal": "1",
+            "Base": 10
+          },
+          "HasGlobal": false,
+          "HasNot": false
+        }
+      },
+      "GroupBy": null,
+      "WithTotal": false,
+      "Having": null,
+      "Qualify": null,
+      "OrderBy": null,
+      "LimitBy": null,
+      "Limit": null,
+      "Settings": null,
+      "Format": null,
+      "SetQuantifier": "",
+      "Union": null,
+      "Except": null,
+      "Intersect": null
+    }
+  },
+  {
+    "ExplainPos": 60,
+    "Type": "PLAN",
+    "Options": [
+      {
+        "SettingsPos": 73,
+        "Name": {
+          "Name": "header",
+          "QuoteType": 1,
+          "NamePos": 73,
+          "NameEnd": 79
+        },
+        "Expr": {
+          "NumPos": 82,
+          "NumEnd": 83,
+          "Literal": "1",
+          "Base": 10
+        }
+      },
+      {
+        "SettingsPos": 85,
+        "Name": {
+          "Name": "actions",
+          "QuoteType": 1,
+          "NamePos": 85,
+          "NameEnd": 92
+        },
+        "Expr": {
+          "NumPos": 95,
+          "NumEnd": 96,
+          "Literal": "1",
+          "Base": 10
+        }
+      }
+    ],
+    "Statement": {
+      "SelectPos": 97,
+      "StatementEnd": 105,
+      "With": null,
+      "Top": null,
+      "HasDistinct": false,
+      "DistinctOn": null,
+      "SelectItems": [
+        {
+          "Expr": {
+            "NumPos": 104,
+            "NumEnd": 105,
+            "Literal": "1",
+            "Base": 10
+          },
+          "Modifiers": [],
+          "Alias": null
+        }
+      ],
+      "From": null,
+      "Window": null,
+      "Prewhere": null,
+      "Where": null,
+      "GroupBy": null,
+      "WithTotal": false,
+      "Having": null,
+      "Qualify": null,
+      "OrderBy": null,
+      "LimitBy": null,
+      "Limit": null,
+      "Settings": null,
+      "Format": null,
+      "SetQuantifier": "",
+      "Union": null,
+      "Except": null,
+      "Intersect": null
+    }
+  },
+  {
+    "ExplainPos": 107,
+    "Type": "",
+    "Options": [
+      {
+        "SettingsPos": 115,
+        "Name": {
+          "Name": "actions",
+          "QuoteType": 1,
+          "NamePos": 115,
+          "NameEnd": 122
+        },
+        "Expr": {
+          "NumPos": 125,
+          "NumEnd": 126,
+          "Literal": "1",
+          "Base": 10
+        }
+      }
+    ],
+    "Statement": {
+      "SelectPos": 127,
+      "StatementEnd": 135,
+      "With": null,
+      "Top": null,
+      "HasDistinct": false,
+      "DistinctOn": null,
+      "SelectItems": [
+        {
+          "Expr": {
+            "NumPos": 134,
+            "NumEnd": 135,
+            "Literal": "1",
+            "Base": 10
+          },
+          "Modifiers": [],
+          "Alias": null
+        }
+      ],
+      "From": null,
+      "Window": null,
+      "Prewhere": null,
+      "Where": null,
+      "GroupBy": null,
+      "WithTotal": false,
+      "Having": null,
+      "Qualify": null,
+      "OrderBy": null,
+      "LimitBy": null,
+      "Limit": null,
+      "Settings": null,
+      "Format": null,
+      "SetQuantifier": "",
+      "Union": null,
+      "Except": null,
+      "Intersect": null
+    }
+  },
+  {
+    "ExplainPos": 137,
+    "Type": "QUERY TREE",
+    "Statement": {
+      "SelectPos": 156,
+      "StatementEnd": 164,
+      "With": null,
+      "Top": null,
+      "HasDistinct": false,
+      "DistinctOn": null,
+      "SelectItems": [
+        {
+          "Expr": {
+            "NumPos": 163,
+            "NumEnd": 164,
+            "Literal": "1",
+            "Base": 10
+          },
+          "Modifiers": [],
+          "Alias": null
+        }
+      ],
+      "From": null,
+      "Window": null,
+      "Prewhere": null,
+      "Where": null,
+      "GroupBy": null,
+      "WithTotal": false,
+      "Having": null,
+      "Qualify": null,
+      "OrderBy": null,
+      "LimitBy": null,
+      "Limit": null,
+      "Settings": null,
+      "Format": null,
+      "SetQuantifier": "",
+      "Union": null,
+      "Except": null,
+      "Intersect": null
+    }
+  },
+  {
+    "ExplainPos": 166,
+    "Type": "SYNTAX",
+    "Statement": {
+      "SelectPos": 181,
+      "StatementEnd": 189,
+      "With": null,
+      "Top": null,
+      "HasDistinct": false,
+      "DistinctOn": null,
+      "SelectItems": [
+        {
+          "Expr": {
+            "NumPos": 188,
+            "NumEnd": 189,
+            "Literal": "1",
+            "Base": 10
+          },
+          "Modifiers": [],
+          "Alias": null
+        }
+      ],
+      "From": null,
+      "Window": null,
+      "Prewhere": null,
+      "Where": null,
+      "GroupBy": null,
+      "WithTotal": false,
+      "Having": null,
+      "Qualify": null,
+      "OrderBy": null,
+      "LimitBy": null,
+      "Limit": null,
+      "Settings": null,
+      "Format": null,
+      "SetQuantifier": "",
+      "Union": null,
+      "Except": null,
+      "Intersect": null
+    }
+  },
+  {
+    "ExplainPos": 191,
+    "Type": "AST",
+    "Statement": {
+      "CreatePos": 203,
+      "StatementEnd": 243,
+      "OrReplace": false,
+      "Name": {
+        "Database": null,
+        "Table": {
+          "Name": "t",
+          "QuoteType": 1,
+          "NamePos": 216,
+          "NameEnd": 217
+        }
+      },
+      "IfNotExists": false,
+      "UUID": null,
+      "OnCluster": null,
+      "TableSchema": {
+        "SchemaPos": 218,
+        "SchemaEnd": 226,
+        "Columns": [
+          {
+            "NamePos": 219,
+            "ColumnEnd": 226,
+            "Name": {
+              "Ident": {
+                "Name": "a",
+                "QuoteType": 1,
+                "NamePos": 219,
+                "NameEnd": 220
+              },
+              "DotIdent": null
+            },
+            "Type": {
+              "Name": {
+                "Name": "UInt8",
+                "QuoteType": 1,
+                "NamePos": 221,
+                "NameEnd": 226
+              }
+            },
+            "NotNull": null,
+            "Nullable": null,
+            "DefaultExpr": null,
+            "MaterializedExpr": null,
+            "AliasExpr": null,
+            "Codec": null,
+            "TTL": null,
+            "Comment": null,
+            "CompressionCodec": null
+          }
+        ],
+        "AliasTable": null,
+        "TableFunction": null
+      },
+      "Engine": {
+        "EnginePos": 228,
+        "EngineEnd": 243,
+        "Name": "Memory",
+        "Params": null,
+        "PrimaryKey": null,
+        "PartitionBy": null,
+        "SampleBy": null,
+        "TTL": null,
+        "Settings": null,
+        "OrderBy": null
+      },
+      "SubQuery": null,
+      "TableFunction": null,
+      "HasTemporary": false,
+      "Comment": null
+    }
+  },
+  {
+    "ExplainPos": 245,
+    "Type": "AST",
+    "Statement": {
+      "CheckPos": 257,
+      "Table": {
+        "Database": null,
+        "Table": {
+          "Name": "t",
+          "QuoteType": 1,
+          "NamePos": 269,
+          "NameEnd": 270
+        }
+      },
+      "Partition": null
+    }
+  },
+  {
+    "ExplainPos": 272,
+    "Type": "AST",
+    "Statement": {
+      "ExplainPos": 284,
+      "Type": "",
+      "Statement": {
+        "SelectPos": 292,
+        "StatementEnd": 300,
+        "With": null,
+        "Top": null,
+        "HasDistinct": false,
+        "DistinctOn": null,
+        "SelectItems": [
+          {
+            "Expr": {
+              "NumPos": 299,
+              "NumEnd": 300,
+              "Literal": "1",
+              "Base": 10
+            },
+            "Modifiers": [],
+            "Alias": null
+          }
+        ],
+        "From": null,
+        "Window": null,
+        "Prewhere": null,
+        "Where": null,
+        "GroupBy": null,
+        "WithTotal": false,
+        "Having": null,
+        "Qualify": null,
+        "OrderBy": null,
+        "LimitBy": null,
+        "Limit": null,
+        "Settings": null,
+        "Format": null,
+        "SetQuantifier": "",
+        "Union": null,
+        "Except": null,
+        "Intersect": null
+      }
+    }
+  },
+  {
+    "ExplainPos": 302,
+    "Type": "",
+    "Statement": {
+      "SelectPos": 310,
+      "StatementEnd": 330,
+      "With": {
+        "WithPos": 310,
+        "EndPos": 316,
+        "CTEs": [
+          {
+            "CTEPos": 315,
+            "Expr": {
+              "NumPos": 315,
+              "NumEnd": 316,
+              "Literal": "1",
+              "Base": 10
+            },
+            "Alias": {
+              "Name": "x",
+              "QuoteType": 1,
+              "NamePos": 320,
+              "NameEnd": 321
+            }
+          }
+        ]
+      },
+      "Top": null,
+      "HasDistinct": false,
+      "DistinctOn": null,
+      "SelectItems": [
+        {
+          "Expr": {
+            "Name": "x",
+            "QuoteType": 1,
+            "NamePos": 329,
+            "NameEnd": 330
+          },
+          "Modifiers": [],
+          "Alias": null
+        }
+      ],
+      "From": null,
+      "Window": null,
+      "Prewhere": null,
+      "Where": null,
+      "GroupBy": null,
+      "WithTotal": false,
+      "Having": null,
+      "Qualify": null,
+      "OrderBy": null,
+      "LimitBy": null,
+      "Limit": null,
+      "Settings": null,
+      "Format": null,
+      "SetQuantifier": "",
+      "Union": null,
+      "Except": null,
+      "Intersect": null
+    }
+  },
+  {
+    "ExplainPos": 332,
+    "Type": "",
+    "Statement": {
+      "SelectPos": 340,
+      "StatementEnd": 350,
+      "InnerQuery": {
+        "SelectPos": 341,
+        "StatementEnd": 349,
+        "With": null,
+        "Top": null,
+        "HasDistinct": false,
+        "DistinctOn": null,
+        "SelectItems": [
+          {
+            "Expr": {
+              "NumPos": 348,
+              "NumEnd": 349,
+              "Literal": "1",
+              "Base": 10
+            },
+            "Modifiers": [],
+            "Alias": null
+          }
+        ],
+        "From": null,
+        "Window": null,
+        "Prewhere": null,
+        "Where": null,
+        "GroupBy": null,
+        "WithTotal": false,
+        "Having": null,
+        "Qualify": null,
+        "OrderBy": null,
+        "LimitBy": null,
+        "Limit": null,
+        "Settings": null,
+        "Format": null,
+        "SetQuantifier": "",
+        "Union": null,
+        "Except": null,
+        "Intersect": null
+      },
+      "With": null,
+      "Top": null,
+      "HasDistinct": false,
+      "DistinctOn": null,
+      "SelectItems": null,
+      "From": null,
+      "Window": null,
+      "Prewhere": null,
+      "Where": null,
+      "GroupBy": null,
+      "WithTotal": false,
+      "Having": null,
+      "Qualify": null,
+      "OrderBy": null,
+      "LimitBy": null,
+      "Limit": null,
+      "Settings": null,
+      "Format": null,
+      "SetQuantifier": "",
+      "Union": null,
+      "Except": null,
+      "Intersect": null
+    }
+  },
+  {
+    "ExplainPos": 352,
+    "TypeEnd": 379,
+    "Type": "CURRENT TRANSACTION",
+    "Statement": null
+  },
+  {
+    "ExplainPos": 381,
+    "TypeEnd": 408,
+    "Type": "CURRENT TRANSACTION",
+    "Options": [
+      {
+        "SettingsPos": 409,
+        "Name": {
+          "Name": "header",
+          "QuoteType": 1,
+          "NamePos": 409,
+          "NameEnd": 415
+        },
+        "Expr": {
+          "NumPos": 418,
+          "NumEnd": 419,
+          "Literal": "1",
+          "Base": 10
+        }
+      }
+    ],
+    "Statement": null
+  }
+]

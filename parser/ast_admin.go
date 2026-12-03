@@ -409,9 +409,14 @@ func (c *CheckStmt) Accept(visitor ASTVisitor) error {
 	return visitor.VisitCheckExpr(c)
 }
 
+// ExplainStmt is EXPLAIN [type] [option = value, ...] statement. Type is empty for a plain EXPLAIN, and otherwise one of
+// AST, SYNTAX, PLAN, PIPELINE, ESTIMATE, QUERY TREE or CURRENT TRANSACTION. CURRENT TRANSACTION has no Statement, so
+// TypeEnd, where its keywords end, is what End reports for it.
 type ExplainStmt struct {
 	ExplainPos Pos
+	TypeEnd    Pos `json:",omitempty"`
 	Type       string
+	Options    []*SettingExpr `json:",omitempty"`
 	Statement  Expr
 }
 
@@ -420,14 +425,27 @@ func (e *ExplainStmt) Pos() Pos {
 }
 
 func (e *ExplainStmt) End() Pos {
+	if e.Statement == nil {
+		if len(e.Options) > 0 {
+			return e.Options[len(e.Options)-1].End()
+		}
+		return e.TypeEnd
+	}
 	return e.Statement.End()
 }
 
 func (e *ExplainStmt) Accept(visitor ASTVisitor) error {
 	visitor.Enter(e)
 	defer visitor.Leave(e)
-	if err := e.Statement.Accept(visitor); err != nil {
-		return err
+	for _, option := range e.Options {
+		if err := option.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if e.Statement != nil {
+		if err := e.Statement.Accept(visitor); err != nil {
+			return err
+		}
 	}
 	return visitor.VisitExplainExpr(e)
 }
