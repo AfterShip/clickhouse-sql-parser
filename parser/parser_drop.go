@@ -52,6 +52,49 @@ func (p *Parser) parseDropDatabase(pos Pos, isDetach bool) (*DropDatabase, error
 	}, nil
 }
 
+func (p *Parser) parseDropObject(pos Pos) (*DropObject, error) {
+	var target string
+	switch {
+	case p.tryConsumeKeywords(KeywordNamed, KeywordCollection):
+		target = KeywordNamed + " " + KeywordCollection
+	case p.tryConsumeKeywords(KeywordFunction):
+		target = KeywordFunction
+	case p.tryConsumeKeywords(KeywordWorkload):
+		target = KeywordWorkload
+	case p.tryConsumeKeywords(KeywordResource):
+		target = KeywordResource
+	default:
+		return nil, fmt.Errorf("expected NAMED COLLECTION, FUNCTION, WORKLOAD or RESOURCE, got %s", p.currentTokenString())
+	}
+
+	ifExists, err := p.tryParseIfExists()
+	if err != nil {
+		return nil, err
+	}
+	name, err := p.parseIdent()
+	if err != nil {
+		return nil, err
+	}
+	statementEnd := name.End()
+
+	onCluster, err := p.tryParseClusterClause(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	if onCluster != nil {
+		statementEnd = onCluster.End()
+	}
+
+	return &DropObject{
+		DropPos:      pos,
+		StatementEnd: statementEnd,
+		Target:       target,
+		IfExists:     ifExists,
+		Name:         name,
+		OnCluster:    onCluster,
+	}, nil
+}
+
 func (p *Parser) parseDropStmt(pos Pos, isDetach bool) (*DropStmt, error) {
 	var isTemporary bool
 	dropTarget := KeywordTable

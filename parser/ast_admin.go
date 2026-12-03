@@ -42,6 +42,42 @@ func (c *CreateFunction) Accept(visitor ASTVisitor) error {
 	return visitor.VisitCreateFunction(c)
 }
 
+// DropObject is DROP FUNCTION | NAMED COLLECTION | WORKLOAD | RESOURCE [IF EXISTS] name [ON CLUSTER c].
+type DropObject struct {
+	DropPos      Pos
+	StatementEnd Pos
+	Target       string
+	IfExists     bool
+	Name         *Ident
+	OnCluster    *ClusterClause
+}
+
+func (d *DropObject) Pos() Pos {
+	return d.DropPos
+}
+
+func (d *DropObject) End() Pos {
+	return d.StatementEnd
+}
+
+func (d *DropObject) Type() string {
+	return "DROP " + d.Target
+}
+
+func (d *DropObject) Accept(visitor ASTVisitor) error {
+	visitor.Enter(d)
+	defer visitor.Leave(d)
+	if err := d.Name.Accept(visitor); err != nil {
+		return err
+	}
+	if d.OnCluster != nil {
+		if err := d.OnCluster.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	return visitor.VisitDropObject(d)
+}
+
 type CreateNamedCollection struct {
 	CreatePos    Pos
 	StatementEnd Pos
