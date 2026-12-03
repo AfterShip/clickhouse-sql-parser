@@ -743,7 +743,8 @@ func (l *LimitClause) End() Pos {
 	if l.WithTies {
 		return l.WithTiesEnd
 	}
-	if l.Offset != nil {
+	// The comma form puts the offset before the limit in the source.
+	if l.Offset != nil && (l.Limit == nil || l.Offset.End() > l.Limit.End()) {
 		return l.Offset.End()
 	}
 	return l.Limit.End()
