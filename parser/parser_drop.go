@@ -2,13 +2,29 @@ package parser
 
 import "fmt"
 
+// tryParseIfEmpty reads the IF EMPTY that may follow IF EXISTS. ifEmptyFirst is true when IF EMPTY was already read before
+// IF EXISTS was looked for; that is an error when IF EXISTS follows it.
+func (p *Parser) tryParseIfEmpty(isExists, ifEmptyFirst bool) (bool, error) {
+	if !isExists {
+		return ifEmptyFirst, nil
+	}
+	if ifEmptyFirst {
+		return false, fmt.Errorf("IF EMPTY must come after IF EXISTS")
+	}
+	return p.tryConsumeKeywords(KeywordIf, KeywordEmpty), nil
+}
+
 func (p *Parser) parseDropDatabase(pos Pos, isDetach bool) (*DropDatabase, error) {
 	if err := p.expectKeyword(KeywordDatabase); err != nil {
 		return nil, err
 	}
 
+	isEmpty := p.tryConsumeKeywords(KeywordIf, KeywordEmpty)
 	isExists, err := p.tryParseIfExists()
 	if err != nil {
+		return nil, err
+	}
+	if isEmpty, err = p.tryParseIfEmpty(isExists, isEmpty); err != nil {
 		return nil, err
 	}
 
@@ -44,6 +60,7 @@ func (p *Parser) parseDropDatabase(pos Pos, isDetach bool) (*DropDatabase, error
 		DropPos:      pos,
 		Name:         name,
 		IfExists:     isExists,
+		IfEmpty:      isEmpty,
 		OnCluster:    onCluster,
 		Modifier:     modifier,
 		IsDetach:     isDetach,
@@ -70,7 +87,12 @@ func (p *Parser) parseDropStmt(pos Pos, isDetach bool) (*DropStmt, error) {
 		}
 	}
 
+	isEmpty := p.tryConsumeKeywords(KeywordIf, KeywordEmpty)
 	isExists, err := p.tryParseIfExists()
+	if err != nil {
+		return nil, err
+	}
+	isEmpty, err = p.tryParseIfEmpty(isExists, isEmpty)
 	if err != nil {
 		return nil, err
 	}
@@ -78,6 +100,17 @@ func (p *Parser) parseDropStmt(pos Pos, isDetach bool) (*DropStmt, error) {
 	name, err := p.parseTableIdentifier(p.Pos())
 	if err != nil {
 		return nil, err
+	}
+
+	// DETACH takes a single name.
+	var additionalNames []*TableIdentifier
+	for !isDetach && p.matchTokenKind(TokenKindComma) {
+		_ = p.lexer.consumeToken()
+		additionalName, err := p.parseTableIdentifier(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+		additionalNames = append(additionalNames, additionalName)
 	}
 
 	onCluster, err := p.tryParseClusterClause(p.Pos())
@@ -103,6 +136,9 @@ func (p *Parser) parseDropStmt(pos Pos, isDetach bool) (*DropStmt, error) {
 		IsDetach:     isDetach,
 		Permanently:  permanently,
 		StatementEnd: p.Pos(),
+
+		IfEmpty:         isEmpty,
+		AdditionalNames: additionalNames,
 	}, nil
 }
 
