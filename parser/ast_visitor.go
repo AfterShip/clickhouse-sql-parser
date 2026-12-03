@@ -190,6 +190,7 @@ type ASTVisitor interface {
 	VisitSystemCtrlExpr(expr *SystemCtrlExpr) error
 	VisitSystemDropExpr(expr *SystemDropExpr) error
 	VisitTruncateTable(expr *TruncateTable) error
+	VisitTruncateDatabase(expr *TruncateDatabase) error
 	VisitSampleRatioExpr(expr *SampleClause) error
 	VisitPlaceHolderExpr(expr *PlaceHolder) error
 	VisitDeleteFromExpr(expr *DeleteClause) error
@@ -1536,6 +1537,13 @@ func (v *DefaultASTVisitor) VisitSystemDropExpr(expr *SystemDropExpr) error {
 }
 
 func (v *DefaultASTVisitor) VisitTruncateTable(expr *TruncateTable) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitTruncateDatabase(expr *TruncateDatabase) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}

@@ -917,6 +917,10 @@ type TruncateTable struct {
 	IfExists     bool
 	Name         *TableIdentifier
 	OnCluster    *ClusterClause
+
+	// Target is VIEW or DICTIONARY, and empty for a table, with or without the TABLE keyword.
+	Target   string `json:",omitempty"`
+	Modifier string `json:",omitempty"`
 }
 
 func (t *TruncateTable) Pos() Pos {
@@ -928,7 +932,10 @@ func (t *TruncateTable) End() Pos {
 }
 
 func (t *TruncateTable) Type() string {
-	return "TRUNCATE TABLE"
+	if t.Target == "" {
+		return "TRUNCATE TABLE"
+	}
+	return "TRUNCATE " + t.Target
 }
 
 func (t *TruncateTable) Accept(visitor ASTVisitor) error {
@@ -943,6 +950,52 @@ func (t *TruncateTable) Accept(visitor ASTVisitor) error {
 		}
 	}
 	return visitor.VisitTruncateTable(t)
+}
+
+// TruncateDatabase is TRUNCATE DATABASE db, or TRUNCATE [ALL] TABLES FROM db [[NOT] LIKE | ILIKE pattern].
+// Form is DATABASE, TABLES FROM or ALL TABLES FROM, as written. The LIKE clause only goes with the TABLES forms.
+type TruncateDatabase struct {
+	TruncatePos  Pos
+	StatementEnd Pos
+	Form         string
+	IfExists     bool
+	Name         *Ident
+	NotLike      bool
+	LikeType     string
+	LikePattern  Expr
+	OnCluster    *ClusterClause
+	Modifier     string
+}
+
+func (t *TruncateDatabase) Pos() Pos {
+	return t.TruncatePos
+}
+
+func (t *TruncateDatabase) End() Pos {
+	return t.StatementEnd
+}
+
+func (t *TruncateDatabase) Type() string {
+	return "TRUNCATE DATABASE"
+}
+
+func (t *TruncateDatabase) Accept(visitor ASTVisitor) error {
+	visitor.Enter(t)
+	defer visitor.Leave(t)
+	if err := t.Name.Accept(visitor); err != nil {
+		return err
+	}
+	if t.LikePattern != nil {
+		if err := t.LikePattern.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if t.OnCluster != nil {
+		if err := t.OnCluster.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	return visitor.VisitTruncateDatabase(t)
 }
 
 type RenameStmt struct {
