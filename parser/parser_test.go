@@ -261,6 +261,18 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// GLOBAL is a keyword everywhere, never an implicit alias
 		"SELECT a GLOBAL FROM t",
 		"SELECT a GLOBAL, b FROM t",
+		// SHOW: each kind takes only its own modifiers (in order) and clauses
+		"SHOW FULL PROCESSLIST",
+		"SHOW INDEXES FROM t LIKE 'a'",
+		"SHOW SETTINGS",
+		"SHOW SETTINGS NOT LIKE 'a'",
+		"SHOW TABLES NOT",
+		"SHOW SETTINGS LIKE 'a' LIKE 'a'",
+		"SHOW DATABASES NOT",
+		"SHOW FUNCTIONS LIMIT 1",
+		"SHOW TABLES FROM d FROM e",
+		"SHOW FULL EXTENDED COLUMNS FROM t",
+		"SHOW CLUSTER",
 		// GLOBAL is an operator only before IN/NOT IN, and LOCAL is never one
 		"SELECT * FROM t WHERE a GLOBAL LIKE 'x'",
 		"SELECT * FROM t WHERE a GLOBAL NOT LIKE 'x'",

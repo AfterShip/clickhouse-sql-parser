@@ -1781,9 +1781,25 @@ func (p *Parser) parseShowStmt(pos Pos) (*ShowStmt, error) {
 
 	var showType string
 	var target *TableIdentifier
+	var database *Ident
+	var clusterName Expr
+	var err error
+
+	// EXTENDED, FULL, TEMPORARY and CHANGED come before the object being shown.
+	var modifiers []string
+	for p.matchOneOfKeywords(KeywordExtended, KeywordFull, KeywordTemporary, KeywordChanged) {
+		modifiers = append(modifiers, strings.ToUpper(p.current().String))
+		_ = p.lexer.consumeToken()
+	}
 
 	// Parse the type of SHOW statement
 	switch {
+	case p.matchKeyword(KeywordCreate) && !p.peekKeyword(KeywordTable):
+		// SHOW CREATE [TEMPORARY TABLE | VIEW | DICTIONARY | DATABASE] name; with no kind it is a table
+		if showType, target, err = p.parseShowCreate(); err != nil {
+			return nil, err
+		}
+
 	case p.matchKeyword(KeywordCreate):
 		// SHOW CREATE TABLE table_name
 		showType = "CREATE"
@@ -1815,25 +1831,64 @@ func (p *Parser) parseShowStmt(pos Pos) (*ShowStmt, error) {
 		showType = "ACCESS"
 		_ = p.lexer.consumeToken()
 
+	case p.matchOneOfKeywords(KeywordDictionaries, KeywordClusters, KeywordSettings, KeywordMerges, KeywordFunctions,
+		KeywordProcesslist, KeywordEngines, KeywordPrivileges):
+		showType = strings.ToUpper(p.current().String)
+		_ = p.lexer.consumeToken()
+
+	case p.matchKeyword(KeywordCluster):
+		showType = KeywordCluster
+		_ = p.lexer.consumeToken()
+		if p.matchTokenKind(TokenKindString) {
+			clusterName, err = p.parseString(p.Pos())
+		} else {
+			clusterName, err = p.parseIdent()
+		}
+		if err != nil {
+			return nil, err
+		}
+
+	case p.matchOneOfKeywords(KeywordColumns, KeywordFields, KeywordIndexes, KeywordIndex, KeywordKeys):
+		// SHOW COLUMNS | INDEXES FROM | IN table [FROM | IN database]
+		showType = strings.ToUpper(p.current().String)
+		_ = p.lexer.consumeToken()
+		if target, database, err = p.parseShowTable(showType); err != nil {
+			return nil, err
+		}
+
 	default:
-		return nil, fmt.Errorf("expected ACCESS, CREATE, DATABASES, or TABLES after SHOW, got %q", p.currentTokenString())
+		return nil, fmt.Errorf("expected a SHOW target such as CREATE, DATABASES, TABLES or COLUMNS, got %q", p.currentTokenString())
+	}
+
+	if err = checkShowModifiers(showType, modifiers); err != nil {
+		return nil, err
 	}
 
 	stmt := &ShowStmt{
-		ShowPos:  pos,
-		ShowType: showType,
-		Target:   target,
+		ShowPos:     pos,
+		ShowType:    showType,
+		Target:      target,
+		Modifiers:   modifiers,
+		Database:    database,
+		ClusterName: clusterName,
 	}
 
-	// Parse optional clauses for SHOW DATABASES
-	if showType == "DATABASES" {
+	// Parse the optional clauses the kind of SHOW takes
+	clauses := showClausesOf(showType)
+	if clauses != (showClauses{}) {
+		if clauses.from {
+			if stmt.Database, err = p.tryParseShowDatabase(); err != nil {
+				return nil, err
+			}
+		}
+
 		// Parse [[NOT] LIKE | ILIKE '<pattern>']
-		if p.matchKeyword(KeywordNot) {
+		if clauses.notLike && p.matchKeyword(KeywordNot) {
 			stmt.NotLike = true
 			_ = p.lexer.consumeToken()
 		}
 
-		if p.matchKeyword(KeywordLike) || p.matchKeyword(KeywordIlike) {
+		if clauses.like && (p.matchKeyword(KeywordLike) || p.matchKeyword(KeywordIlike)) {
 			if p.matchKeyword(KeywordLike) {
 				stmt.LikeType = "LIKE"
 			} else {
@@ -1841,16 +1896,30 @@ func (p *Parser) parseShowStmt(pos Pos) (*ShowStmt, error) {
 			}
 			_ = p.lexer.consumeToken()
 
-			// Parse pattern expression
-			pattern, err := p.parseExpr(p.Pos())
+			// The pattern is a string literal
+			pattern, err := p.parseString(p.Pos())
 			if err != nil {
 				return nil, err
 			}
 			stmt.LikePattern = pattern
+		} else if stmt.NotLike {
+			return nil, fmt.Errorf("expected LIKE or ILIKE after NOT, got %q", p.currentTokenString())
+		}
+		if showType == KeywordSettings && stmt.LikePattern == nil {
+			return nil, fmt.Errorf("expected LIKE or ILIKE after SHOW SETTINGS, got %q", p.currentTokenString())
+		}
+
+		// Parse [WHERE <condition>], which replaces LIKE
+		if clauses.where && stmt.LikePattern == nil && p.tryConsumeKeywords(KeywordWhere) {
+			where, err := p.parseExpr(p.Pos())
+			if err != nil {
+				return nil, err
+			}
+			stmt.Where = where
 		}
 
 		// Parse [LIMIT <N>]
-		if p.matchKeyword(KeywordLimit) {
+		if clauses.limit && p.matchKeyword(KeywordLimit) {
 			_ = p.lexer.consumeToken()
 			limit, err := p.parseExpr(p.Pos())
 			if err != nil {
@@ -1904,6 +1973,113 @@ func (p *Parser) parseShowStmt(pos Pos) (*ShowStmt, error) {
 	stmt.StatementEnd = p.End()
 
 	return stmt, nil
+}
+
+// showClauses are the optional clauses a kind of SHOW takes after its object, in the order they are written.
+type showClauses struct {
+	from    bool // FROM | IN database
+	notLike bool // NOT before LIKE | ILIKE
+	like    bool // LIKE | ILIKE pattern
+	where   bool // WHERE condition, as an alternative to LIKE
+	limit   bool // LIMIT n
+}
+
+func showClausesOf(showType string) showClauses {
+	switch showType {
+	case KeywordDatabases, KeywordClusters, KeywordMerges:
+		return showClauses{notLike: true, like: true, limit: true}
+	case KeywordTables, KeywordDictionaries:
+		return showClauses{from: true, notLike: true, like: true, where: true, limit: true}
+	case KeywordColumns, KeywordFields:
+		return showClauses{notLike: true, like: true, where: true, limit: true}
+	case KeywordIndexes, KeywordIndex, KeywordKeys:
+		return showClauses{where: true}
+	case KeywordSettings, KeywordFunctions:
+		return showClauses{like: true}
+	}
+	return showClauses{}
+}
+
+// checkShowModifiers checks that the modifiers before the object are ones its kind of SHOW takes, in the order
+// they must be written, for example SHOW [FULL] [TEMPORARY] TABLES, SHOW [EXTENDED] [FULL] COLUMNS, SHOW [EXTENDED] INDEXES
+// and SHOW [CHANGED] SETTINGS. The kinds that are not listed (PROCESSLIST, FUNCTIONS and so on) take none.
+func checkShowModifiers(showType string, modifiers []string) error {
+	var allowed []string
+	switch showType {
+	case KeywordTables:
+		allowed = []string{KeywordFull, KeywordTemporary}
+	case KeywordDatabases, KeywordDictionaries, KeywordClusters, KeywordCluster, KeywordMerges:
+		allowed = []string{KeywordFull}
+	case KeywordColumns, KeywordFields:
+		allowed = []string{KeywordExtended, KeywordFull}
+	case KeywordIndexes, KeywordIndex, KeywordKeys:
+		allowed = []string{KeywordExtended}
+	case KeywordSettings:
+		allowed = []string{KeywordFull, KeywordChanged}
+	}
+	next := 0
+	for _, modifier := range modifiers {
+		for next < len(allowed) && allowed[next] != modifier {
+			next++
+		}
+		if next == len(allowed) {
+			return fmt.Errorf("SHOW %s does not take %s here", showType, modifier)
+		}
+		next++
+	}
+	return nil
+}
+
+// parseShowCreate parses CREATE [TEMPORARY TABLE | VIEW | DICTIONARY | DATABASE] name, the forms other than
+// CREATE TABLE. With no kind it is a table.
+func (p *Parser) parseShowCreate() (string, *TableIdentifier, error) {
+	showType := KeywordCreate
+	_ = p.lexer.consumeToken()
+
+	switch {
+	case p.tryConsumeKeywords(KeywordTemporary):
+		showType += " " + KeywordTemporary
+		if p.tryConsumeKeywords(KeywordTable) {
+			showType += " " + KeywordTable
+		}
+	case p.matchOneOfKeywords(KeywordView, KeywordDictionary):
+		showType += " " + strings.ToUpper(p.current().String)
+		_ = p.lexer.consumeToken()
+	case p.matchKeyword(KeywordDatabase):
+		showType += " " + KeywordDatabase
+		_ = p.lexer.consumeToken()
+		name, err := p.parseIdent()
+		if err != nil {
+			return "", nil, err
+		}
+		return showType, &TableIdentifier{Table: name}, nil
+	}
+
+	table, err := p.parseTableIdentifier(p.Pos())
+	return showType, table, err
+}
+
+// parseShowTable parses the FROM | IN table [FROM | IN database] of SHOW COLUMNS and SHOW INDEXES.
+func (p *Parser) parseShowTable(showType string) (*TableIdentifier, *Ident, error) {
+	if !p.matchOneOfKeywords(KeywordFrom, KeywordIn) {
+		return nil, nil, fmt.Errorf("expected FROM or IN after SHOW %s, got %q", showType, p.currentTokenString())
+	}
+	_ = p.lexer.consumeToken()
+	table, err := p.parseTableIdentifier(p.Pos())
+	if err != nil {
+		return nil, nil, err
+	}
+	database, err := p.tryParseShowDatabase()
+	return table, database, err
+}
+
+// tryParseShowDatabase parses FROM | IN database.
+func (p *Parser) tryParseShowDatabase() (*Ident, error) {
+	if !p.matchOneOfKeywords(KeywordFrom, KeywordIn) {
+		return nil, nil
+	}
+	_ = p.lexer.consumeToken()
+	return p.parseIdent()
 }
 
 func (p *Parser) parseDescribeStmt(pos Pos) (*DescribeStmt, error) {

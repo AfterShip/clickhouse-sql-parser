@@ -445,6 +445,13 @@ type ShowStmt struct {
 	Limit       Expr           // limit expression
 	OutFile     *StringLiteral // filename for INTO OUTFILE
 	Format      *StringLiteral // format specification
+
+	// Modifiers are the keywords before the object (EXTENDED, FULL, TEMPORARY or CHANGED), Database is the db of
+	// FROM | IN db, Where is a WHERE clause (instead of LIKE), and ClusterName is the name of SHOW CLUSTER.
+	Modifiers   []string `json:",omitempty"`
+	Database    *Ident   `json:",omitempty"`
+	Where       Expr     `json:",omitempty"`
+	ClusterName Expr     `json:",omitempty"`
 }
 
 func (s *ShowStmt) Pos() Pos {
@@ -465,6 +472,15 @@ func (s *ShowStmt) End() Pos {
 	if s.LikePattern != nil {
 		return s.LikePattern.End()
 	}
+	if s.Where != nil {
+		return s.Where.End()
+	}
+	if s.Database != nil {
+		return s.Database.End()
+	}
+	if s.ClusterName != nil {
+		return s.ClusterName.End()
+	}
 	if s.Target != nil {
 		return s.Target.End()
 	}
@@ -476,6 +492,21 @@ func (s *ShowStmt) Accept(visitor ASTVisitor) error {
 	defer visitor.Leave(s)
 	if s.Target != nil {
 		if err := s.Target.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if s.Database != nil {
+		if err := s.Database.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if s.ClusterName != nil {
+		if err := s.ClusterName.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if s.Where != nil {
+		if err := s.Where.Accept(visitor); err != nil {
 			return err
 		}
 	}

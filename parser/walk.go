@@ -1632,6 +1632,15 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Target, fn) {
 			return false
 		}
+		if !Walk(n.Database, fn) {
+			return false
+		}
+		if !Walk(n.ClusterName, fn) {
+			return false
+		}
+		if !Walk(n.Where, fn) {
+			return false
+		}
 		if !Walk(n.LikePattern, fn) {
 			return false
 		}
