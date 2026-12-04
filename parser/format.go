@@ -1691,6 +1691,9 @@ func (i *InsertStmt) FormatSQL(formatter *Formatter) {
 	if i.HasTableKeyword {
 		formatter.WriteString("TABLE ")
 	}
+	if _, isFunction := i.Table.(*FunctionExpr); isFunction {
+		formatter.WriteString("FUNCTION ")
+	}
 	formatter.WriteExpr(i.Table)
 	if i.ColumnNames != nil {
 		formatter.Break()
@@ -1698,8 +1701,20 @@ func (i *InsertStmt) FormatSQL(formatter *Formatter) {
 		formatter.WriteExpr(i.ColumnNames)
 		formatter.Dedent()
 	}
+	if i.PartitionBy != nil {
+		formatter.Break()
+		formatter.WriteExpr(i.PartitionBy)
+	}
+	if i.Settings != nil {
+		formatter.Break()
+		formatter.WriteExpr(i.Settings)
+	}
 	if i.Format != nil {
-		formatter.WriteByte(whitespace)
+		if i.Settings != nil || i.PartitionBy != nil {
+			formatter.Break()
+		} else {
+			formatter.WriteByte(whitespace)
+		}
 		formatter.WriteExpr(i.Format)
 	}
 

@@ -194,6 +194,13 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT 1 /*",
 		"SELECT 1 +> 2",
 		"SELECT * FROM",
+		// PARTITION BY belongs to INSERT INTO FUNCTION only, before any column list; SETTINGS comes once, after it, and both need data after them
+		"INSERT INTO t PARTITION BY a SELECT 1",
+		"INSERT INTO t SETTINGS a = 1 SETTINGS b = 2 VALUES (1)",
+		"INSERT INTO t SETTINGS a = 1",
+		"INSERT INTO FUNCTION file('x.csv') PARTITION BY a",
+		"INSERT INTO FUNCTION file('x.csv') (a, b) PARTITION BY a VALUES (1)",
+		"INSERT INTO FUNCTION file('x.csv') SETTINGS a = 1 PARTITION BY a SELECT 1",
 		// A backslash escapes the closing quote, so these identifiers are unclosed
 		`SELECT 1 AS "a\"`,
 		"SELECT 1 AS `a\\`",

@@ -2143,12 +2143,24 @@ func (p *Parser) parseInsertStmt(pos Pos) (*InsertStmt, error) {
 	}
 	insertExpr.Table = table
 
-	if p.matchTokenKind(TokenKindLParen) {
+	if p.matchTokenKind(TokenKindLParen) && !p.parenOpensQuery() {
 		// parse column names
 		insertExpr.ColumnNames, err = p.parseColumnNamesExpr(p.Pos())
 		if err != nil {
 			return nil, err
 		}
+	}
+
+	// A column list after the function was read as a second argument list; PARTITION BY comes before it.
+	if function, isFunction := table.(*FunctionExpr); isFunction && function.Params.ColumnArgList == nil {
+		insertExpr.PartitionBy, err = p.tryParsePartitionByClause(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+	}
+	insertExpr.Settings, err = p.tryParseSettingsClause(p.Pos())
+	if err != nil {
+		return nil, err
 	}
 
 	switch {
@@ -2171,16 +2183,25 @@ func (p *Parser) parseInsertStmt(pos Pos) (*InsertStmt, error) {
 			}
 		}
 		insertExpr.Values = values
-	case p.matchKeyword(KeywordSelect):
+	case p.matchKeyword(KeywordSelect), p.matchKeyword(KeywordWith), p.matchTokenKind(TokenKindLParen):
 		insertExpr.SelectExpr, err = p.parseSelectQuery(p.Pos())
 	default:
-		// do nothing
+		// do nothing, except that the clauses before the data need it
+		if insertExpr.Settings != nil || insertExpr.PartitionBy != nil {
+			return nil, fmt.Errorf("expected VALUES, FORMAT or SELECT after the INSERT clauses, got %s", p.currentTokenKind())
+		}
 	}
 
 	if err != nil {
 		return nil, err
 	}
 	return insertExpr, nil
+}
+
+// parenOpensQuery reports whether the ( under the cursor starts a subquery
+// (INSERT INTO t (SELECT 1)) rather than a column list.
+func (p *Parser) parenOpensQuery() bool {
+	return p.peekKeyword(KeywordSelect) || p.peekKeyword(KeywordWith) || p.peekTokenKind(TokenKindLParen)
 }
 
 func (p *Parser) parseRenameStmt(pos Pos) (*RenameStmt, error) {

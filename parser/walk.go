@@ -336,6 +336,12 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.ColumnNames, fn) {
 			return false
 		}
+		if !Walk(n.PartitionBy, fn) {
+			return false
+		}
+		if !Walk(n.Settings, fn) {
+			return false
+		}
 		if !Walk(n.Format, fn) {
 			return false
 		}
