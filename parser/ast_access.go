@@ -50,6 +50,9 @@ func (s *SettingPair) Pos() Pos {
 }
 
 func (s *SettingPair) End() Pos {
+	if s.Value == nil {
+		return s.Name.End()
+	}
 	return s.Value.End()
 }
 
