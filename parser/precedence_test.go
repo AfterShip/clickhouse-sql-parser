@@ -520,13 +520,36 @@ func TestIntervalAsColumnName(t *testing.T) {
 func TestIntervalOperatorStillParses(t *testing.T) {
 	for _, sql := range []string{
 		"SELECT INTERVAL 4 DAY",
-		"SELECT INTERVAL .1 DAY",
+		"SELECT INTERVAL 0.1 DAY",
 	} {
 		t.Run(sql, func(t *testing.T) {
 			expr := parseSelectItemExpr(t, sql)
 			interval, ok := expr.(*IntervalExpr)
 			require.True(t, ok, "expected *IntervalExpr, got %T", expr)
 			require.Equal(t, "DAY", interval.Unit.Name)
+		})
+	}
+}
+
+// TestIntervalDotIsTupleAccess pins the ClickHouse reading of INTERVAL followed
+// by a dot: an element of a tuple column named interval with a bare alias, even
+// when the alias is an interval unit.
+func TestIntervalDotIsTupleAccess(t *testing.T) {
+	for _, tc := range []struct{ sql, alias string }{
+		{"SELECT interval.1 hour FROM t", "hour"},
+		{"SELECT interval.1 hours FROM t", "hours"},
+		{"SELECT INTERVAL .1 DAY FROM t", "DAY"},
+	} {
+		t.Run(tc.sql, func(t *testing.T) {
+			stmts, err := NewParser(tc.sql).ParseStmts()
+			require.NoError(t, err)
+			query, ok := stmts[0].(*SelectQuery)
+			require.True(t, ok, "expected *SelectQuery, got %T", stmts[0])
+			item := query.SelectItems[0]
+			_, ok = item.Expr.(*IndexOperation)
+			require.True(t, ok, "expected *IndexOperation, got %T", item.Expr)
+			require.NotNil(t, item.Alias)
+			require.Equal(t, tc.alias, item.Alias.Name)
 		})
 	}
 }

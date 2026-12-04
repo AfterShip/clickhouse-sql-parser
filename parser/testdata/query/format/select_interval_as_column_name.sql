@@ -20,6 +20,9 @@ SELECT a FROM t ORDER BY interval DESC;
 SELECT a FROM t ORDER BY b ASC, interval DESC;
 SELECT a FROM t ORDER BY interval WITH FILL;
 SELECT a FROM t ORDER BY interval WITH FILL STEP 1;
+SELECT interval.1 hour FROM t;
+SELECT interval.1 hours FROM t;
+SELECT INTERVAL .1 DAY FROM t;
 
 
 -- Format SQL:
@@ -44,3 +47,6 @@ SELECT a FROM t ORDER BY interval DESC;
 SELECT a FROM t ORDER BY b ASC, interval DESC;
 SELECT a FROM t ORDER BY interval WITH FILL;
 SELECT a FROM t ORDER BY interval WITH FILL STEP 1;
+SELECT interval.1 AS hour FROM t;
+SELECT interval.1 AS hours FROM t;
+SELECT INTERVAL.1 AS DAY FROM t;

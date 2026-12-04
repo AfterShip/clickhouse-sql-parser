@@ -1782,5 +1782,224 @@
     "UnionDistinct": null,
     "Except": null,
     "Intersect": null
+  },
+  {
+    "SelectPos": 809,
+    "StatementEnd": 838,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "Object": {
+            "Name": "interval",
+            "QuoteType": 1,
+            "NamePos": 816,
+            "NameEnd": 824
+          },
+          "Operation": ".",
+          "Index": {
+            "NumPos": 825,
+            "NumEnd": 826,
+            "Literal": "1",
+            "Base": 10
+          }
+        },
+        "Modifiers": [],
+        "Alias": {
+          "Name": "hour",
+          "QuoteType": 1,
+          "NamePos": 827,
+          "NameEnd": 831
+        }
+      }
+    ],
+    "From": {
+      "FromPos": 832,
+      "Expr": {
+        "Table": {
+          "TablePos": 837,
+          "TableEnd": 838,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 837,
+              "NameEnd": 838
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 838,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "UnionAll": null,
+    "UnionDistinct": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 840,
+    "StatementEnd": 870,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "Object": {
+            "Name": "interval",
+            "QuoteType": 1,
+            "NamePos": 847,
+            "NameEnd": 855
+          },
+          "Operation": ".",
+          "Index": {
+            "NumPos": 856,
+            "NumEnd": 857,
+            "Literal": "1",
+            "Base": 10
+          }
+        },
+        "Modifiers": [],
+        "Alias": {
+          "Name": "hours",
+          "QuoteType": 1,
+          "NamePos": 858,
+          "NameEnd": 863
+        }
+      }
+    ],
+    "From": {
+      "FromPos": 864,
+      "Expr": {
+        "Table": {
+          "TablePos": 869,
+          "TableEnd": 870,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 869,
+              "NameEnd": 870
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 870,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "UnionAll": null,
+    "UnionDistinct": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 872,
+    "StatementEnd": 901,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "Object": {
+            "Name": "INTERVAL",
+            "QuoteType": 1,
+            "NamePos": 879,
+            "NameEnd": 887
+          },
+          "Operation": ".",
+          "Index": {
+            "NumPos": 889,
+            "NumEnd": 890,
+            "Literal": "1",
+            "Base": 10
+          }
+        },
+        "Modifiers": [],
+        "Alias": {
+          "Name": "DAY",
+          "QuoteType": 1,
+          "NamePos": 891,
+          "NameEnd": 894
+        }
+      }
+    ],
+    "From": {
+      "FromPos": 895,
+      "Expr": {
+        "Table": {
+          "TablePos": 900,
+          "TableEnd": 901,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 900,
+              "NameEnd": 901
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 901,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "UnionAll": null,
+    "UnionDistinct": null,
+    "Except": null,
+    "Intersect": null
   }
 ]

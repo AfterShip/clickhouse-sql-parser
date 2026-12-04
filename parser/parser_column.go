@@ -536,10 +536,11 @@ func (p *Parser) isSelectItemTerminatorKeyword() bool {
 func (p *Parser) parseColumnExpr(pos Pos) (Expr, error) { //nolint:funlen
 	// A keyword followed by a dot is unambiguously the left side of a
 	// qualified column reference, even when it is otherwise reserved (for
-	// example, `kill.item_id`). INTERVAL must reach its dedicated parser
-	// first because a dot can also start its numeric operand.
-	if !p.matchKeyword(KeywordInterval) &&
-		p.matchTokenKind(TokenKindKeyword) && p.peekTokenKind(TokenKindDot) {
+	// example, `kill.item_id`). This includes INTERVAL: ClickHouse reads
+	// `interval.1 hour` and `INTERVAL .1 DAY` as an element of a tuple column
+	// named interval with a bare alias, never as an interval whose operand
+	// starts with a dot.
+	if p.matchTokenKind(TokenKindKeyword) && p.peekTokenKind(TokenKindDot) {
 		return p.parseIdentOrFunction(pos)
 	}
 
