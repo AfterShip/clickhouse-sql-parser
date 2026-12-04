@@ -324,7 +324,7 @@ func (p *Parser) parseColumnExtractExpr(pos Pos) (*ExtractExpr, error) {
 
 		var param Expr
 		if ident, ok := expr.(*Ident); ok {
-			if intervalUnits.Contains(strings.ToUpper(ident.Name)) && p.matchKeyword(KeywordFrom) {
+			if _, isUnit := canonicalIntervalUnit(ident.Name); isUnit && p.matchKeyword(KeywordFrom) {
 				param, err = p.parseExtractFrom(ident)
 				if err != nil {
 					return nil, err
@@ -784,12 +784,16 @@ func (p *Parser) parseInterval(requireKeyword bool) (*IntervalExpr, error) {
 		return nil, err
 	}
 
-	unit, err := p.parseIdent()
+	// The unit is read as any keyword rather than a bare identifier: most of the
+	// spellings ClickHouse accepts (MINUTES, SECOND, MS, SQL_TSI_YEAR...) are
+	// keywords to the lexer, and the accepted set is decided by
+	// canonicalIntervalUnit below, not by the token kind.
+	unit, err := p.parseAnyKeyword()
 	if err != nil {
 		return nil, err
 	}
-	if !intervalUnits.Contains(strings.ToUpper(unit.Name)) {
-		return nil, fmt.Errorf("unknown interval type: <%q>", unit.Name)
+	if _, ok := canonicalIntervalUnit(unit.Name); !ok {
+		return nil, fmt.Errorf("unknown interval type: %q", unit.Name)
 	}
 	return &IntervalExpr{
 		IntervalPos: intervalPos,

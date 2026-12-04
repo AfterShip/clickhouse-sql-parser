@@ -266,6 +266,51 @@ const (
 	KeywordDefiner      = "DEFINER"
 	KeywordSQL          = "SQL"
 	KeywordSecurity     = "SECURITY"
+
+	// Interval units beyond the singular keyword: the plural, the ODBC
+	// SQL_TSI_* form, and the short abbreviation that ClickHouse accepts for
+	// every kind (see intervalUnitCanonical for the accepted set).
+	KeywordMilliseconds  = "MILLISECONDS"
+	KeywordMicrosecond   = "MICROSECOND"
+	KeywordMicroseconds  = "MICROSECONDS"
+	KeywordNanosecond    = "NANOSECOND"
+	KeywordNanoseconds   = "NANOSECONDS"
+	KeywordSeconds       = "SECONDS"
+	KeywordMinutes       = "MINUTES"
+	KeywordHours         = "HOURS"
+	KeywordDays          = "DAYS"
+	KeywordWeeks         = "WEEKS"
+	KeywordMonths        = "MONTHS"
+	KeywordQuarters      = "QUARTERS"
+	KeywordYears         = "YEARS"
+	KeywordMs            = "MS"
+	KeywordSs            = "SS"
+	KeywordS             = "S"
+	KeywordMi            = "MI"
+	KeywordN             = "N"
+	KeywordHh            = "HH"
+	KeywordH             = "H"
+	KeywordDd            = "DD"
+	KeywordD             = "D"
+	KeywordWk            = "WK"
+	KeywordWw            = "WW"
+	KeywordMm            = "MM"
+	KeywordM             = "M"
+	KeywordQq            = "QQ"
+	KeywordQ             = "Q"
+	KeywordYyyy          = "YYYY"
+	KeywordYy            = "YY"
+	KeywordSqlTsiSecond  = "SQL_TSI_SECOND"
+	KeywordSqlTsiMinute  = "SQL_TSI_MINUTE"
+	KeywordSqlTsiHour    = "SQL_TSI_HOUR"
+	KeywordSqlTsiDay     = "SQL_TSI_DAY"
+	KeywordSqlTsiWeek    = "SQL_TSI_WEEK"
+	KeywordSqlTsiMonth   = "SQL_TSI_MONTH"
+	KeywordSqlTsiQuarter = "SQL_TSI_QUARTER"
+	KeywordSqlTsiYear    = "SQL_TSI_YEAR"
+	KeywordSqlTsiMs      = "SQL_TSI_MILLISECOND"
+	KeywordSqlTsiUs      = "SQL_TSI_MICROSECOND"
+	KeywordSqlTsiNs      = "SQL_TSI_NANOSECOND"
 )
 
 // KeywordCurrentUserAlt is ClickHouse's CURRENTUSER spelling of CURRENT_USER.
@@ -603,4 +648,45 @@ var keywords = NewSet(
 	KeywordDefiner,
 	KeywordSQL,
 	KeywordSecurity,
+	KeywordMilliseconds,
+	KeywordMicrosecond,
+	KeywordMicroseconds,
+	KeywordNanosecond,
+	KeywordNanoseconds,
+	KeywordSeconds,
+	KeywordMinutes,
+	KeywordHours,
+	KeywordDays,
+	KeywordWeeks,
+	KeywordMonths,
+	KeywordQuarters,
+	KeywordYears,
+	KeywordMs,
+	KeywordSs,
+	KeywordS,
+	KeywordMi,
+	KeywordN,
+	KeywordHh,
+	KeywordH,
+	KeywordDd,
+	KeywordD,
+	KeywordWk,
+	KeywordWw,
+	KeywordMm,
+	KeywordM,
+	KeywordQq,
+	KeywordQ,
+	KeywordYyyy,
+	KeywordYy,
+	KeywordSqlTsiSecond,
+	KeywordSqlTsiMinute,
+	KeywordSqlTsiHour,
+	KeywordSqlTsiDay,
+	KeywordSqlTsiWeek,
+	KeywordSqlTsiMonth,
+	KeywordSqlTsiQuarter,
+	KeywordSqlTsiYear,
+	KeywordSqlTsiMs,
+	KeywordSqlTsiUs,
+	KeywordSqlTsiNs,
 )
