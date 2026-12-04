@@ -1,0 +1,489 @@
+[
+  {
+    "CreatePos": 0,
+    "StatementEnd": 70,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "mv",
+        "QuoteType": 1,
+        "NamePos": 25,
+        "NameEnd": 27
+      }
+    },
+    "IfNotExists": false,
+    "OnCluster": null,
+    "Refresh": {
+      "RefreshPos": 28,
+      "Frequency": "EVERY",
+      "Interval": {
+        "IntervalPos": 0,
+        "Expr": {
+          "NumPos": 42,
+          "NumEnd": 44,
+          "Literal": "12",
+          "Base": 10
+        },
+        "Unit": {
+          "Name": "HOURS",
+          "QuoteType": 1,
+          "NamePos": 45,
+          "NameEnd": 50
+        }
+      },
+      "Offset": null
+    },
+    "RandomizeFor": null,
+    "DependsOn": null,
+    "Settings": null,
+    "HasAppend": false,
+    "Engine": null,
+    "TableSchema": null,
+    "HasEmpty": false,
+    "Destination": {
+      "ToPos": 51,
+      "TableIdentifier": {
+        "Database": {
+          "Name": "db",
+          "QuoteType": 1,
+          "NamePos": 54,
+          "NameEnd": 56
+        },
+        "Table": {
+          "Name": "t",
+          "QuoteType": 1,
+          "NamePos": 57,
+          "NameEnd": 58
+        }
+      },
+      "TableSchema": null
+    },
+    "SubQuery": {
+      "HasParen": false,
+      "Select": {
+        "SelectPos": 62,
+        "StatementEnd": 70,
+        "With": null,
+        "Top": null,
+        "HasDistinct": false,
+        "DistinctOn": null,
+        "SelectItems": [
+          {
+            "Expr": {
+              "NumPos": 69,
+              "NumEnd": 70,
+              "Literal": "1",
+              "Base": 10
+            },
+            "Modifiers": [],
+            "Alias": null
+          }
+        ],
+        "From": null,
+        "Window": null,
+        "Prewhere": null,
+        "Where": null,
+        "GroupBy": null,
+        "WithTotal": false,
+        "Having": null,
+        "Qualify": null,
+        "OrderBy": null,
+        "LimitBy": null,
+        "Limit": null,
+        "Settings": null,
+        "Format": null,
+        "UnionAll": null,
+        "UnionDistinct": null,
+        "Except": null,
+        "Intersect": null
+      }
+    },
+    "Populate": false,
+    "Comment": null,
+    "Definer": null,
+    "SQLSecurity": ""
+  },
+  {
+    "CreatePos": 72,
+    "StatementEnd": 158,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "mv2",
+        "QuoteType": 1,
+        "NamePos": 97,
+        "NameEnd": 100
+      }
+    },
+    "IfNotExists": false,
+    "OnCluster": null,
+    "Refresh": {
+      "RefreshPos": 101,
+      "Frequency": "EVERY",
+      "Interval": {
+        "IntervalPos": 0,
+        "Expr": {
+          "NumPos": 115,
+          "NumEnd": 116,
+          "Literal": "1",
+          "Base": 10
+        },
+        "Unit": {
+          "Name": "DAY",
+          "QuoteType": 1,
+          "NamePos": 117,
+          "NameEnd": 120
+        }
+      },
+      "Offset": {
+        "IntervalPos": 0,
+        "Expr": {
+          "NumPos": 128,
+          "NumEnd": 130,
+          "Literal": "30",
+          "Base": 10
+        },
+        "Unit": {
+          "Name": "MINUTES",
+          "QuoteType": 1,
+          "NamePos": 131,
+          "NameEnd": 138
+        }
+      }
+    },
+    "RandomizeFor": null,
+    "DependsOn": null,
+    "Settings": null,
+    "HasAppend": false,
+    "Engine": null,
+    "TableSchema": null,
+    "HasEmpty": false,
+    "Destination": {
+      "ToPos": 139,
+      "TableIdentifier": {
+        "Database": {
+          "Name": "db",
+          "QuoteType": 1,
+          "NamePos": 142,
+          "NameEnd": 144
+        },
+        "Table": {
+          "Name": "t",
+          "QuoteType": 1,
+          "NamePos": 145,
+          "NameEnd": 146
+        }
+      },
+      "TableSchema": null
+    },
+    "SubQuery": {
+      "HasParen": false,
+      "Select": {
+        "SelectPos": 150,
+        "StatementEnd": 158,
+        "With": null,
+        "Top": null,
+        "HasDistinct": false,
+        "DistinctOn": null,
+        "SelectItems": [
+          {
+            "Expr": {
+              "NumPos": 157,
+              "NumEnd": 158,
+              "Literal": "1",
+              "Base": 10
+            },
+            "Modifiers": [],
+            "Alias": null
+          }
+        ],
+        "From": null,
+        "Window": null,
+        "Prewhere": null,
+        "Where": null,
+        "GroupBy": null,
+        "WithTotal": false,
+        "Having": null,
+        "Qualify": null,
+        "OrderBy": null,
+        "LimitBy": null,
+        "Limit": null,
+        "Settings": null,
+        "Format": null,
+        "UnionAll": null,
+        "UnionDistinct": null,
+        "Except": null,
+        "Intersect": null
+      }
+    },
+    "Populate": false,
+    "Comment": null,
+    "Definer": null,
+    "SQLSecurity": ""
+  },
+  {
+    "CreatePos": 160,
+    "StatementEnd": 251,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 173,
+        "NameEnd": 174
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "TableSchema": {
+      "SchemaPos": 175,
+      "SchemaEnd": 187,
+      "Columns": [
+        {
+          "NamePos": 176,
+          "ColumnEnd": 187,
+          "Name": {
+            "Ident": {
+              "Name": "ts",
+              "QuoteType": 1,
+              "NamePos": 176,
+              "NameEnd": 178
+            },
+            "DotIdent": null
+          },
+          "Type": {
+            "Name": {
+              "Name": "DateTime",
+              "QuoteType": 1,
+              "NamePos": 179,
+              "NameEnd": 187
+            }
+          },
+          "NotNull": null,
+          "Nullable": null,
+          "DefaultExpr": null,
+          "MaterializedExpr": null,
+          "AliasExpr": null,
+          "Codec": null,
+          "TTL": null,
+          "Comment": null,
+          "CompressionCodec": null
+        }
+      ],
+      "AliasTable": null,
+      "TableFunction": null
+    },
+    "Engine": {
+      "EnginePos": 189,
+      "EngineEnd": 251,
+      "Name": "MergeTree",
+      "Params": null,
+      "PrimaryKey": null,
+      "PartitionBy": null,
+      "SampleBy": null,
+      "TTL": {
+        "TTLPos": 220,
+        "ListEnd": 251,
+        "Items": [
+          {
+            "TTLPos": 220,
+            "Expr": {
+              "LeftExpr": {
+                "Name": "ts",
+                "QuoteType": 1,
+                "NamePos": 224,
+                "NameEnd": 226
+              },
+              "Operation": "+",
+              "RightExpr": {
+                "IntervalPos": 229,
+                "Expr": {
+                  "NumPos": 238,
+                  "NumEnd": 239,
+                  "Literal": "3",
+                  "Base": 10
+                },
+                "Unit": {
+                  "Name": "DAYS",
+                  "QuoteType": 1,
+                  "NamePos": 240,
+                  "NameEnd": 244
+                }
+              },
+              "HasGlobal": false,
+              "HasNot": false
+            },
+            "Policy": {
+              "Item": {
+                "RulePos": 245,
+                "ToVolume": null,
+                "ToDisk": null,
+                "Action": {
+                  "ActionPos": 245,
+                  "ActionEnd": 251,
+                  "Action": "DELETE",
+                  "Codec": null
+                },
+                "GroupBy": null,
+                "Set": null
+              },
+              "Where": null
+            }
+          }
+        ]
+      },
+      "Settings": null,
+      "OrderBy": {
+        "OrderPos": 208,
+        "ListEnd": 219,
+        "Items": [
+          {
+            "OrderPos": 208,
+            "Expr": {
+              "Name": "ts",
+              "QuoteType": 1,
+              "NamePos": 217,
+              "NameEnd": 219
+            },
+            "Alias": null,
+            "Direction": "",
+            "Fill": null
+          }
+        ],
+        "Interpolate": null
+      }
+    },
+    "SubQuery": null,
+    "TableFunction": null,
+    "HasTemporary": false,
+    "Comment": null
+  },
+  {
+    "SelectPos": 253,
+    "StatementEnd": 349,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "ExtractPos": 260,
+          "ExtractEnd": 281,
+          "Parameters": [
+            {
+              "Interval": {
+                "Name": "YEARS",
+                "QuoteType": 1,
+                "NamePos": 268,
+                "NameEnd": 273
+              },
+              "FromPos": 274,
+              "FromExpr": {
+                "Name": "ts",
+                "QuoteType": 1,
+                "NamePos": 279,
+                "NameEnd": 281
+              }
+            }
+          ]
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "ExtractPos": 284,
+          "ExtractEnd": 307,
+          "Parameters": [
+            {
+              "Interval": {
+                "Name": "MINUTES",
+                "QuoteType": 1,
+                "NamePos": 292,
+                "NameEnd": 299
+              },
+              "FromPos": 300,
+              "FromExpr": {
+                "Name": "ts",
+                "QuoteType": 1,
+                "NamePos": 305,
+                "NameEnd": 307
+              }
+            }
+          ]
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "ExtractPos": 310,
+          "ExtractEnd": 341,
+          "Parameters": [
+            {
+              "Interval": {
+                "Name": "SQL_TSI_QUARTER",
+                "QuoteType": 1,
+                "NamePos": 318,
+                "NameEnd": 333
+              },
+              "FromPos": 334,
+              "FromExpr": {
+                "Name": "ts",
+                "QuoteType": 1,
+                "NamePos": 339,
+                "NameEnd": 341
+              }
+            }
+          ]
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": {
+      "FromPos": 343,
+      "Expr": {
+        "Table": {
+          "TablePos": 348,
+          "TableEnd": 349,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 348,
+              "NameEnd": 349
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 349,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "UnionAll": null,
+    "UnionDistinct": null,
+    "Except": null,
+    "Intersect": null
+  }
+]
