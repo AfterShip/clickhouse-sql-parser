@@ -279,10 +279,19 @@ func (d *DestinationClause) Accept(visitor ASTVisitor) error {
 	return visitor.VisitDestinationExpr(d)
 }
 
+// ConstraintKind is the keyword between the name of a constraint and its expression.
+type ConstraintKind string
+
+const (
+	ConstraintKindCheck  ConstraintKind = "CHECK"
+	ConstraintKindAssume ConstraintKind = "ASSUME"
+)
+
 type ConstraintClause struct {
 	ConstraintPos Pos
 	Constraint    *Ident
 	Expr          Expr
+	Kind          ConstraintKind `json:",omitempty"`
 }
 
 func (c *ConstraintClause) Pos() Pos {
