@@ -1,0 +1,460 @@
+[
+  {
+    "SelectPos": 0,
+    "StatementEnd": 57,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "TypePos": 7,
+          "Type": "DATE",
+          "Value": {
+            "LiteralPos": 12,
+            "LiteralEnd": 24,
+            "Literal": "2020-01-01"
+          }
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "TypePos": 26,
+          "Type": "TIMESTAMP",
+          "Value": {
+            "LiteralPos": 36,
+            "LiteralEnd": 57,
+            "Literal": "2020-01-01 00:00:00"
+          }
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": null,
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "UnionAll": null,
+    "UnionDistinct": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 59,
+    "StatementEnd": 139,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "LeftExpr": {
+            "TypePos": 66,
+            "Type": "DATE",
+            "Value": {
+              "LiteralPos": 71,
+              "LiteralEnd": 83,
+              "Literal": "2020-01-01"
+            }
+          },
+          "Operation": "+",
+          "RightExpr": {
+            "NumPos": 86,
+            "NumEnd": 87,
+            "Literal": "1",
+            "Base": 10
+          },
+          "HasGlobal": false,
+          "HasNot": false
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "Name": {
+            "Name": "toDate",
+            "QuoteType": 1,
+            "NamePos": 89,
+            "NameEnd": 95
+          },
+          "Params": {
+            "LeftParenPos": 95,
+            "RightParenPos": 100,
+            "Items": {
+              "ListPos": 96,
+              "ListEnd": 100,
+              "HasDistinct": false,
+              "Items": [
+                {
+                  "Expr": {
+                    "Name": "date",
+                    "QuoteType": 1,
+                    "NamePos": 96,
+                    "NameEnd": 100
+                  },
+                  "Alias": null
+                }
+              ]
+            },
+            "ColumnArgList": null
+          }
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": {
+      "FromPos": 102,
+      "Expr": {
+        "Table": {
+          "TablePos": 107,
+          "TableEnd": 108,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 107,
+              "NameEnd": 108
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 108,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": {
+      "WherePos": 109,
+      "Expr": {
+        "LeftExpr": {
+          "Name": "date",
+          "QuoteType": 1,
+          "NamePos": 115,
+          "NameEnd": 119
+        },
+        "Operation": "\u003e",
+        "RightExpr": {
+          "TypePos": 122,
+          "Type": "DATE",
+          "Value": {
+            "LiteralPos": 127,
+            "LiteralEnd": 139,
+            "Literal": "2020-01-01"
+          }
+        },
+        "HasGlobal": false,
+        "HasNot": false
+      }
+    },
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "UnionAll": null,
+    "UnionDistinct": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 141,
+    "StatementEnd": 170,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "Name": "date",
+          "QuoteType": 1,
+          "NamePos": 148,
+          "NameEnd": 152
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "Name": "timestamp",
+          "QuoteType": 1,
+          "NamePos": 154,
+          "NameEnd": 163
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": {
+      "FromPos": 164,
+      "Expr": {
+        "Table": {
+          "TablePos": 169,
+          "TableEnd": 170,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 169,
+              "NameEnd": 170
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 170,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "UnionAll": null,
+    "UnionDistinct": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 172,
+    "StatementEnd": 195,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "IntervalPos": 179,
+          "Expr": {
+            "LiteralPos": 188,
+            "LiteralEnd": 195,
+            "Literal": "1 day"
+          },
+          "Unit": null
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": null,
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "UnionAll": null,
+    "UnionDistinct": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 197,
+    "StatementEnd": 228,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "LeftExpr": {
+            "Name": {
+              "Name": "now",
+              "QuoteType": 1,
+              "NamePos": 204,
+              "NameEnd": 207
+            },
+            "Params": {
+              "LeftParenPos": 207,
+              "RightParenPos": 208,
+              "Items": {
+                "ListPos": 208,
+                "ListEnd": 208,
+                "HasDistinct": false,
+                "Items": []
+              },
+              "ColumnArgList": null
+            }
+          },
+          "Operation": "+",
+          "RightExpr": {
+            "IntervalPos": 212,
+            "Expr": {
+              "LiteralPos": 221,
+              "LiteralEnd": 228,
+              "Literal": "1 day"
+            },
+            "Unit": null
+          },
+          "HasGlobal": false,
+          "HasNot": false
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": null,
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "UnionAll": null,
+    "UnionDistinct": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 230,
+    "StatementEnd": 296,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "IntervalPos": 237,
+          "Expr": {
+            "LiteralPos": 246,
+            "LiteralEnd": 249,
+            "Literal": "1"
+          },
+          "Unit": {
+            "Name": "DAY",
+            "QuoteType": 1,
+            "NamePos": 250,
+            "NameEnd": 253
+          }
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "IntervalPos": 255,
+          "Expr": {
+            "LeftExpr": {
+              "NumPos": 264,
+              "NumEnd": 265,
+              "Literal": "2",
+              "Base": 10
+            },
+            "Operation": "+",
+            "RightExpr": {
+              "NumPos": 268,
+              "NumEnd": 269,
+              "Literal": "1",
+              "Base": 10
+            },
+            "HasGlobal": false,
+            "HasNot": false
+          },
+          "Unit": {
+            "Name": "HOUR",
+            "QuoteType": 1,
+            "NamePos": 270,
+            "NameEnd": 274
+          }
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "IntervalPos": 276,
+          "Expr": {
+            "LeftExpr": {
+              "LiteralPos": 285,
+              "LiteralEnd": 288,
+              "Literal": "1"
+            },
+            "Operation": "+",
+            "RightExpr": {
+              "NumPos": 291,
+              "NumEnd": 292,
+              "Literal": "2",
+              "Base": 10
+            },
+            "HasGlobal": false,
+            "HasNot": false
+          },
+          "Unit": {
+            "Name": "DAY",
+            "QuoteType": 1,
+            "NamePos": 293,
+            "NameEnd": 296
+          }
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": null,
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "UnionAll": null,
+    "UnionDistinct": null,
+    "Except": null,
+    "Intersect": null
+  }
+]

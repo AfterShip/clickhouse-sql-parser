@@ -595,7 +595,14 @@ func (p *Parser) parseColumnExpr(pos Pos) (Expr, error) { //nolint:funlen
 			return nil, err
 		}
 		if nextToken != nil && nextToken.Kind == TokenKindString {
-			return p.parseString(p.Pos())
+			typePos := p.Pos()
+			typeName := strings.ToUpper(p.current().String)
+			_ = p.lexer.consumeToken()
+			value, err := p.parseString(p.Pos())
+			if err != nil {
+				return nil, err
+			}
+			return &TypedStringLiteral{TypePos: typePos, Type: typeName, Value: value}, nil
 		}
 		return p.parseIdentOrFunction(pos)
 	case p.matchKeyword(KeywordCast):
@@ -779,11 +786,27 @@ func (p *Parser) parseInterval(requireKeyword bool) (*IntervalExpr, error) {
 			return nil, err
 		}
 	}
+	startsWithString := requireKeyword && p.matchTokenKind(TokenKindString)
+	savedState := p.lexer.saveState()
 	expr, err := p.parseExpr(p.Pos())
-	if err != nil {
-		return nil, err
+	if err == nil {
+		var interval *IntervalExpr
+		if interval, err = p.parseIntervalUnit(intervalPos, expr); err == nil {
+			return interval, nil
+		}
 	}
+	// INTERVAL '1 day' carries its unit in the string. It is read only when the string has no unit after it,
+	// as ClickHouse does: INTERVAL '1' + 2 DAY is a value.
+	if startsWithString {
+		p.lexer.restoreState(savedState)
+		if str, strErr := p.parseString(p.Pos()); strErr == nil {
+			return &IntervalExpr{IntervalPos: intervalPos, Expr: str}, nil
+		}
+	}
+	return nil, err
+}
 
+func (p *Parser) parseIntervalUnit(intervalPos Pos, expr Expr) (*IntervalExpr, error) {
 	// The unit is read as any keyword rather than a bare identifier: most of the
 	// spellings ClickHouse accepts (MINUTES, SECOND, MS, SQL_TSI_YEAR...) are
 	// keywords to the lexer, and the accepted set is decided by
