@@ -1,0 +1,131 @@
+[
+  {
+    "SelectPos": 0,
+    "StatementEnd": 56,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "NumPos": 7,
+          "NumEnd": 8,
+          "Literal": "1",
+          "Base": 10
+        },
+        "Modifiers": [],
+        "Alias": {
+          "Name": "a\\\"b",
+          "QuoteType": 2,
+          "NamePos": 13,
+          "NameEnd": 17
+        }
+      },
+      {
+        "Expr": {
+          "NumPos": 20,
+          "NumEnd": 21,
+          "Literal": "2",
+          "Base": 10
+        },
+        "Modifiers": [],
+        "Alias": {
+          "Name": "a\\`b",
+          "QuoteType": 3,
+          "NamePos": 26,
+          "NameEnd": 30
+        }
+      },
+      {
+        "Expr": {
+          "NumPos": 33,
+          "NumEnd": 34,
+          "Literal": "3",
+          "Base": 10
+        },
+        "Modifiers": [],
+        "Alias": {
+          "Name": "c\"\"d",
+          "QuoteType": 2,
+          "NamePos": 39,
+          "NameEnd": 43
+        }
+      },
+      {
+        "Expr": {
+          "NumPos": 46,
+          "NumEnd": 47,
+          "Literal": "4",
+          "Base": 10
+        },
+        "Modifiers": [],
+        "Alias": {
+          "Name": "c``d",
+          "QuoteType": 3,
+          "NamePos": 52,
+          "NameEnd": 56
+        }
+      }
+    ],
+    "From": null,
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "UnionAll": null,
+    "UnionDistinct": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 59,
+    "StatementEnd": 95,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "NumPos": 66,
+          "NumEnd": 67,
+          "Literal": "1",
+          "Base": 10
+        },
+        "Modifiers": [],
+        "Alias": {
+          "Name": "x\\\", 2 AS y, 3 AS z -- ",
+          "QuoteType": 2,
+          "NamePos": 72,
+          "NameEnd": 95
+        }
+      }
+    ],
+    "From": null,
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "UnionAll": null,
+    "UnionDistinct": null,
+    "Except": null,
+    "Intersect": null
+  }
+]

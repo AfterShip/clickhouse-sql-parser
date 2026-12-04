@@ -194,6 +194,9 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT 1 /*",
 		"SELECT 1 +> 2",
 		"SELECT * FROM",
+		// A backslash escapes the closing quote, so these identifiers are unclosed
+		`SELECT 1 AS "a\"`,
+		"SELECT 1 AS `a\\`",
 		// WITH FILL error cases
 		"SELECT n FROM t ORDER BY n WITH",                             // WITH without FILL
 		"SELECT n FROM t ORDER BY n FILL",                             // FILL without WITH

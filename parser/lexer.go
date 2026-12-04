@@ -199,8 +199,9 @@ func (l *Lexer) consumeNumber() error {
 func (l *Lexer) consumeIdent(_ Pos) error {
 	token := &Token{}
 	quoteType := Unquoted
-	if l.peekOk(0) && (l.peekN(0) == '`' || l.peekN(0) == '"') {
-		if l.peekOk(0) && l.peekN(0) == '`' {
+	delimiter := l.peekN(0)
+	if delimiter == '`' || delimiter == '"' {
+		if delimiter == '`' {
 			quoteType = BackTicks
 		} else {
 			quoteType = DoubleQuote
@@ -217,12 +218,8 @@ func (l *Lexer) consumeIdent(_ Pos) error {
 			i++
 		}
 	} else {
-		for l.peekOk(i) && (quoteType == BackTicks && l.peekN(i) != '`' ||
-			quoteType == DoubleQuote && l.peekN(i) != '"') {
-			i++
-		}
-		if !l.peekOk(i) || (quoteType == BackTicks && l.peekN(i) != '`') ||
-			(quoteType == DoubleQuote && l.peekN(i) != '"') {
+		i = l.scanQuotedBody(0, delimiter)
+		if !l.peekOk(i) {
 			return fmt.Errorf("unclosed quoted identifier: %s", l.slice(0, i))
 		}
 	}
@@ -305,9 +302,9 @@ func (l *Lexer) tryConsumeHeredoc() bool {
 	return true
 }
 
-func (l *Lexer) consumeString() error {
-	i := 1
-	endChar := byte('\'')
+// scanQuotedBody returns the index of the closing delimiter, or the end of
+// input if there is none. Leave escape sequences intact in the token text.
+func (l *Lexer) scanQuotedBody(i int, delimiter byte) int {
 	for l.peekOk(i) {
 		c := l.peekN(i)
 		// backslash escape
@@ -318,10 +315,8 @@ func (l *Lexer) consumeString() error {
 			}
 			continue
 		}
-		// single quote
-		if c == endChar {
-			// double single quote ''
-			if l.peekOk(i+1) && l.peekN(i+1) == endChar {
+		if c == delimiter {
+			if l.peekOk(i+1) && l.peekN(i+1) == delimiter {
 				i += 2
 				continue
 			}
@@ -329,7 +324,12 @@ func (l *Lexer) consumeString() error {
 		}
 		i++
 	}
-	if !l.peekOk(i) || l.peekN(i) != endChar {
+	return i
+}
+
+func (l *Lexer) consumeString() error {
+	i := l.scanQuotedBody(1, '\'')
+	if !l.peekOk(i) {
 		return errors.New("invalid string")
 	}
 	l.currentToken = &Token{
