@@ -1261,6 +1261,34 @@ func (p *Parser) parseSetOperation(selectStmt *SelectQuery) error {
 		default:
 			return fmt.Errorf("expected ALL or DISTINCT, got %s", p.currentTokenKind())
 		}
+	case p.tryConsumeKeywords(KeywordExcept, KeywordAll):
+		exceptAllExpr, err := p.parseSelectQuery(p.Pos())
+		if err != nil {
+			return err
+		}
+		selectStmt.ExceptAll = exceptAllExpr
+		selectStmt.StatementEnd = exceptAllExpr.End()
+	case p.tryConsumeKeywords(KeywordExcept, KeywordDistinct):
+		exceptDistinctExpr, err := p.parseSelectQuery(p.Pos())
+		if err != nil {
+			return err
+		}
+		selectStmt.ExceptDistinct = exceptDistinctExpr
+		selectStmt.StatementEnd = exceptDistinctExpr.End()
+	case p.tryConsumeKeywords(KeywordIntersect, KeywordAll):
+		intersectAllExpr, err := p.parseSelectQuery(p.Pos())
+		if err != nil {
+			return err
+		}
+		selectStmt.IntersectAll = intersectAllExpr
+		selectStmt.StatementEnd = intersectAllExpr.End()
+	case p.tryConsumeKeywords(KeywordIntersect, KeywordDistinct):
+		intersectDistinctExpr, err := p.parseSelectQuery(p.Pos())
+		if err != nil {
+			return err
+		}
+		selectStmt.IntersectDistinct = intersectDistinctExpr
+		selectStmt.StatementEnd = intersectDistinctExpr.End()
 	case p.tryConsumeKeywords(KeywordExcept):
 		exceptExpr, err := p.parseSelectQuery(p.Pos())
 		if err != nil {
