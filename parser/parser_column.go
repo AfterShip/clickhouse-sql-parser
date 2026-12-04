@@ -419,6 +419,7 @@ var clauseStarterKeywords = []string{
 	KeywordHaving, KeywordWindow, KeywordQualify, KeywordOrder, KeywordLimit,
 	KeywordOffset, KeywordSettings, KeywordFormat, KeywordUnion,
 	KeywordExcept, KeywordIntersect,
+	KeywordFetch,
 }
 
 // matchClauseStarterKeyword reports whether the current token is one of the
