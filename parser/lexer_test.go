@@ -213,14 +213,45 @@ func TestConsumeNumber(t *testing.T) {
 			"1.2.3",
 			"1..2",
 			"1e2.3",
-			"0x1.8",
 			"1p5",
 			"1P5",
+			// a digit separator goes between two digits
+			"1__0",
+			"0x_1",
+			// binary has no point or exponent, and only a lower case prefix
+			"0b2",
+			"0b1.1",
+			"0B101",
+			// a hexadecimal point has digits before it
+			"0x.8p1",
 		}
 		for _, n := range invalidNumbers {
 			lexer := NewLexer(n)
 			err := lexer.consumeToken()
 			require.Error(t, err, "input %q", n)
+		}
+	})
+
+	t.Run("Binary, hexadecimal float and digit-separated numbers", func(t *testing.T) {
+		for _, c := range []struct {
+			input string
+			kind  TokenKind
+			base  int
+		}{
+			{"0b101", TokenKindInt, 2},
+			{"0X1F", TokenKindInt, 16},
+			{"0x1.8", TokenKindFloat, 16},
+			{"0x1P-4", TokenKindFloat, 16},
+			{"1_000", TokenKindInt, 10},
+			{"0x1_F", TokenKindInt, 16},
+			{"1e1_0", TokenKindFloat, 10},
+		} {
+			lexer := NewLexer(c.input)
+			require.NoError(t, lexer.consumeToken(), c.input)
+			require.Equal(t, c.kind, lexer.currentToken.Kind, c.input)
+			require.Equal(t, c.base, lexer.currentToken.Base, c.input)
+			require.Equal(t, c.input, lexer.currentToken.String, c.input)
+			require.True(t, lexer.isEOF(), c.input)
 		}
 	})
 

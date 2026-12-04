@@ -64,7 +64,7 @@ type Token struct {
 
 	Kind             TokenKind
 	String           string
-	Base             int // 10 or 16 on TokenKindInt
+	Base             int // 2, 10 or 16 on a number
 	QuoteType        int
 	heredocDelimiter string
 }
@@ -131,9 +131,15 @@ func (l *Lexer) consumeNumber() error {
 		// skip sign
 		i++
 	}
-	if l.peekOk(i+1) && l.peekN(i) == '0' && l.peekN(i+1) == 'x' {
-		i += 2
-		base = 16
+	if l.peekOk(i+1) && l.peekN(i) == '0' {
+		switch l.peekN(i + 1) {
+		case 'x', 'X':
+			i += 2
+			base = 16
+		case 'b':
+			i += 2
+			base = 2
+		}
 	}
 
 	hasExp := false
@@ -143,28 +149,40 @@ func (l *Lexer) consumeNumber() error {
 	// bare prefix followed by a non-digit ("0x;") is rejected rather than
 	// lexed as an empty hex literal
 	hasNumberPart := false
+	// isDigit tells the digits of the number from the digits of its exponent, which are decimal in every base.
+	isDigit := func(c byte) bool {
+		switch {
+		case hasExp:
+			return IsDigit(c)
+		case base == 16:
+			return IsHexDigit(c)
+		case base == 2:
+			return c == '0' || c == '1'
+		}
+		return IsDigit(c)
+	}
 	for l.peekOk(i) {
 		c := l.peekN(i)
 		switch {
-		case base == 10 && IsDigit(c):
+		case isDigit(c):
 			hasNumberPart = true
 			i++
 			continue
-		case base == 16 && IsHexDigit(c):
-			hasNumberPart = true
+		case c == '_' && i > 0 && isDigit(l.peekN(i-1)) && l.peekOk(i+1) && isDigit(l.peekN(i+1)):
+			// a digit separator goes between two digits
 			i++
 			continue
 		case c == '.': // float
-			// a second dot ("1.2.3"), a dot after the exponent ("1e2.3") or
-			// a dot in a hex literal ("0x1.8") cannot start a valid number tail
-			if hasDot || hasExp || base == 16 {
+			// a second dot ("1.2.3"), a dot after the exponent ("1e2.3"), a dot in a binary literal ("0b1.1") and a
+			// dot with no digit before it in a hex literal ("0x.8") cannot start a valid number tail
+			if hasDot || hasExp || base == 2 || (base == 16 && !hasNumberPart) {
 				return errors.New("invalid number")
 			}
 			hasDot = true
 			tokenKind = TokenKindFloat
 			i++
 			continue
-		case base != 16 && (c == 'e' || c == 'E'):
+		case (base == 10 && (c == 'e' || c == 'E')) || (base == 16 && hasNumberPart && (c == 'p' || c == 'P')):
 			if hasExp {
 				return errors.New("invalid number")
 			}
