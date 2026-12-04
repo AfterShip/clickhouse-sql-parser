@@ -1721,6 +1721,9 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 		expr, err = p.parseShowWithPolicies(pos)
 	case p.matchKeyword(KeywordDesc), p.matchKeyword(KeywordDescribe):
 		expr, err = p.parseDescribeStmt(pos)
+	// EXISTS (SELECT ...) is an expression, so a statement is EXISTS followed by what it asks about.
+	case p.matchKeyword(KeywordExists) && !p.peekTokenKind(TokenKindLParen):
+		expr, err = p.parseExistsStmt(pos)
 	default:
 		if p.current() == nil {
 			return nil, errors.New("unexpected end of input")

@@ -381,6 +381,54 @@ func (p *Parser) parseCheckStmt(pos Pos) (*CheckStmt, error) {
 	}, nil
 }
 
+func (p *Parser) parseExistsStmt(pos Pos) (*ExistsStmt, error) {
+	if err := p.expectKeyword(KeywordExists); err != nil {
+		return nil, err
+	}
+
+	stmt := &ExistsStmt{ExistsPos: pos}
+	var kind []string
+	temporary := p.tryConsumeKeywords(KeywordTemporary)
+	if temporary {
+		kind = append(kind, KeywordTemporary)
+	}
+
+	// A temporary object is a table or a view. DICTIONARY has no temporary form, and after TEMPORARY a DATABASE is a
+	// table name.
+	isDatabase := false
+	switch {
+	case p.matchOneOfKeywords(KeywordTable, KeywordView):
+		kind = append(kind, strings.ToUpper(p.current().String))
+		_ = p.lexer.consumeToken()
+	case p.matchKeyword(KeywordDictionary):
+		if temporary {
+			return nil, fmt.Errorf("EXISTS TEMPORARY DICTIONARY is not possible")
+		}
+		kind = append(kind, KeywordDictionary)
+		_ = p.lexer.consumeToken()
+	case !temporary && p.matchKeyword(KeywordDatabase):
+		kind = append(kind, KeywordDatabase)
+		isDatabase = true
+		_ = p.lexer.consumeToken()
+	}
+	stmt.Kind = strings.Join(kind, " ")
+
+	if isDatabase {
+		name, err := p.parseIdent()
+		if err != nil {
+			return nil, err
+		}
+		stmt.Name = &TableIdentifier{Table: name}
+		return stmt, nil
+	}
+	name, err := p.parseTableIdentifier(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	stmt.Name = name
+	return stmt, nil
+}
+
 func (p *Parser) parseRoleName(_ Pos) (*RoleName, error) {
 	switch {
 	case p.matchTokenKind(TokenKindIdent):
