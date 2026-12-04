@@ -1208,6 +1208,18 @@ func (p *Parser) parseSelectQuery(_ Pos) (*SelectQuery, error) {
 			selectStmt.StatementEnd = settings.End()
 		}
 
+		// INTO OUTFILE cannot follow a SETTINGS that follows the ')'.
+		var outfile *IntoOutfileClause
+		if settings == nil {
+			if outfile, err = p.tryParseIntoOutfile(p.Pos()); err != nil {
+				return nil, err
+			}
+		}
+		if outfile != nil {
+			selectStmt.IntoOutfile = outfile
+			selectStmt.StatementEnd = outfile.End()
+		}
+
 		format, err := p.tryParseFormat(p.Pos())
 		if err != nil {
 			return nil, err
@@ -1217,16 +1229,36 @@ func (p *Parser) parseSelectQuery(_ Pos) (*SelectQuery, error) {
 			selectStmt.StatementEnd = format.End()
 		}
 
+		// SETTINGS after INTO OUTFILE or FORMAT is a second SETTINGS when one followed the ')', which ClickHouse rejects.
+		if settings == nil && (outfile != nil || format != nil) {
+			outputSettings, err := p.tryParseSettingsClause(p.Pos())
+			if err != nil {
+				return nil, err
+			}
+			if outputSettings != nil {
+				selectStmt.OutputSettings = outputSettings
+				selectStmt.StatementEnd = outputSettings.End()
+				if p.matchKeyword(KeywordFormat) {
+					return nil, fmt.Errorf("FORMAT cannot follow the SETTINGS after the output clauses")
+				}
+			}
+		}
+
 		// ClickHouse allows a set operator after ')' only when no SETTINGS
 		// or FORMAT was consumed: (SELECT 1) SETTINGS a=1 UNION ALL SELECT 2
 		// is a syntax error there.
-		if settings != nil || format != nil {
+		// The same goes for INTO OUTFILE.
+		if settings != nil || outfile != nil || format != nil {
 			return selectStmt, nil
 		}
 	} else {
 		selectStmt, err = p.parseSelectStmt(p.Pos())
 		if err != nil {
 			return nil, err
+		}
+		// A set operator cannot follow INTO OUTFILE or the SETTINGS after the output clauses, as after a ')'.
+		if selectStmt.IntoOutfile != nil || selectStmt.OutputSettings != nil {
+			return selectStmt, nil
 		}
 	}
 
@@ -1410,6 +1442,14 @@ func (p *Parser) parseSelectStmt(pos Pos) (*SelectQuery, error) { // nolint: fun
 		statementEnd = settings.End()
 	}
 
+	outfile, err := p.tryParseIntoOutfile(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	if outfile != nil {
+		statementEnd = outfile.End()
+	}
+
 	format, err := p.tryParseFormat(p.Pos())
 	if err != nil {
 		return nil, err
@@ -1418,7 +1458,21 @@ func (p *Parser) parseSelectStmt(pos Pos) (*SelectQuery, error) { // nolint: fun
 		statementEnd = format.End()
 	}
 
-	return &SelectQuery{
+	// A SETTINGS that follows INTO OUTFILE or FORMAT applies to the whole query.
+	var outputSettings *SettingsClause
+	if outfile != nil || format != nil {
+		if outputSettings, err = p.tryParseSettingsClause(p.Pos()); err != nil {
+			return nil, err
+		}
+		if outputSettings != nil {
+			statementEnd = outputSettings.End()
+			if p.matchKeyword(KeywordFormat) {
+				return nil, fmt.Errorf("FORMAT cannot follow the SETTINGS after the output clauses")
+			}
+		}
+	}
+
+	selectStmt := &SelectQuery{
 		With:         withClause,
 		SelectPos:    pos,
 		StatementEnd: statementEnd,
@@ -1439,7 +1493,10 @@ func (p *Parser) parseSelectStmt(pos Pos) (*SelectQuery, error) { // nolint: fun
 		Settings:     settings,
 		Format:       format,
 		WithTotal:    withTotal,
-	}, nil
+	}
+	selectStmt.IntoOutfile = outfile
+	selectStmt.OutputSettings = outputSettings
+	return selectStmt, nil
 }
 
 func (p *Parser) parseCTEStmt(pos Pos) (*CTEStmt, error) {
