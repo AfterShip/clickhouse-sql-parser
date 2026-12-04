@@ -45,6 +45,24 @@ func TestGroupByClauseEnd(t *testing.T) {
 	require.Equal(t, Pos(len(sql)), stmt.GroupBy.End())
 }
 
+func TestLimitClauseEnd(t *testing.T) {
+	for _, clause := range []string{
+		"LIMIT 12, 34",
+		"LIMIT 34 OFFSET 12",
+		"OFFSET 12",
+		"LIMIT 12, 34 WITH TIES",
+		"LIMIT 1 BY a LIMIT 12, 34",
+	} {
+		t.Run(clause, func(t *testing.T) {
+			sql := "SELECT * FROM t ORDER BY a " + clause
+			stmt := parseOneStmt(t, sql+"  ;").(*SelectQuery)
+			require.NotNil(t, stmt.Limit)
+			require.Equal(t, Pos(len(sql)), stmt.Limit.End())
+			require.Equal(t, Pos(len(sql)), stmt.End())
+		})
+	}
+}
+
 func TestIsNullExprPositions(t *testing.T) {
 	sql := "SELECT a IS NULL"
 	stmt := parseOneStmt(t, sql).(*SelectQuery)
