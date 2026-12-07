@@ -251,7 +251,7 @@
   },
   {
     "SelectPos": 172,
-    "StatementEnd": 195,
+    "StatementEnd": 243,
     "With": null,
     "Top": null,
     "HasDistinct": false,
@@ -264,6 +264,32 @@
             "LiteralPos": 188,
             "LiteralEnd": 195,
             "Literal": "1 day"
+          },
+          "Unit": null
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "IntervalPos": 197,
+          "Expr": {
+            "LiteralPos": 206,
+            "LiteralEnd": 221,
+            "Literal": "1 day 2 hours"
+          },
+          "Unit": null
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "IntervalPos": 223,
+          "Expr": {
+            "LiteralPos": 232,
+            "LiteralEnd": 243,
+            "Literal": "-1 minute"
           },
           "Unit": null
         },
@@ -290,8 +316,8 @@
     "Intersect": null
   },
   {
-    "SelectPos": 197,
-    "StatementEnd": 228,
+    "SelectPos": 245,
+    "StatementEnd": 276,
     "With": null,
     "Top": null,
     "HasDistinct": false,
@@ -303,15 +329,15 @@
             "Name": {
               "Name": "now",
               "QuoteType": 1,
-              "NamePos": 204,
-              "NameEnd": 207
+              "NamePos": 252,
+              "NameEnd": 255
             },
             "Params": {
-              "LeftParenPos": 207,
-              "RightParenPos": 208,
+              "LeftParenPos": 255,
+              "RightParenPos": 256,
               "Items": {
-                "ListPos": 208,
-                "ListEnd": 208,
+                "ListPos": 256,
+                "ListEnd": 256,
                 "HasDistinct": false,
                 "Items": []
               },
@@ -320,10 +346,10 @@
           },
           "Operation": "+",
           "RightExpr": {
-            "IntervalPos": 212,
+            "IntervalPos": 260,
             "Expr": {
-              "LiteralPos": 221,
-              "LiteralEnd": 228,
+              "LiteralPos": 269,
+              "LiteralEnd": 276,
               "Literal": "1 day"
             },
             "Unit": null
@@ -354,8 +380,8 @@
     "Intersect": null
   },
   {
-    "SelectPos": 230,
-    "StatementEnd": 296,
+    "SelectPos": 278,
+    "StatementEnd": 344,
     "With": null,
     "Top": null,
     "HasDistinct": false,
@@ -363,17 +389,17 @@
     "SelectItems": [
       {
         "Expr": {
-          "IntervalPos": 237,
+          "IntervalPos": 285,
           "Expr": {
-            "LiteralPos": 246,
-            "LiteralEnd": 249,
+            "LiteralPos": 294,
+            "LiteralEnd": 297,
             "Literal": "1"
           },
           "Unit": {
             "Name": "DAY",
             "QuoteType": 1,
-            "NamePos": 250,
-            "NameEnd": 253
+            "NamePos": 298,
+            "NameEnd": 301
           }
         },
         "Modifiers": [],
@@ -381,18 +407,18 @@
       },
       {
         "Expr": {
-          "IntervalPos": 255,
+          "IntervalPos": 303,
           "Expr": {
             "LeftExpr": {
-              "NumPos": 264,
-              "NumEnd": 265,
+              "NumPos": 312,
+              "NumEnd": 313,
               "Literal": "2",
               "Base": 10
             },
             "Operation": "+",
             "RightExpr": {
-              "NumPos": 268,
-              "NumEnd": 269,
+              "NumPos": 316,
+              "NumEnd": 317,
               "Literal": "1",
               "Base": 10
             },
@@ -402,8 +428,8 @@
           "Unit": {
             "Name": "HOUR",
             "QuoteType": 1,
-            "NamePos": 270,
-            "NameEnd": 274
+            "NamePos": 318,
+            "NameEnd": 322
           }
         },
         "Modifiers": [],
@@ -411,17 +437,17 @@
       },
       {
         "Expr": {
-          "IntervalPos": 276,
+          "IntervalPos": 324,
           "Expr": {
             "LeftExpr": {
-              "LiteralPos": 285,
-              "LiteralEnd": 288,
+              "LiteralPos": 333,
+              "LiteralEnd": 336,
               "Literal": "1"
             },
             "Operation": "+",
             "RightExpr": {
-              "NumPos": 291,
-              "NumEnd": 292,
+              "NumPos": 339,
+              "NumEnd": 340,
               "Literal": "2",
               "Base": 10
             },
@@ -431,8 +457,8 @@
           "Unit": {
             "Name": "DAY",
             "QuoteType": 1,
-            "NamePos": 293,
-            "NameEnd": 296
+            "NamePos": 341,
+            "NameEnd": 344
           }
         },
         "Modifiers": [],

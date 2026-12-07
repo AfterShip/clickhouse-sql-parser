@@ -212,8 +212,12 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// CREATE TABLE and the next clause in ALTER TABLE.
 		"CREATE TABLE t (a DateTime, b String) ENGINE = MergeTree ORDER BY a, b",
 		"ALTER TABLE t MODIFY ORDER BY a, b",
-		// INTERVAL takes a unit ClickHouse knows, and DATE and TIMESTAMP take a string
+		// INTERVAL takes a unit ClickHouse knows, a string holds pairs of a number and a unit, and DATE and TIMESTAMP take a string
 		"SELECT INTERVAL 1 FOO",
+		"SELECT INTERVAL '1' foo",
+		"SELECT INTERVAL 'abc'",
+		"SELECT INTERVAL '1 foo'",
+		"SELECT INTERVAL 'x day'",
 		"SELECT DATE 1",
 		"SELECT TIMESTAMP 'x' 'y'",
 		// A broken column value must report an error, not stop the parser

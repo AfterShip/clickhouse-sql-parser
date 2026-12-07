@@ -799,11 +799,45 @@ func (p *Parser) parseInterval(requireKeyword bool) (*IntervalExpr, error) {
 	// as ClickHouse does: INTERVAL '1' + 2 DAY is a value.
 	if startsWithString {
 		p.lexer.restoreState(savedState)
-		if str, strErr := p.parseString(p.Pos()); strErr == nil {
+		if str, strErr := p.parseString(p.Pos()); strErr == nil && isIntervalString(str.Literal) {
 			return &IntervalExpr{IntervalPos: intervalPos, Expr: str}, nil
 		}
 	}
 	return nil, err
+}
+
+// isIntervalString reports whether s is what INTERVAL '...' takes: one or more pairs of a number and an interval unit,
+// as in '1 day 2 hours'.
+func isIntervalString(s string) bool {
+	fields := strings.Fields(s)
+	if len(fields) == 0 || len(fields)%2 != 0 {
+		return false
+	}
+	for i := 0; i < len(fields); i += 2 {
+		if !isIntervalNumber(fields[i]) {
+			return false
+		}
+		if _, ok := canonicalIntervalUnit(fields[i+1]); !ok {
+			return false
+		}
+	}
+	return true
+}
+
+// isIntervalNumber reports whether s is a single number token, with an optional sign.
+func isIntervalNumber(s string) bool {
+	if s != "" && (s[0] == '+' || s[0] == '-') {
+		s = s[1:]
+	}
+	if s == "" || !IsDigit(s[0]) {
+		return false
+	}
+	lexer := NewLexer(s)
+	if err := lexer.consumeToken(); err != nil || lexer.currentToken == nil {
+		return false
+	}
+	kind := lexer.currentToken.Kind
+	return (kind == TokenKindInt || kind == TokenKindFloat) && lexer.isEOF()
 }
 
 func (p *Parser) parseIntervalUnit(intervalPos Pos, expr Expr) (*IntervalExpr, error) {
