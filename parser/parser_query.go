@@ -1241,71 +1241,37 @@ func (p *Parser) parseSelectQuery(_ Pos) (*SelectQuery, error) {
 // The right operand consumes the rest of the chain by recursing into
 // parseSelectQuery, so at most one operator is bound per call.
 func (p *Parser) parseSetOperation(selectStmt *SelectQuery) error {
+	var err error
 	switch {
 	case p.tryConsumeKeywords(KeywordUnion):
-		switch {
-		case p.tryConsumeKeywords(KeywordAll):
-			unionAllExpr, err := p.parseSelectQuery(p.Pos())
-			if err != nil {
-				return err
-			}
-			selectStmt.UnionAll = unionAllExpr
-			selectStmt.StatementEnd = unionAllExpr.End()
-		case p.tryConsumeKeywords(KeywordDistinct):
-			unionDistinctExpr, err := p.parseSelectQuery(p.Pos())
-			if err != nil {
-				return err
-			}
-			selectStmt.UnionDistinct = unionDistinctExpr
-			selectStmt.StatementEnd = unionDistinctExpr.End()
-		default:
+		// ClickHouse rejects a bare UNION unless union_default_mode is set.
+		if !p.matchOneOfKeywords(KeywordAll, KeywordDistinct) {
 			return fmt.Errorf("expected ALL or DISTINCT, got %s", p.currentTokenKind())
 		}
-	case p.tryConsumeKeywords(KeywordExcept, KeywordAll):
-		exceptAllExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.ExceptAll = exceptAllExpr
-		selectStmt.StatementEnd = exceptAllExpr.End()
-	case p.tryConsumeKeywords(KeywordExcept, KeywordDistinct):
-		exceptDistinctExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.ExceptDistinct = exceptDistinctExpr
-		selectStmt.StatementEnd = exceptDistinctExpr.End()
-	case p.tryConsumeKeywords(KeywordIntersect, KeywordAll):
-		intersectAllExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.IntersectAll = intersectAllExpr
-		selectStmt.StatementEnd = intersectAllExpr.End()
-	case p.tryConsumeKeywords(KeywordIntersect, KeywordDistinct):
-		intersectDistinctExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.IntersectDistinct = intersectDistinctExpr
-		selectStmt.StatementEnd = intersectDistinctExpr.End()
+		selectStmt.Union, err = p.parseSetOperand(selectStmt)
 	case p.tryConsumeKeywords(KeywordExcept):
-		exceptExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.Except = exceptExpr
-		selectStmt.StatementEnd = exceptExpr.End()
+		selectStmt.Except, err = p.parseSetOperand(selectStmt)
 	case p.tryConsumeKeywords(KeywordIntersect):
-		intersectExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.Intersect = intersectExpr
-		selectStmt.StatementEnd = intersectExpr.End()
+		selectStmt.Intersect, err = p.parseSetOperand(selectStmt)
 	}
+	return err
+}
 
-	return nil
+// parseSetOperand parses the optional ALL or DISTINCT and the right operand of a set operator,
+// recording the quantifier and StatementEnd on selectStmt.
+func (p *Parser) parseSetOperand(selectStmt *SelectQuery) (*SelectQuery, error) {
+	switch {
+	case p.tryConsumeKeywords(KeywordAll):
+		selectStmt.SetQuantifier = SetQuantifierAll
+	case p.tryConsumeKeywords(KeywordDistinct):
+		selectStmt.SetQuantifier = SetQuantifierDistinct
+	}
+	operand, err := p.parseSelectQuery(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	selectStmt.StatementEnd = operand.End()
+	return operand, nil
 }
 
 func (p *Parser) parseSelectStmt(pos Pos) (*SelectQuery, error) { // nolint: funlen

@@ -210,8 +210,8 @@
               "Limit": null,
               "Settings": null,
               "Format": null,
-              "UnionAll": null,
-              "UnionDistinct": null,
+              "SetQuantifier": "",
+              "Union": null,
               "Except": null,
               "Intersect": null
             }
@@ -304,8 +304,8 @@
     "Limit": null,
     "Settings": null,
     "Format": null,
-    "UnionAll": null,
-    "UnionDistinct": null,
+    "SetQuantifier": "",
+    "Union": null,
     "Except": null,
     "Intersect": null
   }

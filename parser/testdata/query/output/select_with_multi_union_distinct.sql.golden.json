@@ -36,8 +36,8 @@
     "Limit": null,
     "Settings": null,
     "Format": null,
-    "UnionAll": null,
-    "UnionDistinct": {
+    "SetQuantifier": "DISTINCT",
+    "Union": {
       "SelectPos": 30,
       "StatementEnd": 74,
       "With": null,
@@ -74,8 +74,8 @@
       "Limit": null,
       "Settings": null,
       "Format": null,
-      "UnionAll": null,
-      "UnionDistinct": {
+      "SetQuantifier": "DISTINCT",
+      "Union": {
         "SelectPos": 60,
         "StatementEnd": 74,
         "With": null,
@@ -112,8 +112,8 @@
         "Limit": null,
         "Settings": null,
         "Format": null,
-        "UnionAll": null,
-        "UnionDistinct": null,
+        "SetQuantifier": "",
+        "Union": null,
         "Except": null,
         "Intersect": null
       },

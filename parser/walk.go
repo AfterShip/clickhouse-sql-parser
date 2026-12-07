@@ -69,28 +69,13 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Settings, fn) {
 			return false
 		}
-		if !Walk(n.UnionAll, fn) {
-			return false
-		}
-		if !Walk(n.UnionDistinct, fn) {
+		if !Walk(n.Union, fn) {
 			return false
 		}
 		if !Walk(n.Except, fn) {
 			return false
 		}
 		if !Walk(n.Intersect, fn) {
-			return false
-		}
-		if !Walk(n.ExceptAll, fn) {
-			return false
-		}
-		if !Walk(n.ExceptDistinct, fn) {
-			return false
-		}
-		if !Walk(n.IntersectAll, fn) {
-			return false
-		}
-		if !Walk(n.IntersectDistinct, fn) {
 			return false
 		}
 		if !Walk(n.Format, fn) {

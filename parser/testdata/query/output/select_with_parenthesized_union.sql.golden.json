@@ -67,8 +67,8 @@
                 "Limit": null,
                 "Settings": null,
                 "Format": null,
-                "UnionAll": null,
-                "UnionDistinct": null,
+                "SetQuantifier": "",
+                "Union": null,
                 "Except": null,
                 "Intersect": null
               },
@@ -90,7 +90,8 @@
               "Limit": null,
               "Settings": null,
               "Format": null,
-              "UnionAll": {
+              "SetQuantifier": "ALL",
+              "Union": {
                 "SelectPos": 41,
                 "StatementEnd": 56,
                 "InnerQuery": {
@@ -130,8 +131,8 @@
                   "Limit": null,
                   "Settings": null,
                   "Format": null,
-                  "UnionAll": null,
-                  "UnionDistinct": null,
+                  "SetQuantifier": "",
+                  "Union": null,
                   "Except": null,
                   "Intersect": null
                 },
@@ -153,12 +154,11 @@
                 "Limit": null,
                 "Settings": null,
                 "Format": null,
-                "UnionAll": null,
-                "UnionDistinct": null,
+                "SetQuantifier": "",
+                "Union": null,
                 "Except": null,
                 "Intersect": null
               },
-              "UnionDistinct": null,
               "Except": null,
               "Intersect": null
             }
@@ -182,8 +182,8 @@
     "Limit": null,
     "Settings": null,
     "Format": null,
-    "UnionAll": null,
-    "UnionDistinct": null,
+    "SetQuantifier": "",
+    "Union": null,
     "Except": null,
     "Intersect": null
   },
@@ -255,8 +255,8 @@
                 "Limit": null,
                 "Settings": null,
                 "Format": null,
-                "UnionAll": null,
-                "UnionDistinct": null,
+                "SetQuantifier": "",
+                "Union": null,
                 "Except": null,
                 "Intersect": null
               },
@@ -278,8 +278,8 @@
               "Limit": null,
               "Settings": null,
               "Format": null,
-              "UnionAll": null,
-              "UnionDistinct": {
+              "SetQuantifier": "DISTINCT",
+              "Union": {
                 "SelectPos": 105,
                 "StatementEnd": 118,
                 "With": null,
@@ -316,8 +316,8 @@
                 "Limit": null,
                 "Settings": null,
                 "Format": null,
-                "UnionAll": null,
-                "UnionDistinct": null,
+                "SetQuantifier": "",
+                "Union": null,
                 "Except": null,
                 "Intersect": null
               },
@@ -344,8 +344,8 @@
     "Limit": null,
     "Settings": null,
     "Format": null,
-    "UnionAll": null,
-    "UnionDistinct": null,
+    "SetQuantifier": "",
+    "Union": null,
     "Except": null,
     "Intersect": null
   },
@@ -417,8 +417,8 @@
                 "Limit": null,
                 "Settings": null,
                 "Format": null,
-                "UnionAll": null,
-                "UnionDistinct": null,
+                "SetQuantifier": "",
+                "Union": null,
                 "Except": null,
                 "Intersect": null
               },
@@ -440,8 +440,8 @@
               "Limit": null,
               "Settings": null,
               "Format": null,
-              "UnionAll": null,
-              "UnionDistinct": null,
+              "SetQuantifier": "",
+              "Union": null,
               "Except": {
                 "SelectPos": 159,
                 "StatementEnd": 174,
@@ -482,8 +482,8 @@
                   "Limit": null,
                   "Settings": null,
                   "Format": null,
-                  "UnionAll": null,
-                  "UnionDistinct": null,
+                  "SetQuantifier": "",
+                  "Union": null,
                   "Except": null,
                   "Intersect": null
                 },
@@ -505,8 +505,8 @@
                 "Limit": null,
                 "Settings": null,
                 "Format": null,
-                "UnionAll": null,
-                "UnionDistinct": null,
+                "SetQuantifier": "",
+                "Union": null,
                 "Except": null,
                 "Intersect": null
               },
@@ -532,8 +532,8 @@
     "Limit": null,
     "Settings": null,
     "Format": null,
-    "UnionAll": null,
-    "UnionDistinct": null,
+    "SetQuantifier": "",
+    "Union": null,
     "Except": null,
     "Intersect": null
   },
@@ -605,8 +605,8 @@
                 "Limit": null,
                 "Settings": null,
                 "Format": null,
-                "UnionAll": null,
-                "UnionDistinct": null,
+                "SetQuantifier": "",
+                "Union": null,
                 "Except": null,
                 "Intersect": null
               },
@@ -628,8 +628,8 @@
               "Limit": null,
               "Settings": null,
               "Format": null,
-              "UnionAll": null,
-              "UnionDistinct": null,
+              "SetQuantifier": "",
+              "Union": null,
               "Except": null,
               "Intersect": {
                 "SelectPos": 218,
@@ -671,8 +671,8 @@
                   "Limit": null,
                   "Settings": null,
                   "Format": null,
-                  "UnionAll": null,
-                  "UnionDistinct": null,
+                  "SetQuantifier": "",
+                  "Union": null,
                   "Except": null,
                   "Intersect": null
                 },
@@ -694,8 +694,8 @@
                 "Limit": null,
                 "Settings": null,
                 "Format": null,
-                "UnionAll": null,
-                "UnionDistinct": null,
+                "SetQuantifier": "",
+                "Union": null,
                 "Except": null,
                 "Intersect": null
               }
@@ -720,8 +720,8 @@
     "Limit": null,
     "Settings": null,
     "Format": null,
-    "UnionAll": null,
-    "UnionDistinct": null,
+    "SetQuantifier": "",
+    "Union": null,
     "Except": null,
     "Intersect": null
   },
@@ -765,8 +765,8 @@
       "Limit": null,
       "Settings": null,
       "Format": null,
-      "UnionAll": null,
-      "UnionDistinct": null,
+      "SetQuantifier": "",
+      "Union": null,
       "Except": null,
       "Intersect": null
     },
@@ -788,7 +788,8 @@
     "Limit": null,
     "Settings": null,
     "Format": null,
-    "UnionAll": {
+    "SetQuantifier": "ALL",
+    "Union": {
       "SelectPos": 262,
       "StatementEnd": 275,
       "With": null,
@@ -825,12 +826,11 @@
       "Limit": null,
       "Settings": null,
       "Format": null,
-      "UnionAll": null,
-      "UnionDistinct": null,
+      "SetQuantifier": "",
+      "Union": null,
       "Except": null,
       "Intersect": null
     },
-    "UnionDistinct": null,
     "Except": null,
     "Intersect": null
   },
@@ -869,7 +869,8 @@
       "Limit": null,
       "Settings": null,
       "Format": null,
-      "UnionAll": {
+      "SetQuantifier": "ALL",
+      "Union": {
         "SelectPos": 297,
         "StatementEnd": 305,
         "With": null,
@@ -901,12 +902,11 @@
         "Limit": null,
         "Settings": null,
         "Format": null,
-        "UnionAll": null,
-        "UnionDistinct": null,
+        "SetQuantifier": "",
+        "Union": null,
         "Except": null,
         "Intersect": null
       },
-      "UnionDistinct": null,
       "Except": null,
       "Intersect": null
     },
@@ -928,7 +928,8 @@
     "Limit": null,
     "Settings": null,
     "Format": null,
-    "UnionAll": {
+    "SetQuantifier": "ALL",
+    "Union": {
       "SelectPos": 317,
       "StatementEnd": 325,
       "With": null,
@@ -960,12 +961,11 @@
       "Limit": null,
       "Settings": null,
       "Format": null,
-      "UnionAll": null,
-      "UnionDistinct": null,
+      "SetQuantifier": "",
+      "Union": null,
       "Except": null,
       "Intersect": null
     },
-    "UnionDistinct": null,
     "Except": null,
     "Intersect": null
   },
@@ -1001,7 +1001,8 @@
     "Limit": null,
     "Settings": null,
     "Format": null,
-    "UnionAll": {
+    "SetQuantifier": "ALL",
+    "Union": {
       "SelectPos": 346,
       "StatementEnd": 375,
       "InnerQuery": {
@@ -1036,8 +1037,8 @@
         "Limit": null,
         "Settings": null,
         "Format": null,
-        "UnionAll": null,
-        "UnionDistinct": null,
+        "SetQuantifier": "",
+        "Union": null,
         "Except": null,
         "Intersect": null
       },
@@ -1059,7 +1060,8 @@
       "Limit": null,
       "Settings": null,
       "Format": null,
-      "UnionAll": {
+      "SetQuantifier": "ALL",
+      "Union": {
         "SelectPos": 367,
         "StatementEnd": 375,
         "With": null,
@@ -1091,16 +1093,14 @@
         "Limit": null,
         "Settings": null,
         "Format": null,
-        "UnionAll": null,
-        "UnionDistinct": null,
+        "SetQuantifier": "",
+        "Union": null,
         "Except": null,
         "Intersect": null
       },
-      "UnionDistinct": null,
       "Except": null,
       "Intersect": null
     },
-    "UnionDistinct": null,
     "Except": null,
     "Intersect": null
   },
@@ -1175,8 +1175,8 @@
                   "Limit": null,
                   "Settings": null,
                   "Format": null,
-                  "UnionAll": null,
-                  "UnionDistinct": null,
+                  "SetQuantifier": "",
+                  "Union": null,
                   "Except": null,
                   "Intersect": null
                 },
@@ -1198,8 +1198,8 @@
                 "Limit": null,
                 "Settings": null,
                 "Format": null,
-                "UnionAll": null,
-                "UnionDistinct": null,
+                "SetQuantifier": "",
+                "Union": null,
                 "Except": null,
                 "Intersect": null
               },
@@ -1221,8 +1221,8 @@
               "Limit": null,
               "Settings": null,
               "Format": null,
-              "UnionAll": null,
-              "UnionDistinct": null,
+              "SetQuantifier": "",
+              "Union": null,
               "Except": null,
               "Intersect": null
             }
@@ -1246,8 +1246,8 @@
     "Limit": null,
     "Settings": null,
     "Format": null,
-    "UnionAll": null,
-    "UnionDistinct": null,
+    "SetQuantifier": "",
+    "Union": null,
     "Except": null,
     "Intersect": null
   },
@@ -1286,7 +1286,8 @@
       "Limit": null,
       "Settings": null,
       "Format": null,
-      "UnionAll": {
+      "SetQuantifier": "ALL",
+      "Union": {
         "SelectPos": 432,
         "StatementEnd": 440,
         "With": null,
@@ -1318,12 +1319,11 @@
         "Limit": null,
         "Settings": null,
         "Format": null,
-        "UnionAll": null,
-        "UnionDistinct": null,
+        "SetQuantifier": "",
+        "Union": null,
         "Except": null,
         "Intersect": null
       },
-      "UnionDistinct": null,
       "Except": null,
       "Intersect": null
     },
@@ -1345,8 +1345,8 @@
     "Limit": null,
     "Settings": null,
     "Format": null,
-    "UnionAll": null,
-    "UnionDistinct": null,
+    "SetQuantifier": "",
+    "Union": null,
     "Except": null,
     "Intersect": {
       "SelectPos": 452,
@@ -1380,8 +1380,8 @@
       "Limit": null,
       "Settings": null,
       "Format": null,
-      "UnionAll": null,
-      "UnionDistinct": null,
+      "SetQuantifier": "",
+      "Union": null,
       "Except": null,
       "Intersect": null
     }
@@ -1418,8 +1418,8 @@
     "Limit": null,
     "Settings": null,
     "Format": null,
-    "UnionAll": null,
-    "UnionDistinct": null,
+    "SetQuantifier": "",
+    "Union": null,
     "Except": null,
     "Intersect": {
       "SelectPos": 481,
@@ -1456,7 +1456,8 @@
         "Limit": null,
         "Settings": null,
         "Format": null,
-        "UnionAll": {
+        "SetQuantifier": "ALL",
+        "Union": {
           "SelectPos": 501,
           "StatementEnd": 509,
           "With": null,
@@ -1488,12 +1489,11 @@
           "Limit": null,
           "Settings": null,
           "Format": null,
-          "UnionAll": null,
-          "UnionDistinct": null,
+          "SetQuantifier": "",
+          "Union": null,
           "Except": null,
           "Intersect": null
         },
-        "UnionDistinct": null,
         "Except": null,
         "Intersect": null
       },
@@ -1515,8 +1515,8 @@
       "Limit": null,
       "Settings": null,
       "Format": null,
-      "UnionAll": null,
-      "UnionDistinct": null,
+      "SetQuantifier": "",
+      "Union": null,
       "Except": null,
       "Intersect": null
     }
@@ -1556,8 +1556,8 @@
       "Limit": null,
       "Settings": null,
       "Format": null,
-      "UnionAll": null,
-      "UnionDistinct": null,
+      "SetQuantifier": "",
+      "Union": null,
       "Except": null,
       "Intersect": null
     },
@@ -1599,8 +1599,8 @@
       ]
     },
     "Format": null,
-    "UnionAll": null,
-    "UnionDistinct": null,
+    "SetQuantifier": "",
+    "Union": null,
     "Except": null,
     "Intersect": null
   },
@@ -1639,7 +1639,8 @@
       "Limit": null,
       "Settings": null,
       "Format": null,
-      "UnionAll": {
+      "SetQuantifier": "ALL",
+      "Union": {
         "SelectPos": 567,
         "StatementEnd": 575,
         "With": null,
@@ -1671,12 +1672,11 @@
         "Limit": null,
         "Settings": null,
         "Format": null,
-        "UnionAll": null,
-        "UnionDistinct": null,
+        "SetQuantifier": "",
+        "Union": null,
         "Except": null,
         "Intersect": null
       },
-      "UnionDistinct": null,
       "Except": null,
       "Intersect": null
     },
@@ -1726,8 +1726,8 @@
         "NameEnd": 618
       }
     },
-    "UnionAll": null,
-    "UnionDistinct": null,
+    "SetQuantifier": "",
+    "Union": null,
     "Except": null,
     "Intersect": null
   }

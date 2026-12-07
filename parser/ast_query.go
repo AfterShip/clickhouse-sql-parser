@@ -8,6 +8,14 @@ const (
 	OrderDirectionDesc OrderDirection = "DESC"
 )
 
+type SetQuantifier string
+
+const (
+	SetQuantifierNone     SetQuantifier = ""
+	SetQuantifierAll      SetQuantifier = "ALL"
+	SetQuantifierDistinct SetQuantifier = "DISTINCT"
+)
+
 type SelectItem struct {
 	Expr Expr
 	// Please refer: https://clickhouse.com/docs/en/sql-reference/statements/select#select-modifiers
@@ -1066,16 +1074,10 @@ type SelectQuery struct {
 	Limit         *LimitClause
 	Settings      *SettingsClause
 	Format        *FormatClause
-	UnionAll      *SelectQuery
-	UnionDistinct *SelectQuery
+	SetQuantifier SetQuantifier // applies to whichever one of Union, Except and Intersect is set
+	Union         *SelectQuery
 	Except        *SelectQuery
 	Intersect     *SelectQuery
-
-	// The quantified EXCEPT and INTERSECT.
-	ExceptAll         *SelectQuery `json:",omitempty"`
-	ExceptDistinct    *SelectQuery `json:",omitempty"`
-	IntersectAll      *SelectQuery `json:",omitempty"`
-	IntersectDistinct *SelectQuery `json:",omitempty"`
 }
 
 func (s *SelectQuery) Pos() Pos {
@@ -1176,13 +1178,8 @@ func (s *SelectQuery) Accept(visitor ASTVisitor) error { // nolint:funlen
 			return err
 		}
 	}
-	if s.UnionAll != nil {
-		if err := s.UnionAll.Accept(visitor); err != nil {
-			return err
-		}
-	}
-	if s.UnionDistinct != nil {
-		if err := s.UnionDistinct.Accept(visitor); err != nil {
+	if s.Union != nil {
+		if err := s.Union.Accept(visitor); err != nil {
 			return err
 		}
 	}
@@ -1193,26 +1190,6 @@ func (s *SelectQuery) Accept(visitor ASTVisitor) error { // nolint:funlen
 	}
 	if s.Intersect != nil {
 		if err := s.Intersect.Accept(visitor); err != nil {
-			return err
-		}
-	}
-	if s.ExceptAll != nil {
-		if err := s.ExceptAll.Accept(visitor); err != nil {
-			return err
-		}
-	}
-	if s.ExceptDistinct != nil {
-		if err := s.ExceptDistinct.Accept(visitor); err != nil {
-			return err
-		}
-	}
-	if s.IntersectAll != nil {
-		if err := s.IntersectAll.Accept(visitor); err != nil {
-			return err
-		}
-	}
-	if s.IntersectDistinct != nil {
-		if err := s.IntersectDistinct.Accept(visitor); err != nil {
 			return err
 		}
 	}

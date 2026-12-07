@@ -58,8 +58,8 @@
     "Limit": null,
     "Settings": null,
     "Format": null,
-    "UnionAll": null,
-    "UnionDistinct": {
+    "SetQuantifier": "DISTINCT",
+    "Union": {
       "SelectPos": 59,
       "StatementEnd": 121,
       "With": null,
@@ -126,8 +126,8 @@
           "NameEnd": 121
         }
       },
-      "UnionAll": null,
-      "UnionDistinct": null,
+      "SetQuantifier": "",
+      "Union": null,
       "Except": null,
       "Intersect": null
     },
