@@ -223,6 +223,12 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"CREATE TABLE t (x String DEFAULT CAST(a +, 'String'))",
 		"CREATE TABLE t (x String MATERIALIZED a +)",
 		"CREATE TABLE t (x String ALIAS a +)",
+		// EXCEPT and INTERSECT take a quantifier or a query, and only one quantifier; after a column matcher
+		// EXCEPT takes columns, and after any other item it is the set operator
+		"SELECT 1 EXCEPT ALL",
+		"SELECT 1 EXCEPT ALL ALL SELECT 2",
+		"SELECT * EXCEPT ALL SELECT 1",
+		"SELECT a EXCEPT b FROM t",
 		// A TTL GROUP BY action only accepts a plain expression list; the
 		// query-level modifiers are syntax errors for ClickHouse in a TTL.
 		// (GROUP BY ALL and CUBE/ROLLUP(...) read as ordinary key

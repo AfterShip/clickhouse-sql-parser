@@ -2447,6 +2447,26 @@ func (s *SelectQuery) formatSetOperation(formatter *Formatter) {
 		formatter.WriteString("INTERSECT")
 		formatter.Break()
 		formatter.WriteExpr(s.Intersect)
+	} else if s.ExceptAll != nil {
+		formatter.Break()
+		formatter.WriteString("EXCEPT ALL")
+		formatter.Break()
+		formatter.WriteExpr(s.ExceptAll)
+	} else if s.ExceptDistinct != nil {
+		formatter.Break()
+		formatter.WriteString("EXCEPT DISTINCT")
+		formatter.Break()
+		formatter.WriteExpr(s.ExceptDistinct)
+	} else if s.IntersectAll != nil {
+		formatter.Break()
+		formatter.WriteString("INTERSECT ALL")
+		formatter.Break()
+		formatter.WriteExpr(s.IntersectAll)
+	} else if s.IntersectDistinct != nil {
+		formatter.Break()
+		formatter.WriteString("INTERSECT DISTINCT")
+		formatter.Break()
+		formatter.WriteExpr(s.IntersectDistinct)
 	}
 }
 

@@ -1070,6 +1070,12 @@ type SelectQuery struct {
 	UnionDistinct *SelectQuery
 	Except        *SelectQuery
 	Intersect     *SelectQuery
+
+	// The quantified EXCEPT and INTERSECT.
+	ExceptAll         *SelectQuery `json:",omitempty"`
+	ExceptDistinct    *SelectQuery `json:",omitempty"`
+	IntersectAll      *SelectQuery `json:",omitempty"`
+	IntersectDistinct *SelectQuery `json:",omitempty"`
 }
 
 func (s *SelectQuery) Pos() Pos {
@@ -1187,6 +1193,26 @@ func (s *SelectQuery) Accept(visitor ASTVisitor) error { // nolint:funlen
 	}
 	if s.Intersect != nil {
 		if err := s.Intersect.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if s.ExceptAll != nil {
+		if err := s.ExceptAll.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if s.ExceptDistinct != nil {
+		if err := s.ExceptDistinct.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if s.IntersectAll != nil {
+		if err := s.IntersectAll.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if s.IntersectDistinct != nil {
+		if err := s.IntersectDistinct.Accept(visitor); err != nil {
 			return err
 		}
 	}

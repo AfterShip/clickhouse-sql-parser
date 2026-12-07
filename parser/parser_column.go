@@ -1179,6 +1179,20 @@ func (p *Parser) parseColumnsExpr(pos Pos) (*ColumnExpr, error) {
 	}, nil
 }
 
+// isColumnMatcher reports whether expr is `*`, `t.*` or COLUMNS(...), the items that take EXCEPT as a column
+// transformer; after any other item EXCEPT is the set operator.
+func isColumnMatcher(expr Expr) bool {
+	switch e := expr.(type) {
+	case *Ident:
+		return e.Name == "*"
+	case *NestedIdentifier:
+		return e.DotIdent != nil && e.DotIdent.Name == "*"
+	case *FunctionExpr:
+		return strings.EqualFold(e.Name.Name, KeywordColumns)
+	}
+	return false
+}
+
 func (p *Parser) parseSelectItem() (*SelectItem, error) {
 	expr, err := p.parseExpr(p.Pos())
 	if err != nil {
@@ -1187,6 +1201,10 @@ func (p *Parser) parseSelectItem() (*SelectItem, error) {
 
 	modifiers := make([]*FunctionExpr, 0)
 	for {
+		// EXCEPT after an item that is not a column matcher is the set operator, not a modifier of this item.
+		if p.matchKeyword(KeywordExcept) && !isColumnMatcher(expr) {
+			break
+		}
 		if p.matchKeyword(KeywordExcept) && !p.peekTokenKind(TokenKindLParen) {
 			// ClickHouse also accepts a single column without brackets: `* EXCEPT col`.
 			modifier, err := p.parseExceptColumn()
