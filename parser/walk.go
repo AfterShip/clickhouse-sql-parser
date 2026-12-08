@@ -493,6 +493,11 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Name, fn) {
 			return false
 		}
+		for _, name := range n.AdditionalNames {
+			if !Walk(name, fn) {
+				return false
+			}
+		}
 		if !Walk(n.OnCluster, fn) {
 			return false
 		}

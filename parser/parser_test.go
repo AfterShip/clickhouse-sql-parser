@@ -278,6 +278,11 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT * FROM t WHERE a GLOBAL LIKE 'x'",
 		"SELECT * FROM t WHERE a GLOBAL NOT LIKE 'x'",
 		"SELECT * FROM t WHERE a GLOBAL BETWEEN 1 AND 2",
+		// IF EXISTS comes before IF EMPTY, a list needs a name after each comma, and DETACH takes a single name
+		"DROP TABLE IF EMPTY IF EXISTS t",
+		"DROP DATABASE IF EMPTY IF EXISTS d",
+		"DROP TABLE t,",
+		"DETACH TABLE t, u",
 		"SELECT * FROM t WHERE a NOT GLOBAL IN (SELECT 1)",
 		"SELECT * FROM t WHERE a GLOBAL GLOBAL IN (SELECT 1)",
 		"SELECT * FROM t WHERE a LOCAL IN (SELECT 1)",

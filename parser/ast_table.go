@@ -845,6 +845,7 @@ type DropDatabase struct {
 	Modifier     string
 	IsDetach     bool `json:",omitempty"`
 	Permanently  bool `json:",omitempty"`
+	IfEmpty      bool `json:",omitempty"`
 }
 
 func (d *DropDatabase) Pos() Pos {
@@ -885,6 +886,10 @@ type DropStmt struct {
 	Modifier    string
 	IsDetach    bool `json:",omitempty"`
 	Permanently bool `json:",omitempty"`
+
+	// IfEmpty is IF EMPTY. AdditionalNames holds the names after the first one in DROP TABLE a, b; Name is always the first.
+	IfEmpty         bool               `json:",omitempty"`
+	AdditionalNames []*TableIdentifier `json:",omitempty"`
 }
 
 func (d *DropStmt) Pos() Pos {
@@ -907,6 +912,11 @@ func (d *DropStmt) Accept(visitor ASTVisitor) error {
 	defer visitor.Leave(d)
 	if err := d.Name.Accept(visitor); err != nil {
 		return err
+	}
+	for _, name := range d.AdditionalNames {
+		if err := name.Accept(visitor); err != nil {
+			return err
+		}
 	}
 	if d.OnCluster != nil {
 		if err := d.OnCluster.Accept(visitor); err != nil {
