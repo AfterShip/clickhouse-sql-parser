@@ -315,8 +315,10 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// a leading SEMI or ANTI takes LEFT or RIGHT only
 		"SELECT * FROM t1 ANTI INNER JOIN t2 ON t1.a = t2.a",
 		"SELECT * FROM t1 ANTI ANY LEFT JOIN t2 ON t1.a = t2.a",
-		// TRUNCATE: LIKE only goes with the TABLES forms and before ON CLUSTER, ALL TABLES needs FROM, and it takes one name
+		// TRUNCATE: LIKE only goes with the TABLES forms, before ON CLUSTER and takes a string literal, ALL TABLES needs
+		// FROM, and it takes one name
 		"TRUNCATE DATABASE d LIKE 'a%'",
+		"TRUNCATE TABLES FROM d LIKE concat('a', 'b')",
 		"TRUNCATE ALL TABLES FROM d ON CLUSTER c LIKE 'a%'",
 		"TRUNCATE ALL TABLES",
 		"TRUNCATE TABLE t, u",

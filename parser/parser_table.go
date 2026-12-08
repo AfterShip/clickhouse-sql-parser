@@ -1936,7 +1936,8 @@ func (p *Parser) parseDescribeStmt(pos Pos) (*DescribeStmt, error) {
 	}, nil
 }
 
-// syntax: TRUNCATE TEMPORARY? TABLE (IF EXISTS)? tableIdentifier clusterClause?;
+// syntax: TRUNCATE (DATABASE | ALL? TABLES FROM) (IF EXISTS)? ident ((NOT)? (LIKE | ILIKE) string)? clusterClause?
+// (SYNC | NO DELAY)?;
 func (p *Parser) parseTruncateDatabase(pos Pos) (*TruncateDatabase, error) {
 	if err := p.expectKeyword(KeywordTruncate); err != nil {
 		return nil, err
@@ -1973,7 +1974,7 @@ func (p *Parser) parseTruncateDatabase(pos Pos) (*TruncateDatabase, error) {
 		if p.matchOneOfKeywords(KeywordLike, KeywordIlike) {
 			likeType = strings.ToUpper(p.current().String)
 			_ = p.lexer.consumeToken()
-			if likePattern, err = p.parseExpr(p.Pos()); err != nil {
+			if likePattern, err = p.parseString(p.Pos()); err != nil {
 				return nil, err
 			}
 			statementEnd = likePattern.End()
@@ -2011,6 +2012,7 @@ func (p *Parser) parseTruncateDatabase(pos Pos) (*TruncateDatabase, error) {
 	}, nil
 }
 
+// syntax: TRUNCATE TEMPORARY? (TABLE | VIEW | DICTIONARY)? (IF EXISTS)? tableIdentifier clusterClause? (SYNC | NO DELAY)?;
 func (p *Parser) parseTruncateTable(pos Pos) (*TruncateTable, error) {
 	if err := p.expectKeyword(KeywordTruncate); err != nil {
 		return nil, err
