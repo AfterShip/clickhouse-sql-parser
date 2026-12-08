@@ -129,6 +129,10 @@ func Walk(node Expr, fn WalkFunc) bool {
 		// Leaf node
 	case *NumberLiteral:
 		// Leaf node
+	case *TypedStringLiteral:
+		if !Walk(n.Value, fn) {
+			return false
+		}
 	case *StringLiteral:
 		// Leaf node
 	case *BoolLiteral:

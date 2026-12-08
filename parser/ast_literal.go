@@ -265,6 +265,30 @@ type Literal interface {
 	Expr
 }
 
+// TypedStringLiteral is DATE 'value' or TIMESTAMP 'value'. Type is DATE or TIMESTAMP, in upper case.
+type TypedStringLiteral struct {
+	TypePos Pos
+	Type    string
+	Value   *StringLiteral
+}
+
+func (t *TypedStringLiteral) Pos() Pos {
+	return t.TypePos
+}
+
+func (t *TypedStringLiteral) End() Pos {
+	return t.Value.End()
+}
+
+func (t *TypedStringLiteral) Accept(visitor ASTVisitor) error {
+	visitor.Enter(t)
+	defer visitor.Leave(t)
+	if err := t.Value.Accept(visitor); err != nil {
+		return err
+	}
+	return visitor.VisitTypedStringLiteral(t)
+}
+
 type NumberLiteral struct {
 	NumPos  Pos
 	NumEnd  Pos
