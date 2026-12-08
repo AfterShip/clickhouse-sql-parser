@@ -1,0 +1,227 @@
+[
+  {
+    "SystemPos": 0,
+    "Expr": {
+      "CommandPos": 7,
+      "StatementEnd": 20,
+      "Command": "RELOAD CONFIG",
+      "OnCluster": null,
+      "Target": null
+    }
+  },
+  {
+    "SystemPos": 22,
+    "Expr": {
+      "CommandPos": 29,
+      "StatementEnd": 63,
+      "Command": "RELOAD USERS",
+      "OnCluster": {
+        "OnPos": 42,
+        "Expr": {
+          "Name": "my_cluster",
+          "QuoteType": 1,
+          "NamePos": 53,
+          "NameEnd": 63
+        }
+      },
+      "Target": null
+    }
+  },
+  {
+    "SystemPos": 65,
+    "Expr": {
+      "CommandPos": 72,
+      "StatementEnd": 80,
+      "Command": "SHUTDOWN",
+      "OnCluster": null,
+      "Target": null
+    }
+  },
+  {
+    "SystemPos": 82,
+    "Expr": {
+      "CommandPos": 89,
+      "StatementEnd": 104,
+      "Command": "FLUSH LOGS",
+      "OnCluster": null,
+      "Target": {
+        "Database": {
+          "Name": "db",
+          "QuoteType": 1,
+          "NamePos": 100,
+          "NameEnd": 102
+        },
+        "Table": {
+          "Name": "t",
+          "QuoteType": 1,
+          "NamePos": 103,
+          "NameEnd": 104
+        }
+      }
+    }
+  },
+  {
+    "SystemPos": 106,
+    "Expr": {
+      "CommandPos": 113,
+      "StatementEnd": 129,
+      "Command": "STOP MERGES",
+      "OnCluster": null,
+      "Target": {
+        "Database": {
+          "Name": "db",
+          "QuoteType": 1,
+          "NamePos": 125,
+          "NameEnd": 127
+        },
+        "Table": {
+          "Name": "t",
+          "QuoteType": 1,
+          "NamePos": 128,
+          "NameEnd": 129
+        }
+      }
+    }
+  },
+  {
+    "SystemPos": 131,
+    "Expr": {
+      "CommandPos": 138,
+      "StatementEnd": 180,
+      "Command": "STOP TTL MERGES",
+      "OnCluster": {
+        "OnPos": 154,
+        "Expr": {
+          "Name": "my_cluster",
+          "QuoteType": 1,
+          "NamePos": 165,
+          "NameEnd": 175
+        }
+      },
+      "Target": {
+        "Database": {
+          "Name": "db",
+          "QuoteType": 1,
+          "NamePos": 176,
+          "NameEnd": 178
+        },
+        "Table": {
+          "Name": "t",
+          "QuoteType": 1,
+          "NamePos": 179,
+          "NameEnd": 180
+        }
+      }
+    }
+  },
+  {
+    "SystemPos": 182,
+    "Expr": {
+      "CtrlPos": 189,
+      "StatementEnd": 216,
+      "Command": "STOP",
+      "Type": "DISTRIBUTED SENDS",
+      "Cluster": {
+        "Database": {
+          "Name": "db",
+          "QuoteType": 1,
+          "NamePos": 212,
+          "NameEnd": 214
+        },
+        "Table": {
+          "Name": "t",
+          "QuoteType": 1,
+          "NamePos": 215,
+          "NameEnd": 216
+        }
+      }
+    }
+  },
+  {
+    "SystemPos": 218,
+    "Expr": {
+      "CommandPos": 225,
+      "StatementEnd": 241,
+      "Command": "RESTART REPLICAS",
+      "OnCluster": null,
+      "Target": null
+    }
+  },
+  {
+    "SystemPos": 243,
+    "Expr": {
+      "CommandPos": 250,
+      "StatementEnd": 273,
+      "Command": "SYNC DATABASE REPLICA",
+      "OnCluster": null,
+      "Target": {
+        "Database": null,
+        "Table": {
+          "Name": "d",
+          "QuoteType": 1,
+          "NamePos": 272,
+          "NameEnd": 273
+        }
+      }
+    }
+  },
+  {
+    "SystemPos": 275,
+    "Expr": {
+      "CommandPos": 282,
+      "StatementEnd": 299,
+      "Command": "RELOAD FUNCTION",
+      "OnCluster": null,
+      "Target": {
+        "Database": null,
+        "Table": {
+          "Name": "f",
+          "QuoteType": 1,
+          "NamePos": 298,
+          "NameEnd": 299
+        }
+      }
+    }
+  },
+  {
+    "SystemPos": 301,
+    "Expr": {
+      "CommandPos": 308,
+      "StatementEnd": 322,
+      "Command": "STOP VIEW",
+      "OnCluster": null,
+      "Target": {
+        "Database": {
+          "Name": "db",
+          "QuoteType": 1,
+          "NamePos": 318,
+          "NameEnd": 320
+        },
+        "Table": {
+          "Name": "v",
+          "QuoteType": 1,
+          "NamePos": 321,
+          "NameEnd": 322
+        }
+      }
+    }
+  },
+  {
+    "SystemPos": 324,
+    "Expr": {
+      "CommandPos": 331,
+      "StatementEnd": 356,
+      "Command": "ENABLE FAILPOINT",
+      "OnCluster": null,
+      "Target": {
+        "Database": null,
+        "Table": {
+          "Name": "my_point",
+          "QuoteType": 1,
+          "NamePos": 348,
+          "NameEnd": 356
+        }
+      }
+    }
+  }
+]

@@ -188,6 +188,7 @@ type ASTVisitor interface {
 	VisitSystemReloadExpr(expr *SystemReloadExpr) error
 	VisitSystemSyncExpr(expr *SystemSyncExpr) error
 	VisitSystemCtrlExpr(expr *SystemCtrlExpr) error
+	VisitSystemCommandExpr(expr *SystemCommandExpr) error
 	VisitSystemDropExpr(expr *SystemDropExpr) error
 	VisitTruncateTable(expr *TruncateTable) error
 	VisitTruncateDatabase(expr *TruncateDatabase) error
@@ -1523,6 +1524,13 @@ func (v *DefaultASTVisitor) VisitSystemSyncExpr(expr *SystemSyncExpr) error {
 }
 
 func (v *DefaultASTVisitor) VisitSystemCtrlExpr(expr *SystemCtrlExpr) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitSystemCommandExpr(expr *SystemCommandExpr) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}
