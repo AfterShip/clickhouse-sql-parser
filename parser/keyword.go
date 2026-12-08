@@ -170,6 +170,7 @@ const (
 	KeywordPartition    = "PARTITION"
 	KeywordPlacing      = "PLACING"
 	KeywordPipeline     = "PIPELINE"
+	KeywordPlan         = "PLAN"
 	KeywordPolicy       = "POLICY"
 	KeywordPolicies     = "POLICIES"
 	KeywordPermissive   = "PERMISSIVE"
@@ -238,6 +239,8 @@ const (
 	KeywordTop          = "TOP"
 	KeywordTotals       = "TOTALS"
 	KeywordTrailing     = "TRAILING"
+	KeywordTransaction  = "TRANSACTION"
+	KeywordTree         = "TREE"
 	KeywordTrim         = "TRIM"
 	KeywordTrue         = "TRUE"
 	KeywordTruncate     = "TRUNCATE"
@@ -552,6 +555,7 @@ var keywords = NewSet(
 	KeywordPartition,
 	KeywordPipeline,
 	KeywordPlacing,
+	KeywordPlan,
 	KeywordPolicy,
 	KeywordPolicies,
 	KeywordPermissive,
@@ -620,6 +624,8 @@ var keywords = NewSet(
 	KeywordTop,
 	KeywordTotals,
 	KeywordTrailing,
+	KeywordTransaction,
+	KeywordTree,
 	KeywordTrim,
 	KeywordTrue,
 	KeywordTruncate,

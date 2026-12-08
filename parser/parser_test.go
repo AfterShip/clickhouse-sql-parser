@@ -289,6 +289,14 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"ALTER ",
 		"SELECT*FROM A(0A",
 		"SET A=",
+		// EXPLAIN needs a statement, takes comma-separated options, and explains only a query, CREATE TABLE, INSERT or
+		// SYSTEM (AST takes any statement, QUERY TREE only a query)
+		"EXPLAIN PLAN",
+		"EXPLAIN PLAN header = 1 actions = 1 SELECT 1",
+		"EXPLAIN EXPLAIN SELECT 1",
+		"EXPLAIN SHOW TABLES",
+		"EXPLAIN PLAN DROP TABLE t",
+		"EXPLAIN QUERY TREE INSERT INTO t VALUES (1)",
 		// An operator as the last token of the input is missing its right
 		// operand. The infix loop used to stop before it, so the operator
 		// either reached the statement parser as unexpected trailing input or,

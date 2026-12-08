@@ -1495,10 +1495,23 @@ func (e *EnumValue) FormatSQL(formatter *Formatter) {
 }
 
 func (e *ExplainStmt) FormatSQL(formatter *Formatter) {
-	formatter.WriteString("EXPLAIN ")
-	formatter.WriteString(e.Type)
-	formatter.WriteByte(whitespace)
-	formatter.WriteExpr(e.Statement)
+	formatter.WriteString("EXPLAIN")
+	if e.Type != "" {
+		formatter.WriteByte(whitespace)
+		formatter.WriteString(e.Type)
+	}
+	for i, option := range e.Options {
+		if i == 0 {
+			formatter.WriteByte(whitespace)
+		} else {
+			formatter.WriteString(", ")
+		}
+		formatter.WriteExpr(option)
+	}
+	if e.Statement != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(e.Statement)
+	}
 }
 
 func (e *ExtractExpr) FormatSQL(formatter *Formatter) {

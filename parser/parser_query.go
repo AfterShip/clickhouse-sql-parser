@@ -1511,29 +1511,70 @@ func (p *Parser) parseSampleClause(pos Pos) (*SampleClause, error) {
 	}, nil
 }
 
+// explainsStatement reports whether ClickHouse lets this kind of EXPLAIN explain stmt: AST takes any statement,
+// QUERY TREE only a query, and the others a query, CREATE TABLE, INSERT or SYSTEM.
+func explainsStatement(explainType string, stmt Expr) bool {
+	if strings.EqualFold(explainType, KeywordAst) {
+		return true
+	}
+	switch stmt.(type) {
+	case *SelectQuery:
+		return true
+	case *CreateTable, *InsertStmt, *SystemStmt:
+		return explainType != KeywordQuery+" "+KeywordTree
+	}
+	return false
+}
+
 func (p *Parser) parseExplainStmt(pos Pos) (*ExplainStmt, error) {
 	if err := p.expectKeyword(KeywordExplain); err != nil {
 		return nil, err
 	}
 
 	var explainType string
+	var transactionEnd Pos
 	switch {
 	case p.matchKeyword(KeywordSyntax),
 		p.matchKeyword(KeywordPipeline),
 		p.matchKeyword(KeywordEstimate),
-		p.matchKeyword(KeywordAst):
+		p.matchKeyword(KeywordAst),
+		p.matchKeyword(KeywordPlan):
 		explainType = p.current().String
 		_ = p.lexer.consumeToken()
-	default:
-		return nil, fmt.Errorf("expected SYNTAX, PIPELINE, ESTIMATE or AST, got %s", p.currentTokenKind())
+	case p.tryConsumeKeywords(KeywordQuery, KeywordTree):
+		explainType = KeywordQuery + " " + KeywordTree
+	case p.matchKeyword(KeywordCurrent):
+		_ = p.lexer.consumeToken()
+		transactionEnd = p.End()
+		if err := p.expectKeyword(KeywordTransaction); err != nil {
+			return nil, err
+		}
+		explainType = KeywordCurrent + " " + KeywordTransaction
 	}
-	stmt, err := p.parseSelectQuery(p.Pos())
+
+	var options []*SettingExpr
+	if p.matchTokenKind(TokenKindIdent) && p.peekTokenKind(TokenKindSingleEQ) {
+		var err error
+		if options, err = p.parseSettingsList(p.Pos()); err != nil {
+			return nil, err
+		}
+	}
+
+	if transactionEnd != 0 {
+		return &ExplainStmt{ExplainPos: pos, TypeEnd: transactionEnd, Type: explainType, Options: options}, nil
+	}
+
+	stmt, err := p.parseStmt(p.Pos())
 	if err != nil {
 		return nil, err
+	}
+	if !explainsStatement(explainType, stmt) {
+		return nil, fmt.Errorf("EXPLAIN %s cannot explain this statement", explainType)
 	}
 	return &ExplainStmt{
 		ExplainPos: pos,
 		Type:       explainType,
+		Options:    options,
 		Statement:  stmt,
 	}, nil
 }

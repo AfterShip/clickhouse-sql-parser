@@ -580,6 +580,11 @@ func Walk(node Expr, fn WalkFunc) bool {
 			return false
 		}
 	case *ExplainStmt:
+		for _, option := range n.Options {
+			if !Walk(option, fn) {
+				return false
+			}
+		}
 		if !Walk(n.Statement, fn) {
 			return false
 		}
