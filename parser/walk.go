@@ -69,6 +69,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Settings, fn) {
 			return false
 		}
+		if !Walk(n.IntoOutfile, fn) {
+			return false
+		}
 		if !Walk(n.Union, fn) {
 			return false
 		}
@@ -79,6 +82,19 @@ func Walk(node Expr, fn WalkFunc) bool {
 			return false
 		}
 		if !Walk(n.Format, fn) {
+			return false
+		}
+		if !Walk(n.OutputSettings, fn) {
+			return false
+		}
+	case *IntoOutfileClause:
+		if !Walk(n.File, fn) {
+			return false
+		}
+		if !Walk(n.Compression, fn) {
+			return false
+		}
+		if !Walk(n.Level, fn) {
 			return false
 		}
 	case *SubQuery:

@@ -181,6 +181,7 @@ type ASTVisitor interface {
 	VisitCTEExpr(expr *CTEStmt) error
 	VisitSetExpr(expr *SetStmt) error
 	VisitFormatExpr(expr *FormatClause) error
+	VisitIntoOutfileExpr(expr *IntoOutfileClause) error
 	VisitOptimizeExpr(expr *OptimizeStmt) error
 	VisitDeduplicateExpr(expr *DeduplicateClause) error
 	VisitSystemExpr(expr *SystemStmt) error
@@ -1474,6 +1475,13 @@ func (v *DefaultASTVisitor) VisitSetExpr(expr *SetStmt) error {
 }
 
 func (v *DefaultASTVisitor) VisitFormatExpr(expr *FormatClause) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitIntoOutfileExpr(expr *IntoOutfileClause) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}

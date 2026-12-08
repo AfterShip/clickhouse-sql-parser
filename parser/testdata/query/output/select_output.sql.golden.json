@@ -1,0 +1,791 @@
+[
+  {
+    "SelectPos": 0,
+    "StatementEnd": 31,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "NumPos": 7,
+          "NumEnd": 8,
+          "Literal": "1",
+          "Base": 10
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": null,
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "IntoOutfile": {
+      "IntoPos": 9,
+      "ClauseEnd": 31,
+      "File": {
+        "LiteralPos": 22,
+        "LiteralEnd": 31,
+        "Literal": "out.csv"
+      },
+      "HasAppend": false,
+      "HasTruncate": false,
+      "HasAndStdout": false,
+      "Compression": null,
+      "Level": null
+    },
+    "Format": null,
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 33,
+    "StatementEnd": 100,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "Name": "a",
+          "QuoteType": 1,
+          "NamePos": 40,
+          "NameEnd": 41
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": {
+      "FromPos": 42,
+      "Expr": {
+        "Table": {
+          "TablePos": 47,
+          "TableEnd": 48,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 47,
+              "NameEnd": 48
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 48,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "IntoOutfile": {
+      "IntoPos": 49,
+      "ClauseEnd": 89,
+      "File": {
+        "LiteralPos": 62,
+        "LiteralEnd": 71,
+        "Literal": "out.csv"
+      },
+      "HasAppend": true,
+      "HasTruncate": false,
+      "HasAndStdout": true,
+      "Compression": null,
+      "Level": null
+    },
+    "Format": {
+      "FormatPos": 90,
+      "Format": {
+        "Name": "CSV",
+        "QuoteType": 1,
+        "NamePos": 97,
+        "NameEnd": 100
+      }
+    },
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 102,
+    "StatementEnd": 167,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "Name": "a",
+          "QuoteType": 1,
+          "NamePos": 109,
+          "NameEnd": 110
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": {
+      "FromPos": 111,
+      "Expr": {
+        "Table": {
+          "TablePos": 116,
+          "TableEnd": 117,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 116,
+              "NameEnd": 117
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 117,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "IntoOutfile": {
+      "IntoPos": 118,
+      "ClauseEnd": 167,
+      "File": {
+        "LiteralPos": 131,
+        "LiteralEnd": 140,
+        "Literal": "out.csv"
+      },
+      "HasAppend": false,
+      "HasTruncate": false,
+      "HasAndStdout": false,
+      "Compression": {
+        "LiteralPos": 153,
+        "LiteralEnd": 159,
+        "Literal": "gzip"
+      },
+      "Level": {
+        "NumPos": 166,
+        "NumEnd": 167,
+        "Literal": "3",
+        "Base": 10
+      }
+    },
+    "Format": null,
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 169,
+    "StatementEnd": 241,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "Name": "a",
+          "QuoteType": 1,
+          "NamePos": 176,
+          "NameEnd": 177
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": {
+      "FromPos": 178,
+      "Expr": {
+        "Table": {
+          "TablePos": 183,
+          "TableEnd": 184,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 183,
+              "NameEnd": 184
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 184,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "IntoOutfile": {
+      "IntoPos": 185,
+      "ClauseEnd": 216,
+      "File": {
+        "LiteralPos": 198,
+        "LiteralEnd": 207,
+        "Literal": "out.csv"
+      },
+      "HasAppend": false,
+      "HasTruncate": true,
+      "HasAndStdout": false,
+      "Compression": null,
+      "Level": null
+    },
+    "Format": null,
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null,
+    "OutputSettings": {
+      "SettingsPos": 217,
+      "ListEnd": 241,
+      "Items": [
+        {
+          "SettingsPos": 226,
+          "Name": {
+            "Name": "max_threads",
+            "QuoteType": 1,
+            "NamePos": 226,
+            "NameEnd": 237
+          },
+          "Expr": {
+            "NumPos": 240,
+            "NumEnd": 241,
+            "Literal": "1",
+            "Base": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "SelectPos": 243,
+    "StatementEnd": 327,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "Name": "a",
+          "QuoteType": 1,
+          "NamePos": 250,
+          "NameEnd": 251
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": {
+      "FromPos": 252,
+      "Expr": {
+        "Table": {
+          "TablePos": 257,
+          "TableEnd": 258,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 257,
+              "NameEnd": 258
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 258,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": {
+      "SettingsPos": 259,
+      "ListEnd": 283,
+      "Items": [
+        {
+          "SettingsPos": 268,
+          "Name": {
+            "Name": "max_threads",
+            "QuoteType": 1,
+            "NamePos": 268,
+            "NameEnd": 279
+          },
+          "Expr": {
+            "NumPos": 282,
+            "NumEnd": 283,
+            "Literal": "1",
+            "Base": 10
+          }
+        }
+      ]
+    },
+    "Format": {
+      "FormatPos": 284,
+      "Format": {
+        "Name": "CSV",
+        "QuoteType": 1,
+        "NamePos": 291,
+        "NameEnd": 294
+      }
+    },
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null,
+    "OutputSettings": {
+      "SettingsPos": 295,
+      "ListEnd": 327,
+      "Items": [
+        {
+          "SettingsPos": 304,
+          "Name": {
+            "Name": "max_execution_time",
+            "QuoteType": 1,
+            "NamePos": 304,
+            "NameEnd": 322
+          },
+          "Expr": {
+            "NumPos": 325,
+            "NumEnd": 327,
+            "Literal": "10",
+            "Base": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "SelectPos": 329,
+    "StatementEnd": 429,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "Name": "a",
+          "QuoteType": 1,
+          "NamePos": 336,
+          "NameEnd": 337
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": {
+      "FromPos": 338,
+      "Expr": {
+        "Table": {
+          "TablePos": 343,
+          "TableEnd": 344,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 343,
+              "NameEnd": 344
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 344,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "SetQuantifier": "ALL",
+    "Union": {
+      "SelectPos": 355,
+      "StatementEnd": 429,
+      "With": null,
+      "Top": null,
+      "HasDistinct": false,
+      "DistinctOn": null,
+      "SelectItems": [
+        {
+          "Expr": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 362,
+            "NameEnd": 363
+          },
+          "Modifiers": [],
+          "Alias": null
+        }
+      ],
+      "From": {
+        "FromPos": 364,
+        "Expr": {
+          "Table": {
+            "TablePos": 369,
+            "TableEnd": 370,
+            "Alias": null,
+            "Expr": {
+              "Database": null,
+              "Table": {
+                "Name": "t",
+                "QuoteType": 1,
+                "NamePos": 369,
+                "NameEnd": 370
+              }
+            },
+            "HasFinal": false
+          },
+          "StatementEnd": 370,
+          "SampleRatio": null,
+          "HasFinal": false
+        }
+      },
+      "Window": null,
+      "Prewhere": null,
+      "Where": null,
+      "GroupBy": null,
+      "WithTotal": false,
+      "Having": null,
+      "Qualify": null,
+      "OrderBy": null,
+      "LimitBy": null,
+      "Limit": null,
+      "Settings": null,
+      "IntoOutfile": {
+        "IntoPos": 371,
+        "ClauseEnd": 393,
+        "File": {
+          "LiteralPos": 384,
+          "LiteralEnd": 393,
+          "Literal": "out.csv"
+        },
+        "HasAppend": false,
+        "HasTruncate": false,
+        "HasAndStdout": false,
+        "Compression": null,
+        "Level": null
+      },
+      "Format": {
+        "FormatPos": 394,
+        "Format": {
+          "Name": "TSV",
+          "QuoteType": 1,
+          "NamePos": 401,
+          "NameEnd": 404
+        }
+      },
+      "SetQuantifier": "",
+      "Union": null,
+      "Except": null,
+      "Intersect": null,
+      "OutputSettings": {
+        "SettingsPos": 405,
+        "ListEnd": 429,
+        "Items": [
+          {
+            "SettingsPos": 414,
+            "Name": {
+              "Name": "max_threads",
+              "QuoteType": 1,
+              "NamePos": 414,
+              "NameEnd": 425
+            },
+            "Expr": {
+              "NumPos": 428,
+              "NumEnd": 429,
+              "Literal": "1",
+              "Base": 10
+            }
+          }
+        ]
+      }
+    },
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 431,
+    "StatementEnd": 471,
+    "InnerQuery": {
+      "SelectPos": 432,
+      "StatementEnd": 447,
+      "With": null,
+      "Top": null,
+      "HasDistinct": false,
+      "DistinctOn": null,
+      "SelectItems": [
+        {
+          "Expr": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 439,
+            "NameEnd": 440
+          },
+          "Modifiers": [],
+          "Alias": null
+        }
+      ],
+      "From": {
+        "FromPos": 441,
+        "Expr": {
+          "Table": {
+            "TablePos": 446,
+            "TableEnd": 447,
+            "Alias": null,
+            "Expr": {
+              "Database": null,
+              "Table": {
+                "Name": "t",
+                "QuoteType": 1,
+                "NamePos": 446,
+                "NameEnd": 447
+              }
+            },
+            "HasFinal": false
+          },
+          "StatementEnd": 447,
+          "SampleRatio": null,
+          "HasFinal": false
+        }
+      },
+      "Window": null,
+      "Prewhere": null,
+      "Where": null,
+      "GroupBy": null,
+      "WithTotal": false,
+      "Having": null,
+      "Qualify": null,
+      "OrderBy": null,
+      "LimitBy": null,
+      "Limit": null,
+      "Settings": null,
+      "Format": null,
+      "SetQuantifier": "",
+      "Union": null,
+      "Except": null,
+      "Intersect": null
+    },
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": null,
+    "From": null,
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "IntoOutfile": {
+      "IntoPos": 449,
+      "ClauseEnd": 471,
+      "File": {
+        "LiteralPos": 462,
+        "LiteralEnd": 471,
+        "Literal": "out.csv"
+      },
+      "HasAppend": false,
+      "HasTruncate": false,
+      "HasAndStdout": false,
+      "Compression": null,
+      "Level": null
+    },
+    "Format": null,
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 473,
+    "StatementEnd": 526,
+    "InnerQuery": {
+      "SelectPos": 474,
+      "StatementEnd": 489,
+      "With": null,
+      "Top": null,
+      "HasDistinct": false,
+      "DistinctOn": null,
+      "SelectItems": [
+        {
+          "Expr": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 481,
+            "NameEnd": 482
+          },
+          "Modifiers": [],
+          "Alias": null
+        }
+      ],
+      "From": {
+        "FromPos": 483,
+        "Expr": {
+          "Table": {
+            "TablePos": 488,
+            "TableEnd": 489,
+            "Alias": null,
+            "Expr": {
+              "Database": null,
+              "Table": {
+                "Name": "t",
+                "QuoteType": 1,
+                "NamePos": 488,
+                "NameEnd": 489
+              }
+            },
+            "HasFinal": false
+          },
+          "StatementEnd": 489,
+          "SampleRatio": null,
+          "HasFinal": false
+        }
+      },
+      "Window": null,
+      "Prewhere": null,
+      "Where": null,
+      "GroupBy": null,
+      "WithTotal": false,
+      "Having": null,
+      "Qualify": null,
+      "OrderBy": null,
+      "LimitBy": null,
+      "Limit": null,
+      "Settings": null,
+      "Format": null,
+      "SetQuantifier": "",
+      "Union": null,
+      "Except": null,
+      "Intersect": null
+    },
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": null,
+    "From": null,
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": {
+      "FormatPos": 491,
+      "Format": {
+        "Name": "CSV",
+        "QuoteType": 1,
+        "NamePos": 498,
+        "NameEnd": 501
+      }
+    },
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null,
+    "OutputSettings": {
+      "SettingsPos": 502,
+      "ListEnd": 526,
+      "Items": [
+        {
+          "SettingsPos": 511,
+          "Name": {
+            "Name": "max_threads",
+            "QuoteType": 1,
+            "NamePos": 511,
+            "NameEnd": 522
+          },
+          "Expr": {
+            "NumPos": 525,
+            "NumEnd": 526,
+            "Literal": "1",
+            "Base": 10
+          }
+        }
+      ]
+    }
+  }
+]
