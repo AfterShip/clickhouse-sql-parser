@@ -447,7 +447,7 @@ var tableAliasRestrictedKeywords = NewSet(
 	KeywordAll, KeywordAnti, KeywordAny, KeywordArray, KeywordAsof,
 	KeywordFinal, KeywordFull, KeywordGlobal, KeywordIntersect, KeywordJoin,
 	KeywordLeft, KeywordLocal, KeywordQualify, KeywordRight, KeywordSample,
-	KeywordFetch, KeywordOnly,
+	KeywordOnly,
 	KeywordSemi,
 )
 
@@ -1439,6 +1439,10 @@ func (p *Parser) parseSelectStmt(pos Pos) (*SelectQuery, error) { // nolint: fun
 		if limit != nil {
 			statementEnd = limit.End()
 		}
+	}
+	// Only FETCH sets both Limit and RowsEnd, and ClickHouse takes it only after an ORDER BY.
+	if limit != nil && limit.Limit != nil && limit.RowsEnd != 0 && orderBy == nil {
+		return nil, fmt.Errorf("FETCH needs an ORDER BY")
 	}
 
 	settings, err := p.tryParseSettingsClause(p.Pos())

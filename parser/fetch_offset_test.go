@@ -6,6 +6,15 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func TestFetchIsNotReserved(t *testing.T) {
+	for _, sql := range []string{
+		"SELECT a, fetch",
+		"SELECT a FROM t fetch ORDER BY a",
+	} {
+		parseOneStmt(t, sql)
+	}
+}
+
 func TestLimitClauseFetchEnd(t *testing.T) {
 	for _, sql := range []string{
 		"SELECT a FROM t ORDER BY a FETCH FIRST 2 ROWS ONLY",

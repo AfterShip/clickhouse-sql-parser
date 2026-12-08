@@ -572,7 +572,7 @@
   },
   {
     "SelectPos": 349,
-    "StatementEnd": 433,
+    "StatementEnd": 444,
     "With": null,
     "Top": null,
     "HasDistinct": false,
@@ -672,21 +672,39 @@
     "WithTotal": false,
     "Having": null,
     "Qualify": null,
-    "OrderBy": null,
+    "OrderBy": {
+      "OrderPos": 381,
+      "ListEnd": 391,
+      "Items": [
+        {
+          "OrderPos": 381,
+          "Expr": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 390,
+            "NameEnd": 391
+          },
+          "Alias": null,
+          "Direction": "",
+          "Fill": null
+        }
+      ],
+      "Interpolate": null
+    },
     "LimitBy": null,
     "Limit": {
-      "LimitPos": 381,
+      "LimitPos": 392,
       "Limit": {
         "LeftExpr": {
-          "NumPos": 393,
-          "NumEnd": 394,
+          "NumPos": 404,
+          "NumEnd": 405,
           "Literal": "1",
           "Base": 10
         },
         "Operation": "+",
         "RightExpr": {
-          "NumPos": 397,
-          "NumEnd": 398,
+          "NumPos": 408,
+          "NumEnd": 409,
           "Literal": "1",
           "Base": 10
         },
@@ -696,23 +714,23 @@
       "Offset": null,
       "WithTies": false,
       "WithTiesEnd": 0,
-      "RowsEnd": 408
+      "RowsEnd": 419
     },
     "Settings": {
-      "SettingsPos": 409,
-      "ListEnd": 433,
+      "SettingsPos": 420,
+      "ListEnd": 444,
       "Items": [
         {
-          "SettingsPos": 418,
+          "SettingsPos": 429,
           "Name": {
             "Name": "max_threads",
             "QuoteType": 1,
-            "NamePos": 418,
-            "NameEnd": 429
+            "NamePos": 429,
+            "NameEnd": 440
           },
           "Expr": {
-            "NumPos": 432,
-            "NumEnd": 433,
+            "NumPos": 443,
+            "NumEnd": 444,
             "Literal": "1",
             "Base": 10
           }

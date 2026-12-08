@@ -149,7 +149,7 @@ func TestOverAfterTableFunctionIsNotAnAlias(t *testing.T) {
 func TestTableAliasRestrictedKeywordsMatchClickHouse(t *testing.T) {
 	// ParserAlias::restricted_keywords in ClickHouse's src/Parsers/ExpressionElementParsers.cpp
 	clickHouseRestricted := NewSet(
-		"ALL", "ANTI", "ANY", "ARRAY", "ASOF", "BETWEEN", "CROSS", "PASTE", "FETCH", "FINAL",
+		"ALL", "ANTI", "ANY", "ARRAY", "ASOF", "BETWEEN", "CROSS", "PASTE", "FINAL",
 		"FORMAT", "FROM", "FULL", "GLOBAL", "GROUP", "HAVING", "ILIKE", "INNER", "INTO",
 		"JOIN", "LEFT", "LIKE", "LIMIT", "NATURAL", "NOT", "OFFSET", "ON", "ONLY", "ORDER",
 		"PARALLEL", "PREWHERE", "RIGHT", "SAMPLE", "SEMI", "SETTINGS", "SIMILAR", "STREAM",
