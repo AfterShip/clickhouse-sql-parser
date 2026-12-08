@@ -94,6 +94,9 @@ func (p *Parser) parseDDL(pos Pos) (DDL, error) {
 			return nil, fmt.Errorf("expected keyword: DATABASE|TABLE, but got %q", p.currentTokenString())
 		}
 	case p.matchKeyword(KeywordTruncate):
+		if p.peekKeyword(KeywordDatabase) || p.peekKeyword(KeywordAll) || p.peekKeyword(KeywordTables) {
+			return p.parseTruncateDatabase(pos)
+		}
 		return p.parseTruncateTable(pos)
 	case p.matchKeyword(KeywordRename):
 		return p.parseRenameStmt(pos)
@@ -1936,7 +1939,83 @@ func (p *Parser) parseDescribeStmt(pos Pos) (*DescribeStmt, error) {
 	}, nil
 }
 
-// syntax: TRUNCATE TEMPORARY? TABLE (IF EXISTS)? tableIdentifier clusterClause?;
+// syntax: TRUNCATE (DATABASE | ALL? TABLES FROM) (IF EXISTS)? ident ((NOT)? (LIKE | ILIKE) string)? clusterClause?
+// (SYNC | NO DELAY)?;
+func (p *Parser) parseTruncateDatabase(pos Pos) (*TruncateDatabase, error) {
+	if err := p.expectKeyword(KeywordTruncate); err != nil {
+		return nil, err
+	}
+
+	var form string
+	switch {
+	case p.tryConsumeKeywords(KeywordDatabase):
+		form = KeywordDatabase
+	case p.tryConsumeKeywords(KeywordAll, KeywordTables, KeywordFrom):
+		form = KeywordAll + " " + KeywordTables + " " + KeywordFrom
+	case p.tryConsumeKeywords(KeywordTables, KeywordFrom):
+		form = KeywordTables + " " + KeywordFrom
+	default:
+		return nil, fmt.Errorf("expected DATABASE, TABLES FROM or ALL TABLES FROM, got %s", p.currentTokenKind())
+	}
+
+	ifExists, err := p.tryParseIfExists()
+	if err != nil {
+		return nil, err
+	}
+	name, err := p.parseIdent()
+	if err != nil {
+		return nil, err
+	}
+	statementEnd := name.End()
+
+	// [[NOT] LIKE | ILIKE pattern] only goes with the TABLES forms.
+	var notLike bool
+	var likeType string
+	var likePattern Expr
+	if form != KeywordDatabase {
+		notLike = p.tryConsumeKeywords(KeywordNot)
+		if p.matchOneOfKeywords(KeywordLike, KeywordIlike) {
+			likeType = strings.ToUpper(p.current().String)
+			_ = p.lexer.consumeToken()
+			if likePattern, err = p.parseString(p.Pos()); err != nil {
+				return nil, err
+			}
+			statementEnd = likePattern.End()
+		} else if notLike {
+			return nil, fmt.Errorf("expected LIKE or ILIKE after NOT, got %s", p.currentTokenKind())
+		}
+	}
+
+	onCluster, err := p.tryParseClusterClause(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	if onCluster != nil {
+		statementEnd = onCluster.End()
+	}
+	modifier, err := p.tryParseModifier()
+	if err != nil {
+		return nil, err
+	}
+	if modifier != "" {
+		statementEnd = p.Pos()
+	}
+
+	return &TruncateDatabase{
+		TruncatePos:  pos,
+		StatementEnd: statementEnd,
+		Form:         form,
+		IfExists:     ifExists,
+		Name:         name,
+		NotLike:      notLike,
+		LikeType:     likeType,
+		LikePattern:  likePattern,
+		OnCluster:    onCluster,
+		Modifier:     modifier,
+	}, nil
+}
+
+// syntax: TRUNCATE TEMPORARY? (TABLE | VIEW | DICTIONARY)? (IF EXISTS)? tableIdentifier clusterClause? (SYNC | NO DELAY)?;
 func (p *Parser) parseTruncateTable(pos Pos) (*TruncateTable, error) {
 	if err := p.expectKeyword(KeywordTruncate); err != nil {
 		return nil, err
@@ -1944,8 +2023,13 @@ func (p *Parser) parseTruncateTable(pos Pos) (*TruncateTable, error) {
 
 	isTemporary := p.tryConsumeKeywords(KeywordTemporary)
 
-	if err := p.expectKeyword(KeywordTable); err != nil {
-		return nil, err
+	// The object keyword is optional: TRUNCATE t is TRUNCATE TABLE t.
+	var target string
+	if p.matchOneOfKeywords(KeywordView, KeywordDictionary) {
+		target = strings.ToUpper(p.current().String)
+		_ = p.lexer.consumeToken()
+	} else {
+		_ = p.tryConsumeKeywords(KeywordTable)
 	}
 
 	ifExists, err := p.tryParseIfExists()
@@ -1963,6 +2047,11 @@ func (p *Parser) parseTruncateTable(pos Pos) (*TruncateTable, error) {
 		return nil, err
 	}
 
+	modifier, err := p.tryParseModifier()
+	if err != nil {
+		return nil, err
+	}
+
 	truncateTable := &TruncateTable{
 		TruncatePos:  pos,
 		IsTemporary:  isTemporary,
@@ -1970,10 +2059,15 @@ func (p *Parser) parseTruncateTable(pos Pos) (*TruncateTable, error) {
 		Name:         tableName,
 		OnCluster:    onCluster,
 		StatementEnd: tableName.End(),
+		Target:       target,
+		Modifier:     modifier,
 	}
 
 	if onCluster != nil {
 		truncateTable.StatementEnd = onCluster.End()
+	}
+	if modifier != "" {
+		truncateTable.StatementEnd = p.Pos()
 	}
 
 	return truncateTable, nil

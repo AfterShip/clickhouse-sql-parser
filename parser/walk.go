@@ -512,6 +512,16 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.From, fn) {
 			return false
 		}
+	case *TruncateDatabase:
+		if !Walk(n.Name, fn) {
+			return false
+		}
+		if !Walk(n.LikePattern, fn) {
+			return false
+		}
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
 	case *TruncateTable:
 		if !Walk(n.Name, fn) {
 			return false
