@@ -409,6 +409,31 @@ func (c *CheckStmt) Accept(visitor ASTVisitor) error {
 	return visitor.VisitCheckExpr(c)
 }
 
+// ExistsStmt is EXISTS [TEMPORARY] [TABLE | VIEW | DICTIONARY | DATABASE] name. Kind holds those keywords as written,
+// and is empty for EXISTS name.
+type ExistsStmt struct {
+	ExistsPos Pos
+	Kind      string
+	Name      *TableIdentifier
+}
+
+func (e *ExistsStmt) Pos() Pos {
+	return e.ExistsPos
+}
+
+func (e *ExistsStmt) End() Pos {
+	return e.Name.End()
+}
+
+func (e *ExistsStmt) Accept(visitor ASTVisitor) error {
+	visitor.Enter(e)
+	defer visitor.Leave(e)
+	if err := e.Name.Accept(visitor); err != nil {
+		return err
+	}
+	return visitor.VisitExistsExpr(e)
+}
+
 // ExplainStmt is EXPLAIN [type] [option = value, ...] statement. Type is empty for a plain EXPLAIN, and otherwise one of
 // AST, SYNTAX, PLAN, PIPELINE, ESTIMATE, QUERY TREE or CURRENT TRANSACTION. CURRENT TRANSACTION has no Statement, so
 // TypeEnd, where its keywords end, is what End reports for it.

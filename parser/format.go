@@ -1508,6 +1508,14 @@ func (e *EnumValue) FormatSQL(formatter *Formatter) {
 	formatter.WriteExpr(e.Value)
 }
 
+func (e *ExistsStmt) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("EXISTS ")
+	if e.Kind != "" {
+		formatter.WriteString(e.Kind + " ")
+	}
+	formatter.WriteExpr(e.Name)
+}
+
 func (e *ExplainStmt) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("EXPLAIN")
 	if e.Type != "" {

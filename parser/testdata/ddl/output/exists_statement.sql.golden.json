@@ -1,0 +1,116 @@
+[
+  {
+    "ExistsPos": 0,
+    "Kind": "",
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 7,
+        "NameEnd": 8
+      }
+    }
+  },
+  {
+    "ExistsPos": 10,
+    "Kind": "TEMPORARY TABLE",
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 33,
+        "NameEnd": 34
+      }
+    }
+  },
+  {
+    "ExistsPos": 36,
+    "Kind": "TEMPORARY",
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 53,
+        "NameEnd": 54
+      }
+    }
+  },
+  {
+    "ExistsPos": 56,
+    "Kind": "TEMPORARY",
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "database",
+        "QuoteType": 1,
+        "NamePos": 73,
+        "NameEnd": 81
+      }
+    }
+  },
+  {
+    "ExistsPos": 83,
+    "Kind": "VIEW",
+    "Name": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 95,
+        "NameEnd": 97
+      },
+      "Table": {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 98,
+        "NameEnd": 99
+      }
+    }
+  },
+  {
+    "ExistsPos": 101,
+    "Kind": "DICTIONARY",
+    "Name": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 119,
+        "NameEnd": 121
+      },
+      "Table": {
+        "Name": "dict",
+        "QuoteType": 1,
+        "NamePos": 122,
+        "NameEnd": 126
+      }
+    }
+  },
+  {
+    "ExistsPos": 128,
+    "Kind": "DATABASE",
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "d",
+        "QuoteType": 1,
+        "NamePos": 144,
+        "NameEnd": 145
+      }
+    }
+  },
+  {
+    "ExistsPos": 147,
+    "Kind": "DATABASE",
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "default",
+        "QuoteType": 1,
+        "NamePos": 163,
+        "NameEnd": 170
+      }
+    }
+  }
+]
