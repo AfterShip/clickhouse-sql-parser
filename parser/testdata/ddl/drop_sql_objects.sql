@@ -1,0 +1,5 @@
+DROP FUNCTION f;
+DROP NAMED COLLECTION IF EXISTS n ON CLUSTER my_cluster;
+DROP WORKLOAD w;
+DROP RESOURCE IF EXISTS r ON CLUSTER my_cluster;
+drop function if exists g;

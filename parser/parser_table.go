@@ -72,6 +72,11 @@ func (p *Parser) parseDDL(pos Pos) (DDL, error) {
 		isDrop := p.matchKeyword(KeywordDrop)
 		_ = p.lexer.consumeToken()
 		switch {
+		case p.matchOneOfKeywords(KeywordFunction, KeywordNamed, KeywordWorkload, KeywordResource):
+			if !isDrop {
+				return nil, fmt.Errorf("DETACH %s is not supported", p.currentTokenString())
+			}
+			return p.parseDropObject(pos)
 		case p.matchKeyword(KeywordRow), p.matchKeyword(KeywordPolicy):
 			if !isDrop {
 				return nil, fmt.Errorf("DETACH ROW POLICY is not supported")
