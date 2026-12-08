@@ -83,7 +83,7 @@ func (p *Parser) parseSystemReloadExpr(pos Pos) (*SystemReloadExpr, error) {
 		_ = p.lexer.consumeToken()
 	case p.tryConsumeKeywords(KeywordEmbedded):
 		typ = "EMBEDDED DICTIONARIES"
-		statementEnd = p.current().End
+		statementEnd = p.End()
 		if err := p.expectKeyword(KeywordDictionaries); err != nil {
 			return nil, err
 		}
@@ -478,6 +478,9 @@ func (p *Parser) parseRoleSetting(_ Pos) (*RoleSetting, error) {
 		}
 
 	}
+	if len(pairs) == 0 {
+		return nil, fmt.Errorf("expected a setting name, got %q", p.currentTokenString())
+	}
 	return &RoleSetting{
 		SettingPairs: pairs,
 	}, nil
@@ -579,18 +582,20 @@ func (p *Parser) parseAuthenticationClause(pos Pos) (*AuthenticationClause, erro
 	auth := &AuthenticationClause{AuthPos: pos}
 
 	if p.tryConsumeKeywords(KeywordNot) {
+		identifiedEnd := p.End()
 		if err := p.expectKeyword(KeywordIdentified); err != nil {
 			return nil, err
 		}
 		auth.NotIdentified = true
-		auth.AuthEnd = p.current().End
+		auth.AuthEnd = identifiedEnd
 		return auth, nil
 	}
 
+	identifiedEnd := p.End()
 	if err := p.expectKeyword(KeywordIdentified); err != nil {
 		return nil, err
 	}
-	auth.AuthEnd = p.current().End
+	auth.AuthEnd = identifiedEnd
 
 	if p.tryConsumeKeywords(KeywordWith) {
 		if p.matchKeyword(KeywordLdap) {
@@ -605,9 +610,9 @@ func (p *Parser) parseAuthenticationClause(pos Pos) (*AuthenticationClause, erro
 			auth.LdapServer = server
 			auth.AuthEnd = server.End()
 		} else if p.matchKeyword(KeywordKerberos) {
+			auth.AuthEnd = p.End()
 			_ = p.lexer.consumeToken()
 			auth.IsKerberos = true
-			auth.AuthEnd = p.current().End
 			if p.tryConsumeKeywords(KeywordRealm) {
 				realm, err := p.parseString(p.Pos())
 				if err != nil {
@@ -619,9 +624,9 @@ func (p *Parser) parseAuthenticationClause(pos Pos) (*AuthenticationClause, erro
 		} else if p.matchTokenKind(TokenKindIdent) {
 			// Auth types like no_password, plaintext_password, etc.
 			authType := p.current().String
+			auth.AuthEnd = p.End()
 			_ = p.lexer.consumeToken()
 			auth.AuthType = authType
-			auth.AuthEnd = p.current().End
 
 			if p.tryConsumeKeywords(KeywordBy) {
 				value, err := p.parseString(p.Pos())
@@ -647,9 +652,9 @@ func (p *Parser) parseHostClause(pos Pos) (*HostClause, error) {
 	switch {
 	case p.matchOneOfKeywords(KeywordLocal, KeywordAny, KeywordNone):
 		hostType := p.current().String
+		host.HostEnd = p.End()
 		_ = p.lexer.consumeToken()
 		host.HostType = hostType
-		host.HostEnd = p.current().End
 	case p.matchOneOfKeywords(KeywordName, KeywordRegexp, KeywordIp, KeywordLike):
 		hostType := p.current().String
 		_ = p.lexer.consumeToken()
@@ -677,9 +682,10 @@ func (p *Parser) parseDefaultRoleClause(pos Pos) (*DefaultRoleClause, error) {
 
 	defaultRole := &DefaultRoleClause{DefaultPos: pos}
 
+	noneEnd := p.End()
 	if p.tryConsumeKeywords(KeywordNone) {
 		defaultRole.None = true
-		defaultRole.DefaultEnd = p.current().End
+		defaultRole.DefaultEnd = noneEnd
 		return defaultRole, nil
 	}
 
@@ -717,12 +723,13 @@ func (p *Parser) parseGranteesClause(pos Pos) (*GranteesClause, error) {
 
 	grantees := &GranteesClause{GranteesPos: pos}
 
+	keywordEnd := p.End()
 	if p.tryConsumeKeywords(KeywordAny) {
 		grantees.Any = true
-		grantees.GranteesEnd = p.current().End
+		grantees.GranteesEnd = keywordEnd
 	} else if p.tryConsumeKeywords(KeywordNone) {
 		grantees.None = true
-		grantees.GranteesEnd = p.current().End
+		grantees.GranteesEnd = keywordEnd
 	} else {
 		// Parse list of grantees
 		granteeList := make([]*RoleName, 0)
@@ -858,6 +865,9 @@ func (p *Parser) parseDefaultClause(createUser *CreateUser) (bool, error) {
 	if err != nil {
 		return false, err
 	}
+	if nextToken == nil {
+		return false, nil
+	}
 
 	if nextToken.String == KeywordRole {
 		defaultRole, err := p.parseDefaultRoleClause(p.Pos())
@@ -870,9 +880,10 @@ func (p *Parser) parseDefaultClause(createUser *CreateUser) (bool, error) {
 	} else if nextToken.String == KeywordDatabase {
 		_ = p.lexer.consumeToken() // consume DEFAULT
 		_ = p.lexer.consumeToken() // consume DATABASE
+		noneEnd := p.End()
 		if p.tryConsumeKeywords(KeywordNone) {
 			createUser.DefaultDbNone = true
-			createUser.StatementEnd = p.current().End
+			createUser.StatementEnd = noneEnd
 		} else {
 			db, err := p.parseIdent()
 			if err != nil {
