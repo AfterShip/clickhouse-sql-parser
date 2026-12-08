@@ -741,6 +741,10 @@ type LimitClause struct {
 	WithTies bool
 	// WithTiesEnd is the end of the TIES keyword when WithTies is set.
 	WithTiesEnd Pos
+	// RowsEnd is the end of the closing ROW, ROWS or ONLY keyword of the
+	// forms OFFSET m ROWS and FETCH FIRST n ROWS ONLY, which have no LIMIT
+	// spelling. Both set Limit and Offset as LIMIT n OFFSET m does.
+	RowsEnd Pos `json:",omitempty"`
 }
 
 func (l *LimitClause) Pos() Pos {
@@ -750,6 +754,9 @@ func (l *LimitClause) Pos() Pos {
 func (l *LimitClause) End() Pos {
 	if l.WithTies {
 		return l.WithTiesEnd
+	}
+	if l.RowsEnd != 0 {
+		return l.RowsEnd
 	}
 	// The comma form puts the offset before the limit in the source.
 	if l.Offset != nil && (l.Limit == nil || l.Offset.End() > l.Limit.End()) {

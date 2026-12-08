@@ -447,6 +447,7 @@ var tableAliasRestrictedKeywords = NewSet(
 	KeywordAll, KeywordAnti, KeywordAny, KeywordArray, KeywordAsof,
 	KeywordFinal, KeywordFull, KeywordGlobal, KeywordIntersect, KeywordJoin,
 	KeywordLeft, KeywordLocal, KeywordQualify, KeywordRight, KeywordSample,
+	KeywordOnly,
 	KeywordSemi,
 )
 
@@ -676,7 +677,7 @@ func (p *Parser) parseGroupByClause(pos Pos) (*GroupByClause, error) {
 }
 
 func (p *Parser) tryParseLimitAfterLimitByClause(pos Pos) (*LimitClause, error) {
-	if !p.matchKeyword(KeywordLimit) {
+	if !p.matchKeyword(KeywordLimit) && !p.matchKeyword(KeywordFetch) {
 		return nil, nil
 	}
 
@@ -684,7 +685,7 @@ func (p *Parser) tryParseLimitAfterLimitByClause(pos Pos) (*LimitClause, error) 
 }
 
 func (p *Parser) tryParseLimitClause(pos Pos) (*LimitClause, error) {
-	if !p.matchKeyword(KeywordLimit) && !p.matchKeyword(KeywordOffset) {
+	if !p.matchKeyword(KeywordLimit) && !p.matchKeyword(KeywordOffset) && !p.matchKeyword(KeywordFetch) {
 		return nil, nil
 	}
 
@@ -697,6 +698,7 @@ func (p *Parser) parseLimitClause(pos Pos) (*LimitClause, error) {
 	var err error
 	var withTies bool
 	var withTiesEnd Pos
+	var rowsEnd Pos
 	if p.tryConsumeKeywords(KeywordLimit) {
 		limit, err = p.parseExpr(p.Pos())
 		if err != nil {
@@ -720,6 +722,14 @@ func (p *Parser) parseLimitClause(pos Pos) (*LimitClause, error) {
 		}
 	} else if p.tryConsumeKeywords(KeywordOffset) {
 		offset, err = p.parseExpr(p.Pos())
+		if err == nil && p.matchOneOfKeywords(KeywordRow, KeywordRows) {
+			rowsEnd = p.End()
+			_ = p.lexer.consumeToken()
+		}
+	}
+	// FETCH stands in for LIMIT, alone or after OFFSET m ROW|ROWS.
+	if err == nil && limit == nil && (offset == nil || rowsEnd != 0) && p.matchKeyword(KeywordFetch) {
+		limit, withTiesEnd, withTies, rowsEnd, err = p.parseFetch()
 	}
 
 	if err != nil {
@@ -732,7 +742,36 @@ func (p *Parser) parseLimitClause(pos Pos) (*LimitClause, error) {
 		Offset:      offset,
 		WithTies:    withTies,
 		WithTiesEnd: withTiesEnd,
+		RowsEnd:     rowsEnd,
 	}, nil
+}
+
+// parseFetch reads FETCH FIRST|NEXT n ROW|ROWS ONLY|WITH TIES. It returns the count, and where ONLY or TIES ends.
+func (p *Parser) parseFetch() (limit Expr, withTiesEnd Pos, withTies bool, rowsEnd Pos, err error) {
+	if err = p.expectKeyword(KeywordFetch); err != nil {
+		return
+	}
+	if !p.tryConsumeKeywords(KeywordFirst) && !p.tryConsumeKeywords(KeywordNext) {
+		err = p.expectKeyword(KeywordFirst)
+		return
+	}
+	if limit, err = p.parseExpr(p.Pos()); err != nil {
+		return
+	}
+	if !p.tryConsumeKeywords(KeywordRow) {
+		if err = p.expectKeyword(KeywordRows); err != nil {
+			return
+		}
+	}
+	if p.matchKeyword(KeywordOnly) {
+		rowsEnd = p.End()
+		_ = p.lexer.consumeToken()
+		return
+	}
+	if withTiesEnd, withTies = p.tryConsumeWithTies(); !withTies {
+		err = p.expectKeyword(KeywordOnly)
+	}
+	return
 }
 
 // tryConsumeWithTies consumes WITH TIES and returns the end of TIES. WITH also
@@ -1400,6 +1439,10 @@ func (p *Parser) parseSelectStmt(pos Pos) (*SelectQuery, error) { // nolint: fun
 		if limit != nil {
 			statementEnd = limit.End()
 		}
+	}
+	// Only FETCH sets both Limit and RowsEnd, and ClickHouse takes it only after an ORDER BY.
+	if limit != nil && limit.Limit != nil && limit.RowsEnd != 0 && orderBy == nil {
+		return nil, fmt.Errorf("FETCH needs an ORDER BY")
 	}
 
 	settings, err := p.tryParseSettingsClause(p.Pos())
