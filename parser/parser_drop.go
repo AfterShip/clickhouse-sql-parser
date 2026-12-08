@@ -1,6 +1,8 @@
 package parser
 
-func (p *Parser) parseDropDatabase(pos Pos) (*DropDatabase, error) {
+import "fmt"
+
+func (p *Parser) parseDropDatabase(pos Pos, isDetach bool) (*DropDatabase, error) {
 	if err := p.expectKeyword(KeywordDatabase); err != nil {
 		return nil, err
 	}
@@ -25,6 +27,11 @@ func (p *Parser) parseDropDatabase(pos Pos) (*DropDatabase, error) {
 		statementEnd = onCluster.End()
 	}
 
+	permanently, permanentlyEnd := p.tryParsePermanently(isDetach)
+	if permanently {
+		statementEnd = permanentlyEnd
+	}
+
 	modifier, err := p.tryParseModifier()
 	if err != nil {
 		return nil, err
@@ -39,11 +46,13 @@ func (p *Parser) parseDropDatabase(pos Pos) (*DropDatabase, error) {
 		IfExists:     isExists,
 		OnCluster:    onCluster,
 		Modifier:     modifier,
+		IsDetach:     isDetach,
+		Permanently:  permanently,
 		StatementEnd: statementEnd,
 	}, nil
 }
 
-func (p *Parser) parseDropStmt(pos Pos) (*DropStmt, error) {
+func (p *Parser) parseDropStmt(pos Pos, isDetach bool) (*DropStmt, error) {
 	var isTemporary bool
 	dropTarget := KeywordTable
 	switch {
@@ -53,6 +62,9 @@ func (p *Parser) parseDropStmt(pos Pos) (*DropStmt, error) {
 		dropTarget = KeywordView
 	default:
 		isTemporary = p.tryConsumeKeywords(KeywordTemporary)
+		if isTemporary && isDetach {
+			return nil, fmt.Errorf("DETACH TEMPORARY TABLE is not supported")
+		}
 		if err := p.expectKeyword(KeywordTable); err != nil {
 			return nil, err
 		}
@@ -73,6 +85,8 @@ func (p *Parser) parseDropStmt(pos Pos) (*DropStmt, error) {
 		return nil, err
 	}
 
+	permanently, _ := p.tryParsePermanently(isDetach)
+
 	modifier, err := p.tryParseModifier()
 	if err != nil {
 		return nil, err
@@ -86,8 +100,20 @@ func (p *Parser) parseDropStmt(pos Pos) (*DropStmt, error) {
 		OnCluster:    onCluster,
 		IsTemporary:  isTemporary,
 		Modifier:     modifier,
+		IsDetach:     isDetach,
+		Permanently:  permanently,
 		StatementEnd: p.Pos(),
 	}, nil
+}
+
+// tryParsePermanently consumes the PERMANENTLY of a DETACH, and returns where it ends.
+func (p *Parser) tryParsePermanently(isDetach bool) (bool, Pos) {
+	if !isDetach || !p.matchKeyword(KeywordPermanently) {
+		return false, 0
+	}
+	end := p.End()
+	_ = p.lexer.consumeToken()
+	return true, end
 }
 
 func (p *Parser) tryParseModifier() (string, error) {

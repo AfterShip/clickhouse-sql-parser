@@ -314,6 +314,11 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"(SELECT 1) SETTINGS max_threads=1 UNION ALL SELECT 2",
 		// AS at the very end of an ORDER BY item leaves no token to check for SELECT
 		"SELECT * FROM t ORDER BY a AS",
+		// DETACH has PERMANENTLY before SYNC, no TEMPORARY, no USER or ROLE, and DROP has no PERMANENTLY
+		"DETACH TABLE t SYNC PERMANENTLY",
+		"DETACH TEMPORARY TABLE t",
+		"DETACH USER u",
+		"DROP TABLE t PERMANENTLY",
 		// WITH TIES follows LIMIT n or LIMIT m, n only
 		"SELECT a FROM t ORDER BY a LIMIT 2 OFFSET 1 WITH TIES",
 		"SELECT a FROM t ORDER BY a LIMIT 2 WITH TIES OFFSET 1",

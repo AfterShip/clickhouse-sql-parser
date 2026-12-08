@@ -78,14 +78,17 @@ func (p *Parser) parseDDL(pos Pos) (DDL, error) {
 			}
 			return p.parseDropRowPolicy(pos)
 		case p.matchKeyword(KeywordDatabase):
-			return p.parseDropDatabase(pos)
+			return p.parseDropDatabase(pos, !isDrop)
 		case p.matchKeyword(KeywordTemporary),
 			p.matchKeyword(KeywordView),
 			p.matchKeyword(KeywordDictionary),
 			p.matchKeyword(KeywordTable):
-			return p.parseDropStmt(pos)
+			return p.parseDropStmt(pos, !isDrop)
 		case p.matchKeyword(KeywordUser),
 			p.matchKeyword(KeywordRole):
+			if !isDrop {
+				return nil, fmt.Errorf("DETACH USER and DETACH ROLE are not supported")
+			}
 			return p.parserDropUserOrRole(pos)
 		default:
 			return nil, fmt.Errorf("expected keyword: DATABASE|TABLE, but got %q", p.currentTokenString())

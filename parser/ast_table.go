@@ -843,6 +843,8 @@ type DropDatabase struct {
 	IfExists     bool
 	OnCluster    *ClusterClause
 	Modifier     string
+	IsDetach     bool `json:",omitempty"`
+	Permanently  bool `json:",omitempty"`
 }
 
 func (d *DropDatabase) Pos() Pos {
@@ -881,6 +883,8 @@ type DropStmt struct {
 	OnCluster   *ClusterClause
 	IsTemporary bool
 	Modifier    string
+	IsDetach    bool `json:",omitempty"`
+	Permanently bool `json:",omitempty"`
 }
 
 func (d *DropStmt) Pos() Pos {
@@ -892,6 +896,9 @@ func (d *DropStmt) End() Pos {
 }
 
 func (d *DropStmt) Type() string {
+	if d.IsDetach {
+		return "DETACH " + d.DropTarget
+	}
 	return "DROP " + d.DropTarget
 }
 

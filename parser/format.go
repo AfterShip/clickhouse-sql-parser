@@ -1390,7 +1390,11 @@ func (s *DistinctOn) FormatSQL(formatter *Formatter) {
 }
 
 func (d *DropDatabase) FormatSQL(formatter *Formatter) {
-	formatter.WriteString("DROP DATABASE ")
+	if d.IsDetach {
+		formatter.WriteString("DETACH DATABASE ")
+	} else {
+		formatter.WriteString("DROP DATABASE ")
+	}
 	if d.IfExists {
 		formatter.WriteString("IF EXISTS ")
 	}
@@ -1399,13 +1403,20 @@ func (d *DropDatabase) FormatSQL(formatter *Formatter) {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(d.OnCluster)
 	}
+	if d.Permanently {
+		formatter.WriteString(" PERMANENTLY")
+	}
 	if len(d.Modifier) != 0 {
 		formatter.WriteString(" " + d.Modifier)
 	}
 }
 
 func (d *DropStmt) FormatSQL(formatter *Formatter) {
-	formatter.WriteString("DROP ")
+	if d.IsDetach {
+		formatter.WriteString("DETACH ")
+	} else {
+		formatter.WriteString("DROP ")
+	}
 	if d.IsTemporary {
 		formatter.WriteString("TEMPORARY ")
 	}
@@ -1417,6 +1428,9 @@ func (d *DropStmt) FormatSQL(formatter *Formatter) {
 	if d.OnCluster != nil {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(d.OnCluster)
+	}
+	if d.Permanently {
+		formatter.WriteString(" PERMANENTLY")
 	}
 	if len(d.Modifier) != 0 {
 		formatter.WriteString(" " + d.Modifier)

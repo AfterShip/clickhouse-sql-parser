@@ -168,6 +168,7 @@ const (
 	KeywordOverlay      = "OVERLAY"
 	KeywordOverlayUTF8  = "OVERLAYUTF8"
 	KeywordPartition    = "PARTITION"
+	KeywordPermanently  = "PERMANENTLY"
 	KeywordPlacing      = "PLACING"
 	KeywordPipeline     = "PIPELINE"
 	KeywordPlan         = "PLAN"
@@ -553,6 +554,7 @@ var keywords = NewSet(
 	KeywordOverlay,
 	KeywordOverlayUTF8,
 	KeywordPartition,
+	KeywordPermanently,
 	KeywordPipeline,
 	KeywordPlacing,
 	KeywordPlan,
