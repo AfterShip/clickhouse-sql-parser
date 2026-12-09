@@ -1699,6 +1699,8 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 		expr, err = p.parseSelectQuery(pos)
 	case p.matchKeyword(KeywordDelete):
 		expr, err = p.parseDeleteClause(pos)
+	case p.matchKeyword(KeywordUpdate):
+		expr, err = p.parseUpdateStmt(pos)
 	case p.matchKeyword(KeywordInsert):
 		expr, err = p.parseInsertStmt(p.Pos())
 	case p.matchKeyword(KeywordUse):
@@ -2105,6 +2107,63 @@ func (p *Parser) parseDeleteClause(pos Pos) (*DeleteClause, error) {
 	}, nil
 }
 
+func (p *Parser) parseUpdateStmt(pos Pos) (*UpdateStmt, error) {
+	if err := p.expectKeyword(KeywordUpdate); err != nil {
+		return nil, err
+	}
+	table, err := p.parseTableIdentifier(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	onCluster, err := p.tryParseClusterClause(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+
+	if err := p.expectKeyword(KeywordSet); err != nil {
+		return nil, err
+	}
+	assignments, err := p.parseUpdateAssignments()
+	if err != nil {
+		return nil, err
+	}
+	for _, assignment := range assignments {
+		// ClickHouse takes a plain column name here, not a nested one
+		if assignment.Column.DotIdent != nil {
+			return nil, fmt.Errorf("unexpected . in the column name %s", assignment.Column.Ident.Name)
+		}
+	}
+
+	var inPartition *PartitionClause
+	if p.tryConsumeKeywords(KeywordIn) {
+		inPartition, err = p.parsePartitionClause(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	if err := p.expectKeyword(KeywordWhere); err != nil {
+		return nil, err
+	}
+	whereExpr, err := p.parseExpr(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	settings, err := p.tryParseSettingsClause(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+
+	return &UpdateStmt{
+		UpdatePos:   pos,
+		Table:       table,
+		OnCluster:   onCluster,
+		Assignments: assignments,
+		InPartition: inPartition,
+		WhereExpr:   whereExpr,
+		Settings:    settings,
+	}, nil
+}
 func (p *Parser) parseColumnNamesExpr(pos Pos) (*ColumnNamesExpr, error) {
 	if err := p.expectTokenKind(TokenKindLParen); err != nil {
 		return nil, err

@@ -194,6 +194,7 @@ type ASTVisitor interface {
 	VisitSampleRatioExpr(expr *SampleClause) error
 	VisitPlaceHolderExpr(expr *PlaceHolder) error
 	VisitDeleteFromExpr(expr *DeleteClause) error
+	VisitUpdateExpr(expr *UpdateStmt) error
 	VisitColumnNamesExpr(expr *ColumnNamesExpr) error
 	VisitValuesExpr(expr *AssignmentValues) error
 	VisitInsertExpr(expr *InsertStmt) error
@@ -1558,6 +1559,13 @@ func (v *DefaultASTVisitor) VisitSampleRatioExpr(expr *SampleClause) error {
 }
 
 func (v *DefaultASTVisitor) VisitPlaceHolderExpr(expr *PlaceHolder) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitUpdateExpr(expr *UpdateStmt) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}
