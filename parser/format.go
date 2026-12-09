@@ -2521,10 +2521,26 @@ func (s *SettingsClause) FormatSQL(formatter *Formatter) {
 
 func (s *ShowStmt) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("SHOW ")
+	for _, modifier := range s.Modifiers {
+		formatter.WriteString(modifier + " ")
+	}
 	formatter.WriteString(s.ShowType)
 	if s.Target != nil {
-		formatter.WriteByte(whitespace)
+		// SHOW COLUMNS and SHOW INDEXES name their table after FROM; SHOW CREATE names it directly.
+		if s.showsTableAfterFrom() {
+			formatter.WriteString(" FROM ")
+		} else {
+			formatter.WriteByte(whitespace)
+		}
 		formatter.WriteExpr(s.Target)
+	}
+	if s.ClusterName != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(s.ClusterName)
+	}
+	if s.Database != nil {
+		formatter.WriteString(" FROM ")
+		formatter.WriteExpr(s.Database)
 	}
 
 	// Add optional clauses for SHOW DATABASES
@@ -2537,6 +2553,10 @@ func (s *ShowStmt) FormatSQL(formatter *Formatter) {
 		formatter.WriteString(s.LikeType)
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(s.LikePattern)
+	}
+	if s.Where != nil {
+		formatter.WriteString(" WHERE ")
+		formatter.WriteExpr(s.Where)
 	}
 
 	if s.Limit != nil {
@@ -2554,6 +2574,15 @@ func (s *ShowStmt) FormatSQL(formatter *Formatter) {
 		formatter.WriteExpr(s.Format)
 	}
 
+}
+
+// showsTableAfterFrom reports whether the table of this SHOW statement is written after FROM, as in SHOW COLUMNS FROM t.
+func (s *ShowStmt) showsTableAfterFrom() bool {
+	switch s.ShowType {
+	case KeywordColumns, KeywordFields, KeywordIndexes, KeywordIndex, KeywordKeys:
+		return true
+	}
+	return false
 }
 
 func (f *Formatter) writeHeredoc(delimiter, body string) {
