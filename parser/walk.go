@@ -1673,6 +1673,10 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Target, fn) {
 			return false
 		}
+	case *ExistsStmt:
+		if !Walk(n.Name, fn) {
+			return false
+		}
 	case *DistinctOn:
 		for _, ident := range n.Idents {
 			if !Walk(ident, fn) {

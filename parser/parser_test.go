@@ -267,6 +267,16 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// A locality without a join is not an alias, so it can't be dropped
 		"SELECT * FROM t1 GLOBAL",
 		"SELECT * FROM t1 LOCAL",
+		// EXISTS takes one name, DICTIONARY and DATABASE are keywords that are never TEMPORARY and need a name, and a
+		// database name is unqualified
+		"EXISTS TEMPORARY dictionary",
+		"EXISTS DATABASE",
+		"EXISTS database.t",
+		"EXISTS TEMPORARY DICTIONARY x",
+		"EXISTS DATABASE d.x",
+		"EXISTS TABLE t, u",
+		"EXISTS TABLE t ON CLUSTER c",
+		"EXISTS TEMPORARY DATABASE d",
 		"SELECT * FROM t global",
 		"SELECT * FROM t1 GLOBAL JOIN t2 ON t1.a = t2.a GLOBAL",
 		"SELECT * FROM t1 GLOBAL WHERE a = 1",
