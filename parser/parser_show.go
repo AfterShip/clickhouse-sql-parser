@@ -296,6 +296,7 @@ func (p *Parser) tryParseShowOutput(stmt *ShowStmt) error {
 		case p.matchTokenKind(TokenKindIdent):
 			token := p.current()
 			_ = p.lexer.consumeToken()
+			stmt.FormatIsName = true
 			stmt.Format = &StringLiteral{
 				LiteralPos: token.Pos,
 				LiteralEnd: token.End,

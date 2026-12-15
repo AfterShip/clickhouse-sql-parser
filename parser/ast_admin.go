@@ -455,6 +455,9 @@ type ShowStmt struct {
 	Limit       Expr           // LIMIT expression
 	OutFile     *StringLiteral // filename for INTO OUTFILE
 	Format      *StringLiteral // format specification
+	// FormatIsName is set when the format was written as a name (FORMAT TSV) and not as a string (FORMAT 'TSV'), which
+	// ClickHouse rejects for most SHOW statements.
+	FormatIsName bool `json:",omitempty"`
 }
 
 func (s *ShowStmt) Pos() Pos {

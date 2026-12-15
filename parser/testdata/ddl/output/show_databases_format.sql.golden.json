@@ -13,6 +13,7 @@
       "LiteralPos": 22,
       "LiteralEnd": 26,
       "Literal": "JSON"
-    }
+    },
+    "FormatIsName": true
   }
 ]

@@ -2544,7 +2544,11 @@ func (s *ShowStmt) FormatSQL(formatter *Formatter) {
 	}
 	if s.Format != nil {
 		formatter.WriteString(" FORMAT ")
-		formatter.WriteExpr(s.Format)
+		if s.FormatIsName {
+			formatter.WriteString(s.Format.Literal)
+		} else {
+			formatter.WriteExpr(s.Format)
+		}
 	}
 }
 
