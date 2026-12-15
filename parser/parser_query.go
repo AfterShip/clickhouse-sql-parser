@@ -1442,6 +1442,70 @@ func (p *Parser) parseSelectStmt(pos Pos) (*SelectQuery, error) { // nolint: fun
 	}, nil
 }
 
+// parseQueryOutput parses what follows a whole SELECT statement: INTO OUTFILE, FORMAT and SETTINGS, where a FORMAT can
+// also follow the SETTINGS when there was none before. They belong to the query as a whole, so they are bound to query,
+// the first SELECT of its set operations, and not to the last one. A FORMAT that the last SELECT has already read stays
+// there, and so does a SETTINGS that follows a ')'.
+func (p *Parser) parseQueryOutput(query *SelectQuery) error {
+	if err := p.parseQueryOutputClauses(query); err != nil {
+		return err
+	}
+	// The statement would otherwise swallow a second FORMAT.
+	if (query.IntoOutfile != nil || query.OutputSettings != nil) && p.matchKeyword(KeywordFormat) {
+		return fmt.Errorf("FORMAT is specified twice")
+	}
+	return nil
+}
+
+func (p *Parser) parseQueryOutputClauses(query *SelectQuery) error {
+	last := query.lastOperand()
+	if last.InnerQuery != nil && last.Settings != nil {
+		return nil
+	}
+	var err error
+	format := last.Format
+	if format == nil {
+		if query.IntoOutfile, err = p.tryParseIntoOutfile(p.Pos()); err != nil || query.IntoOutfile == nil {
+			return err
+		}
+		query.StatementEnd = query.IntoOutfile.End()
+		if format, err = p.tryParseFormat(p.Pos()); err != nil {
+			return err
+		}
+		if format != nil {
+			query.Format = format
+			query.StatementEnd = format.End()
+		}
+	}
+	if query.OutputSettings, err = p.tryParseSettingsClause(p.Pos()); err != nil || query.OutputSettings == nil {
+		return err
+	}
+	query.StatementEnd = query.OutputSettings.End()
+	if format != nil {
+		return nil
+	}
+	if query.Format, err = p.tryParseFormat(p.Pos()); err != nil || query.Format == nil {
+		return err
+	}
+	query.StatementEnd = query.Format.End()
+	return nil
+}
+
+// lastOperand returns the last SELECT of a chain of set operations, which is s when it has none.
+func (s *SelectQuery) lastOperand() *SelectQuery {
+	for {
+		switch {
+		case s.Union != nil:
+			s = s.Union
+		case s.Except != nil:
+			s = s.Except
+		case s.Intersect != nil:
+			s = s.Intersect
+		default:
+			return s
+		}
+	}
+}
 func (p *Parser) parseCTEStmt(pos Pos) (*CTEStmt, error) {
 	expr, err := p.parseExpr(pos)
 	if err != nil {

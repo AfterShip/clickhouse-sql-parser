@@ -36,6 +36,7 @@ const (
 	KeywordColumns      = "COLUMNS"
 	KeywordComment      = "COMMENT"
 	KeywordCompiled     = "COMPILED"
+	KeywordCompression  = "COMPRESSION"
 	KeywordConfig       = "CONFIG"
 	KeywordConstraint   = "CONSTRAINT"
 	KeywordCreate       = "CREATE"
@@ -129,6 +130,7 @@ const (
 	KeywordLdap         = "LDAP"
 	KeywordLeading      = "LEADING"
 	KeywordLeft         = "LEFT"
+	KeywordLevel        = "LEVEL"
 	KeywordLifetime     = "LIFETIME"
 	KeywordLike         = "LIKE"
 	KeywordLimit        = "LIMIT"
@@ -223,6 +225,7 @@ const (
 	KeywordSource       = "SOURCE"
 	KeywordStart        = "START"
 	KeywordStaleness    = "STALENESS"
+	KeywordStdout       = "STDOUT"
 	KeywordStep         = "STEP"
 	KeywordStop         = "STOP"
 	KeywordSubstring    = "SUBSTRING"
@@ -423,6 +426,7 @@ var keywords = NewSet(
 	KeywordColumns,
 	KeywordComment,
 	KeywordCompiled,
+	KeywordCompression,
 	KeywordConfig,
 	KeywordConstraint,
 	KeywordCreate,
@@ -517,6 +521,7 @@ var keywords = NewSet(
 	KeywordLdap,
 	KeywordLeading,
 	KeywordLeft,
+	KeywordLevel,
 	KeywordLifetime,
 	KeywordLike,
 	KeywordLimit,
@@ -611,6 +616,7 @@ var keywords = NewSet(
 	KeywordSource,
 	KeywordStart,
 	KeywordStaleness,
+	KeywordStdout,
 	KeywordStep,
 	KeywordStop,
 	KeywordSubstring,
