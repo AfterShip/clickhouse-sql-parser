@@ -778,6 +778,13 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Comment, fn) {
 			return false
 		}
+	case *DropObject:
+		if !Walk(n.Name, fn) {
+			return false
+		}
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
 	case *CreateFunction:
 		if !Walk(n.FunctionName, fn) {
 			return false

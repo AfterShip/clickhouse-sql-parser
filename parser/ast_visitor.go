@@ -45,6 +45,7 @@ type ASTVisitor interface {
 	VisitCreateMaterializedView(expr *CreateMaterializedView) error
 	VisitCreateView(expr *CreateView) error
 	VisitCreateFunction(expr *CreateFunction) error
+	VisitDropObject(expr *DropObject) error
 	VisitRoleName(expr *RoleName) error
 	VisitSettingPair(expr *SettingPair) error
 	VisitRoleSetting(expr *RoleSetting) error
@@ -529,6 +530,13 @@ func (v *DefaultASTVisitor) VisitCreateView(expr *CreateView) error {
 }
 
 func (v *DefaultASTVisitor) VisitCreateFunction(expr *CreateFunction) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitDropObject(expr *DropObject) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}

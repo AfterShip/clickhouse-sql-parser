@@ -302,6 +302,11 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// either reached the statement parser as unexpected trailing input or,
 		// when it was a keyword, was read as an implicit alias.
 		"SELECT a +",
+		// DROP FUNCTION, NAMED COLLECTION, WORKLOAD and RESOURCE take a single name, NAMED needs COLLECTION, and there is
+		// no DETACH for them
+		"DROP FUNCTION f, g",
+		"DROP NAMED",
+		"DETACH FUNCTION f",
 		"SELECT a GLOBAL",
 		"SELECT a REGEXP",
 		"SELECT * FROM t WHERE a AND",
