@@ -435,23 +435,26 @@ func (e *ExplainStmt) Accept(visitor ASTVisitor) error {
 type ShowStmt struct {
 	ShowPos      Pos
 	StatementEnd Pos
-	ShowType     string           // e.g., "CREATE TABLE", "DATABASES", "TABLES"
-	Target       *TableIdentifier // for SHOW CREATE TABLE table_name
+	ShowType     string           // e.g., "CREATE TABLE", "CREATE VIEW", "CREATE DATABASE", "DATABASES", "TABLES"
+	Target       *TableIdentifier // table, view, or dictionary target (nil for database or list statements)
 
-	// Optional clauses for SHOW DATABASES
+	// Prefix modifiers (or TEMPORARY in SHOW CREATE TEMPORARY ...).
+	Extended  bool `json:",omitempty"`
+	Full      bool `json:",omitempty"`
+	Changed   bool `json:",omitempty"`
+	Temporary bool `json:",omitempty"`
+
+	// Scope, filter, limit, and output clauses.
+	// For SHOW COLUMNS/INDEXES, Database is only set for `FROM t FROM db` (mutually exclusive with Target.Database).
+	Database    *Ident         `json:",omitempty"`
+	ClusterName Expr           `json:",omitempty"`
 	NotLike     bool           // true if NOT LIKE/ILIKE
 	LikeType    string         // "LIKE" or "ILIKE", empty if not used
-	LikePattern Expr           // pattern expression for LIKE/ILIKE
-	Limit       Expr           // limit expression
+	LikePattern Expr           // *StringLiteral pattern for LIKE/ILIKE
+	Where       Expr           `json:",omitempty"`
+	Limit       Expr           // LIMIT expression
 	OutFile     *StringLiteral // filename for INTO OUTFILE
 	Format      *StringLiteral // format specification
-
-	// Modifiers are the keywords before the object (EXTENDED, FULL, TEMPORARY or CHANGED), Database is the db of
-	// FROM | IN db, Where is a WHERE clause (instead of LIKE), and ClusterName is the name of SHOW CLUSTER.
-	Modifiers   []string `json:",omitempty"`
-	Database    *Ident   `json:",omitempty"`
-	Where       Expr     `json:",omitempty"`
-	ClusterName Expr     `json:",omitempty"`
 }
 
 func (s *ShowStmt) Pos() Pos {

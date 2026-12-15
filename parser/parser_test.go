@@ -272,6 +272,10 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SHOW FUNCTIONS LIMIT 1",
 		"SHOW TABLES FROM d FROM e",
 		"SHOW FULL EXTENDED COLUMNS FROM t",
+		"SHOW COLUMNS FROM d1.t FROM d2",
+		"SHOW INDEXES FROM d1.t FROM d2",
+		"SHOW CREATE TEMPORARY VIEW",
+		"SHOW TEMPORARY CREATE TABLE t",
 		"SHOW CLUSTER",
 		// GLOBAL is an operator only before IN/NOT IN, and LOCAL is never one
 		"SELECT * FROM t WHERE a GLOBAL LIKE 'x'",

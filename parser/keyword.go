@@ -1,6 +1,7 @@
 package parser
 
 const (
+	KeywordAccess       = "ACCESS"
 	KeywordAdd          = "ADD"
 	KeywordAdmin        = "ADMIN"
 	KeywordAfter        = "AFTER"
@@ -114,6 +115,7 @@ const (
 	KeywordIn           = "IN"
 	KeywordIndex        = "INDEX"
 	KeywordIndexes      = "INDEXES"
+	KeywordIndices      = "INDICES"
 	KeywordInf          = "INF"
 	KeywordInjective    = "INJECTIVE"
 	KeywordInner        = "INNER"
@@ -391,6 +393,7 @@ var reservedKeywords = NewSet(
 )
 
 var keywords = NewSet(
+	KeywordAccess,
 	KeywordAdd,
 	KeywordAdmin,
 	KeywordAfter,
@@ -505,6 +508,7 @@ var keywords = NewSet(
 	KeywordIn,
 	KeywordIndex,
 	KeywordIndexes,
+	KeywordIndices,
 	KeywordInf,
 	KeywordInjective,
 	KeywordInner,
