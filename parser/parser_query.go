@@ -770,6 +770,8 @@ func (p *Parser) parseFetch() (limit Expr, withTiesEnd Pos, withTies bool, rowsE
 	}
 	if withTiesEnd, withTies = p.tryConsumeWithTies(); !withTies {
 		err = p.expectKeyword(KeywordOnly)
+	} else {
+		rowsEnd = withTiesEnd
 	}
 	return
 }

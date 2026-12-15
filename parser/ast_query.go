@@ -741,9 +741,9 @@ type LimitClause struct {
 	WithTies bool
 	// WithTiesEnd is the end of the TIES keyword when WithTies is set.
 	WithTiesEnd Pos
-	// RowsEnd is the end of the closing ROW, ROWS or ONLY keyword of the
-	// forms OFFSET m ROWS and FETCH FIRST n ROWS ONLY, which have no LIMIT
-	// spelling. Both set Limit and Offset as LIMIT n OFFSET m does.
+	// RowsEnd is the end of the closing ROW, ROWS, ONLY or TIES keyword of the
+	// forms OFFSET m ROWS and FETCH FIRST n ROWS ONLY | WITH TIES, which have no
+	// LIMIT spelling. Both set Limit and Offset as LIMIT n OFFSET m does.
 	RowsEnd Pos `json:",omitempty"`
 }
 

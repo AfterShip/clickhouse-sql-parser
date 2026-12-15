@@ -167,7 +167,8 @@
       },
       "Offset": null,
       "WithTies": true,
-      "WithTiesEnd": 105
+      "WithTiesEnd": 105,
+      "RowsEnd": 105
     },
     "Settings": null,
     "Format": null,
@@ -354,7 +355,8 @@
         "Base": 10
       },
       "WithTies": true,
-      "WithTiesEnd": 240
+      "WithTiesEnd": 240,
+      "RowsEnd": 240
     },
     "Settings": null,
     "Format": null,
