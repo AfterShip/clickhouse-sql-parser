@@ -2820,7 +2820,7 @@ func (t *TypedPlaceholder) FormatSQL(formatter *Formatter) {
 }
 
 func (t *TypedStringLiteral) FormatSQL(formatter *Formatter) {
-	formatter.WriteString(t.Type + " ")
+	formatter.WriteString(string(t.Type) + " ")
 	formatter.WriteExpr(t.Value)
 }
 

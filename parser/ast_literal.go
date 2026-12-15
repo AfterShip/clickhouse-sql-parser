@@ -265,10 +265,17 @@ type Literal interface {
 	Expr
 }
 
-// TypedStringLiteral is DATE 'value' or TIMESTAMP 'value'. Type is DATE or TIMESTAMP, in upper case.
+type TypedStringType string
+
+const (
+	TypedStringDate      TypedStringType = "DATE"
+	TypedStringTimestamp TypedStringType = "TIMESTAMP"
+)
+
+// TypedStringLiteral is DATE 'value' or TIMESTAMP 'value'.
 type TypedStringLiteral struct {
 	TypePos Pos
-	Type    string
+	Type    TypedStringType
 	Value   *StringLiteral
 }
 

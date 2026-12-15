@@ -602,7 +602,7 @@ func (p *Parser) parseColumnExpr(pos Pos) (Expr, error) { //nolint:funlen
 			if err != nil {
 				return nil, err
 			}
-			return &TypedStringLiteral{TypePos: typePos, Type: typeName, Value: value}, nil
+			return &TypedStringLiteral{TypePos: typePos, Type: TypedStringType(typeName), Value: value}, nil
 		}
 		return p.parseIdentOrFunction(pos)
 	case p.matchKeyword(KeywordCast):
