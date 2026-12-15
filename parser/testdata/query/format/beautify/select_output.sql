@@ -7,6 +7,9 @@ SELECT a FROM t SETTINGS max_threads = 1 FORMAT CSV SETTINGS max_execution_time 
 SELECT a FROM t UNION ALL SELECT a FROM t INTO OUTFILE 'out.csv' FORMAT TSV SETTINGS max_threads = 1;
 (SELECT a FROM t) INTO OUTFILE 'out.csv';
 (SELECT a FROM t) FORMAT CSV SETTINGS max_threads = 1;
+SELECT a FROM t INTO OUTFILE 'out.csv' SETTINGS max_threads = 1 FORMAT CSV;
+(SELECT a FROM t) INTO OUTFILE 'out.csv' SETTINGS max_threads = 1 FORMAT CSV;
+SELECT a FROM t UNION ALL SELECT a FROM t FORMAT CSV SETTINGS max_threads = 1;
 
 
 -- Beautify SQL:
@@ -62,6 +65,34 @@ INTO OUTFILE 'out.csv';
   a
 FROM
   t)
+FORMAT CSV
+SETTINGS
+  max_threads=1;
+SELECT
+  a
+FROM
+  t
+INTO OUTFILE 'out.csv'
+FORMAT CSV
+SETTINGS
+  max_threads=1;
+(SELECT
+  a
+FROM
+  t)
+INTO OUTFILE 'out.csv'
+FORMAT CSV
+SETTINGS
+  max_threads=1;
+SELECT
+  a
+FROM
+  t
+UNION ALL
+SELECT
+  a
+FROM
+  t
 FORMAT CSV
 SETTINGS
   max_threads=1;

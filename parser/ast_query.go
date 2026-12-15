@@ -1080,8 +1080,9 @@ type SelectQuery struct {
 	Except        *SelectQuery
 	Intersect     *SelectQuery
 
-	// OutputSettings is the SETTINGS that follows INTO OUTFILE or FORMAT; it
-	// applies to the whole query, where Settings belongs to this SELECT.
+	// IntoOutfile, the Format after it and OutputSettings are the output clauses of a statement, which follow its set
+	// operations, so they are on the first SELECT and not on the last. OutputSettings is the SETTINGS that follows
+	// INTO OUTFILE or FORMAT; it applies to the whole query, where Settings belongs to one SELECT.
 	OutputSettings *SettingsClause `json:",omitempty"`
 }
 

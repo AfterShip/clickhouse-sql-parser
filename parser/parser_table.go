@@ -1730,6 +1730,11 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 	if err != nil {
 		return nil, err
 	}
+	if query, ok := expr.(*SelectQuery); ok {
+		if err = p.parseQueryOutput(query); err != nil {
+			return nil, err
+		}
+	}
 	_, err = p.tryParseFormat(p.Pos())
 	if err != nil {
 		return nil, err

@@ -344,9 +344,13 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// QUALIFY takes one expression and sits between WINDOW and ORDER BY
 		"SELECT a FROM t QUALIFY",
 		"SELECT a FROM t QUALIFY a = 1, a = 2",
-		// INTO OUTFILE options come in a fixed order and before FORMAT; only one SETTINGS may follow the output clauses,
-		// and no set operator follows INTO OUTFILE or that SETTINGS
+		// INTO OUTFILE options come in a fixed order and before FORMAT; only one SETTINGS and one FORMAT may follow the
+		// output clauses, no set operator follows INTO OUTFILE or that SETTINGS, and only a statement has them
 		"SELECT 1 INTO OUTFILE 'x.csv' UNION ALL SELECT 2",
+		"SELECT 1 INTO OUTFILE 'x.csv' FORMAT CSV FORMAT TSV",
+		"SELECT 1 INTO OUTFILE 'x.csv' SETTINGS a = 1 FORMAT CSV FORMAT TSV",
+		"SELECT * FROM (SELECT 1 INTO OUTFILE 'x.csv')",
+		"INSERT INTO t SELECT 1 INTO OUTFILE 'x.csv'",
 		"SELECT 1 FORMAT CSV SETTINGS a = 1 UNION ALL SELECT 2",
 		"SELECT 1 FORMAT CSV SETTINGS a = 1 FORMAT TSV",
 		"(SELECT 1) FORMAT CSV SETTINGS a = 1 FORMAT TSV",

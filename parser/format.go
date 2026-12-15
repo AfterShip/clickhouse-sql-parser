@@ -2379,19 +2379,12 @@ func (s *SelectQuery) FormatSQL(formatter *Formatter) {
 			formatter.Break()
 			formatter.WriteExpr(s.Settings)
 		}
-		if s.IntoOutfile != nil {
-			formatter.Break()
-			formatter.WriteExpr(s.IntoOutfile)
-		}
-		if s.Format != nil {
+		if s.Format != nil && s.IntoOutfile == nil {
 			formatter.Break()
 			formatter.WriteExpr(s.Format)
 		}
-		if s.OutputSettings != nil {
-			formatter.Break()
-			formatter.WriteExpr(s.OutputSettings)
-		}
 		s.formatSetOperation(formatter)
+		s.formatQueryOutput(formatter)
 		return
 	}
 	if s.With != nil {
@@ -2476,19 +2469,28 @@ func (s *SelectQuery) FormatSQL(formatter *Formatter) {
 		formatter.Break()
 		formatter.WriteExpr(s.Settings)
 	}
+	if s.Format != nil && s.IntoOutfile == nil {
+		formatter.Break()
+		formatter.WriteExpr(s.Format)
+	}
+	s.formatSetOperation(formatter)
+	s.formatQueryOutput(formatter)
+}
+
+// formatQueryOutput writes INTO OUTFILE, the FORMAT after it and the output SETTINGS, which follow the set operations.
+func (s *SelectQuery) formatQueryOutput(formatter *Formatter) {
 	if s.IntoOutfile != nil {
 		formatter.Break()
 		formatter.WriteExpr(s.IntoOutfile)
-	}
-	if s.Format != nil {
-		formatter.Break()
-		formatter.WriteExpr(s.Format)
+		if s.Format != nil {
+			formatter.Break()
+			formatter.WriteExpr(s.Format)
+		}
 	}
 	if s.OutputSettings != nil {
 		formatter.Break()
 		formatter.WriteExpr(s.OutputSettings)
 	}
-	s.formatSetOperation(formatter)
 }
 
 func (s *SelectQuery) formatSetOperation(formatter *Formatter) {
