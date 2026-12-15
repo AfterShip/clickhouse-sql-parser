@@ -1,0 +1,197 @@
+[
+  {
+    "SelectPos": 0,
+    "StatementEnd": 32,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "NumPos": 7,
+          "NumEnd": 12,
+          "Literal": "0b101",
+          "Base": 2
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "NumPos": 14,
+          "NumEnd": 18,
+          "Literal": "0X1F",
+          "Base": 16
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "NumPos": 20,
+          "NumEnd": 25,
+          "Literal": "1_000",
+          "Base": 10
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "NumPos": 27,
+          "NumEnd": 32,
+          "Literal": "1e1_0",
+          "Base": 10
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": null,
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 34,
+    "StatementEnd": 68,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "NumPos": 41,
+          "NumEnd": 46,
+          "Literal": "0x1.8",
+          "Base": 16
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "NumPos": 48,
+          "NumEnd": 53,
+          "Literal": "0x1p4",
+          "Base": 16
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "NumPos": 55,
+          "NumEnd": 61,
+          "Literal": "0x1P-4",
+          "Base": 16
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "NumPos": 63,
+          "NumEnd": 68,
+          "Literal": "0xAp1",
+          "Base": 16
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": null,
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 70,
+    "StatementEnd": 95,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "UnaryPos": 77,
+          "Kind": "-",
+          "Expr": {
+            "NumPos": 78,
+            "NumEnd": 82,
+            "Literal": "0b11",
+            "Base": 2
+          }
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "NumPos": 84,
+          "NumEnd": 88,
+          "Literal": "1.e3",
+          "Base": 10
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "NumPos": 90,
+          "NumEnd": 95,
+          "Literal": "0x1e3",
+          "Base": 16
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": null,
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null
+  }
+]

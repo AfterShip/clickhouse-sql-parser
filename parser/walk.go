@@ -69,10 +69,10 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Settings, fn) {
 			return false
 		}
-		if !Walk(n.UnionAll, fn) {
+		if !Walk(n.IntoOutfile, fn) {
 			return false
 		}
-		if !Walk(n.UnionDistinct, fn) {
+		if !Walk(n.Union, fn) {
 			return false
 		}
 		if !Walk(n.Except, fn) {
@@ -82,6 +82,19 @@ func Walk(node Expr, fn WalkFunc) bool {
 			return false
 		}
 		if !Walk(n.Format, fn) {
+			return false
+		}
+		if !Walk(n.OutputSettings, fn) {
+			return false
+		}
+	case *IntoOutfileClause:
+		if !Walk(n.File, fn) {
+			return false
+		}
+		if !Walk(n.Compression, fn) {
+			return false
+		}
+		if !Walk(n.Level, fn) {
 			return false
 		}
 	case *SubQuery:
@@ -336,6 +349,12 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.ColumnNames, fn) {
 			return false
 		}
+		if !Walk(n.PartitionBy, fn) {
+			return false
+		}
+		if !Walk(n.Settings, fn) {
+			return false
+		}
 		if !Walk(n.Format, fn) {
 			return false
 		}
@@ -509,6 +528,16 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.From, fn) {
 			return false
 		}
+	case *TruncateDatabase:
+		if !Walk(n.Name, fn) {
+			return false
+		}
+		if !Walk(n.LikePattern, fn) {
+			return false
+		}
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
 	case *TruncateTable:
 		if !Walk(n.Name, fn) {
 			return false
@@ -577,6 +606,11 @@ func Walk(node Expr, fn WalkFunc) bool {
 			return false
 		}
 	case *ExplainStmt:
+		for _, option := range n.Options {
+			if !Walk(option, fn) {
+				return false
+			}
+		}
 		if !Walk(n.Statement, fn) {
 			return false
 		}
@@ -758,6 +792,13 @@ func Walk(node Expr, fn WalkFunc) bool {
 			return false
 		}
 		if !Walk(n.Comment, fn) {
+			return false
+		}
+	case *DropObject:
+		if !Walk(n.Name, fn) {
+			return false
+		}
+		if !Walk(n.OnCluster, fn) {
 			return false
 		}
 	case *CreateFunction:
@@ -1655,6 +1696,10 @@ func Walk(node Expr, fn WalkFunc) bool {
 		}
 	case *DescribeStmt:
 		if !Walk(n.Target, fn) {
+			return false
+		}
+	case *ExistsStmt:
+		if !Walk(n.Name, fn) {
 			return false
 		}
 	case *DistinctOn:

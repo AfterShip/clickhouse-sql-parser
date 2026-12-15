@@ -1,0 +1,83 @@
+[
+  {
+    "DropPos": 0,
+    "StatementEnd": 15,
+    "Target": "FUNCTION",
+    "IfExists": false,
+    "Name": {
+      "Name": "f",
+      "QuoteType": 1,
+      "NamePos": 14,
+      "NameEnd": 15
+    },
+    "OnCluster": null
+  },
+  {
+    "DropPos": 17,
+    "StatementEnd": 72,
+    "Target": "NAMED COLLECTION",
+    "IfExists": true,
+    "Name": {
+      "Name": "n",
+      "QuoteType": 1,
+      "NamePos": 49,
+      "NameEnd": 50
+    },
+    "OnCluster": {
+      "OnPos": 51,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 62,
+        "NameEnd": 72
+      }
+    }
+  },
+  {
+    "DropPos": 74,
+    "StatementEnd": 89,
+    "Target": "WORKLOAD",
+    "IfExists": false,
+    "Name": {
+      "Name": "w",
+      "QuoteType": 1,
+      "NamePos": 88,
+      "NameEnd": 89
+    },
+    "OnCluster": null
+  },
+  {
+    "DropPos": 91,
+    "StatementEnd": 138,
+    "Target": "RESOURCE",
+    "IfExists": true,
+    "Name": {
+      "Name": "r",
+      "QuoteType": 1,
+      "NamePos": 115,
+      "NameEnd": 116
+    },
+    "OnCluster": {
+      "OnPos": 117,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 128,
+        "NameEnd": 138
+      }
+    }
+  },
+  {
+    "DropPos": 140,
+    "StatementEnd": 165,
+    "Target": "FUNCTION",
+    "IfExists": true,
+    "Name": {
+      "Name": "g",
+      "QuoteType": 1,
+      "NamePos": 164,
+      "NameEnd": 165
+    },
+    "OnCluster": null
+  }
+]

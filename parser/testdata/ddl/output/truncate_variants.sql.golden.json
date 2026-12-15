@@ -1,0 +1,191 @@
+[
+  {
+    "TruncatePos": 0,
+    "StatementEnd": 10,
+    "IsTemporary": false,
+    "IfExists": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 9,
+        "NameEnd": 10
+      }
+    },
+    "OnCluster": null
+  },
+  {
+    "TruncatePos": 12,
+    "StatementEnd": 68,
+    "IsTemporary": false,
+    "IfExists": true,
+    "Name": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 37,
+        "NameEnd": 39
+      },
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 40,
+        "NameEnd": 41
+      }
+    },
+    "OnCluster": {
+      "OnPos": 42,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 53,
+        "NameEnd": 63
+      }
+    },
+    "Modifier": "SYNC"
+  },
+  {
+    "TruncatePos": 70,
+    "StatementEnd": 105,
+    "IsTemporary": true,
+    "IfExists": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 95,
+        "NameEnd": 96
+      }
+    },
+    "OnCluster": null,
+    "Modifier": "NO DELAY"
+  },
+  {
+    "TruncatePos": 107,
+    "StatementEnd": 122,
+    "IsTemporary": false,
+    "IfExists": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 121,
+        "NameEnd": 122
+      }
+    },
+    "OnCluster": null,
+    "Target": "VIEW"
+  },
+  {
+    "TruncatePos": 124,
+    "StatementEnd": 143,
+    "Form": "DATABASE",
+    "IfExists": false,
+    "Name": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 142,
+      "NameEnd": 143
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "OnCluster": null,
+    "Modifier": ""
+  },
+  {
+    "TruncatePos": 145,
+    "StatementEnd": 201,
+    "Form": "DATABASE",
+    "IfExists": true,
+    "Name": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 173,
+      "NameEnd": 174
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "OnCluster": {
+      "OnPos": 175,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 186,
+        "NameEnd": 196
+      }
+    },
+    "Modifier": "SYNC"
+  },
+  {
+    "TruncatePos": 203,
+    "StatementEnd": 235,
+    "Form": "TABLES FROM",
+    "IfExists": true,
+    "Name": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 234,
+      "NameEnd": 235
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "OnCluster": null,
+    "Modifier": ""
+  },
+  {
+    "TruncatePos": 237,
+    "StatementEnd": 273,
+    "Form": "ALL TABLES FROM",
+    "IfExists": false,
+    "Name": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 262,
+      "NameEnd": 263
+    },
+    "NotLike": false,
+    "LikeType": "LIKE",
+    "LikePattern": {
+      "LiteralPos": 269,
+      "LiteralEnd": 273,
+      "Literal": "a%"
+    },
+    "OnCluster": null,
+    "Modifier": ""
+  },
+  {
+    "TruncatePos": 275,
+    "StatementEnd": 343,
+    "Form": "ALL TABLES FROM",
+    "IfExists": false,
+    "Name": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 300,
+      "NameEnd": 301
+    },
+    "NotLike": true,
+    "LikeType": "ILIKE",
+    "LikePattern": {
+      "LiteralPos": 312,
+      "LiteralEnd": 316,
+      "Literal": "a%"
+    },
+    "OnCluster": {
+      "OnPos": 317,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 328,
+        "NameEnd": 338
+      }
+    },
+    "Modifier": "SYNC"
+  }
+]

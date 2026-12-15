@@ -172,8 +172,8 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	root := parseOneStmt(t, sql).(*SelectQuery)
 	require.Equal(t, Pos(len(sql)), root.End())
 	require.NotNil(t, root.Intersect)
-	require.NotNil(t, root.Intersect.UnionAll)
+	require.NotNil(t, root.Intersect.Union)
 	require.LessOrEqual(t, root.Pos(), root.Intersect.Pos())
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
-	require.LessOrEqual(t, root.Intersect.UnionAll.End(), root.End())
+	require.LessOrEqual(t, root.Intersect.Union.End(), root.End())
 }

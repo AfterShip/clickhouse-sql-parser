@@ -8,6 +8,14 @@ const (
 	OrderDirectionDesc OrderDirection = "DESC"
 )
 
+type SetQuantifier string
+
+const (
+	SetQuantifierNone     SetQuantifier = ""
+	SetQuantifierAll      SetQuantifier = "ALL"
+	SetQuantifierDistinct SetQuantifier = "DISTINCT"
+)
+
 type SelectItem struct {
 	Expr Expr
 	// Please refer: https://clickhouse.com/docs/en/sql-reference/statements/select#select-modifiers
@@ -1065,11 +1073,17 @@ type SelectQuery struct {
 	LimitBy       *LimitByClause
 	Limit         *LimitClause
 	Settings      *SettingsClause
+	IntoOutfile   *IntoOutfileClause `json:",omitempty"`
 	Format        *FormatClause
-	UnionAll      *SelectQuery
-	UnionDistinct *SelectQuery
+	SetQuantifier SetQuantifier // applies to whichever one of Union, Except and Intersect is set
+	Union         *SelectQuery
 	Except        *SelectQuery
 	Intersect     *SelectQuery
+
+	// IntoOutfile, the Format after it and OutputSettings are the output clauses of a statement, which follow its set
+	// operations, so they are on the first SELECT and not on the last. OutputSettings is the SETTINGS that follows
+	// INTO OUTFILE or FORMAT; it applies to the whole query, where Settings belongs to one SELECT.
+	OutputSettings *SettingsClause `json:",omitempty"`
 }
 
 func (s *SelectQuery) Pos() Pos {
@@ -1165,18 +1179,23 @@ func (s *SelectQuery) Accept(visitor ASTVisitor) error { // nolint:funlen
 			return err
 		}
 	}
+	if s.IntoOutfile != nil {
+		if err := s.IntoOutfile.Accept(visitor); err != nil {
+			return err
+		}
+	}
 	if s.Format != nil {
 		if err := s.Format.Accept(visitor); err != nil {
 			return err
 		}
 	}
-	if s.UnionAll != nil {
-		if err := s.UnionAll.Accept(visitor); err != nil {
+	if s.OutputSettings != nil {
+		if err := s.OutputSettings.Accept(visitor); err != nil {
 			return err
 		}
 	}
-	if s.UnionDistinct != nil {
-		if err := s.UnionDistinct.Accept(visitor); err != nil {
+	if s.Union != nil {
+		if err := s.Union.Accept(visitor); err != nil {
 			return err
 		}
 	}
@@ -1288,6 +1307,46 @@ func (f *FormatClause) Accept(visitor ASTVisitor) error {
 		return err
 	}
 	return visitor.VisitFormatExpr(f)
+}
+
+// IntoOutfileClause is INTO OUTFILE 'file' [APPEND] [TRUNCATE] [AND STDOUT]
+// [COMPRESSION 'type' [LEVEL n]].
+type IntoOutfileClause struct {
+	IntoPos      Pos
+	ClauseEnd    Pos
+	File         *StringLiteral
+	HasAppend    bool
+	HasTruncate  bool
+	HasAndStdout bool
+	Compression  *StringLiteral
+	Level        *NumberLiteral
+}
+
+func (i *IntoOutfileClause) Pos() Pos {
+	return i.IntoPos
+}
+
+func (i *IntoOutfileClause) End() Pos {
+	return i.ClauseEnd
+}
+
+func (i *IntoOutfileClause) Accept(visitor ASTVisitor) error {
+	visitor.Enter(i)
+	defer visitor.Leave(i)
+	if err := i.File.Accept(visitor); err != nil {
+		return err
+	}
+	if i.Compression != nil {
+		if err := i.Compression.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if i.Level != nil {
+		if err := i.Level.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	return visitor.VisitIntoOutfileExpr(i)
 }
 
 type SampleClause struct {
