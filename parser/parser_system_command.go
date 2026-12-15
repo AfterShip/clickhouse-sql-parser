@@ -114,17 +114,14 @@ func (p *Parser) parseSystemCommandExpr(pos Pos) (*SystemCommandExpr, error) {
 	}
 	switch {
 	case shape.target == requiredName:
-		name, err := p.parseIdent()
-		if err != nil {
+		if expr.Name, err = p.parseIdent(); err != nil {
 			return nil, err
 		}
-		expr.Target = &TableIdentifier{Table: name}
+		expr.StatementEnd = expr.Name.End()
 	case shape.target == requiredTable, shape.target == optionalTable && p.matchTokenKind(TokenKindIdent):
 		if expr.Target, err = p.parseTableIdentifier(p.Pos()); err != nil {
 			return nil, err
 		}
-	}
-	if expr.Target != nil {
 		expr.StatementEnd = expr.Target.End()
 	}
 	return expr, nil

@@ -586,6 +586,9 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Target, fn) {
 			return false
 		}
+		if !Walk(n.Name, fn) {
+			return false
+		}
 	case *SystemDropExpr:
 		// Leaf node
 	case *UseStmt:

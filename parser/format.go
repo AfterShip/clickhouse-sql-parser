@@ -2593,6 +2593,10 @@ func (s *SystemCommandExpr) FormatSQL(formatter *Formatter) {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(s.Target)
 	}
+	if s.Name != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(s.Name)
+	}
 }
 
 func (s *SystemCtrlExpr) FormatSQL(formatter *Formatter) {

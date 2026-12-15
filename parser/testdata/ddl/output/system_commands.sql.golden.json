@@ -154,14 +154,12 @@
       "StatementEnd": 273,
       "Command": "SYNC DATABASE REPLICA",
       "OnCluster": null,
-      "Target": {
-        "Database": null,
-        "Table": {
-          "Name": "d",
-          "QuoteType": 1,
-          "NamePos": 272,
-          "NameEnd": 273
-        }
+      "Target": null,
+      "Name": {
+        "Name": "d",
+        "QuoteType": 1,
+        "NamePos": 272,
+        "NameEnd": 273
       }
     }
   },
@@ -172,14 +170,12 @@
       "StatementEnd": 299,
       "Command": "RELOAD FUNCTION",
       "OnCluster": null,
-      "Target": {
-        "Database": null,
-        "Table": {
-          "Name": "f",
-          "QuoteType": 1,
-          "NamePos": 298,
-          "NameEnd": 299
-        }
+      "Target": null,
+      "Name": {
+        "Name": "f",
+        "QuoteType": 1,
+        "NamePos": 298,
+        "NameEnd": 299
       }
     }
   },
@@ -213,14 +209,12 @@
       "StatementEnd": 356,
       "Command": "ENABLE FAILPOINT",
       "OnCluster": null,
-      "Target": {
-        "Database": null,
-        "Table": {
-          "Name": "my_point",
-          "QuoteType": 1,
-          "NamePos": 348,
-          "NameEnd": 356
-        }
+      "Target": null,
+      "Name": {
+        "Name": "my_point",
+        "QuoteType": 1,
+        "NamePos": 348,
+        "NameEnd": 356
       }
     }
   },
