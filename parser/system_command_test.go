@@ -12,6 +12,8 @@ func TestSystemCommandEnd(t *testing.T) {
 		"SYSTEM RELOAD USERS ON CLUSTER c",
 		"SYSTEM STOP MERGES ON CLUSTER c db.t",
 		"SYSTEM ENABLE FAILPOINT x",
+		"SYSTEM DROP MARK CACHE",
+		"SYSTEM DROP DNS CACHE ON CLUSTER c",
 	} {
 		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
 	}

@@ -223,5 +223,31 @@
         }
       }
     }
+  },
+  {
+    "SystemPos": 358,
+    "Expr": {
+      "DropPos": 365,
+      "StatementEnd": 380,
+      "Type": "MARK CACHE"
+    }
+  },
+  {
+    "SystemPos": 382,
+    "Expr": {
+      "CommandPos": 389,
+      "StatementEnd": 425,
+      "Command": "DROP DNS CACHE",
+      "OnCluster": {
+        "OnPos": 404,
+        "Expr": {
+          "Name": "my_cluster",
+          "QuoteType": 1,
+          "NamePos": 415,
+          "NameEnd": 425
+        }
+      },
+      "Target": null
+    }
   }
 ]
