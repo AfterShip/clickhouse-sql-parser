@@ -2584,13 +2584,46 @@ func (s *SettingsClause) FormatSQL(formatter *Formatter) {
 
 func (s *ShowStmt) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("SHOW ")
-	formatter.WriteString(s.ShowType)
-	if s.Target != nil {
-		formatter.WriteByte(whitespace)
-		formatter.WriteExpr(s.Target)
+	if strings.HasPrefix(s.ShowType, KeywordCreate) {
+		s.formatShowCreateHead(formatter)
+	} else {
+		if s.Extended {
+			formatter.WriteString("EXTENDED ")
+		}
+		if s.Full {
+			formatter.WriteString("FULL ")
+		}
+		if s.Changed {
+			formatter.WriteString("CHANGED ")
+		}
+		if s.Temporary {
+			formatter.WriteString("TEMPORARY ")
+		}
+		formatter.WriteString(s.ShowType)
 	}
 
-	// Add optional clauses for SHOW DATABASES
+	if s.Target != nil {
+		// SHOW COLUMNS and SHOW INDEXES name their table after FROM; SHOW CREATE names it directly.
+		if s.showsTableAfterFrom() {
+			formatter.WriteString(" FROM ")
+		} else {
+			formatter.WriteByte(whitespace)
+		}
+		formatter.WriteExpr(s.Target)
+	}
+	if s.ClusterName != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(s.ClusterName)
+	}
+	if s.Database != nil {
+		if s.ShowType == KeywordCreate+" "+KeywordDatabase {
+			formatter.WriteByte(whitespace)
+		} else {
+			formatter.WriteString(" FROM ")
+		}
+		formatter.WriteExpr(s.Database)
+	}
+
 	if s.LikeType != "" && s.LikePattern != nil {
 		if s.NotLike {
 			formatter.WriteString(" NOT ")
@@ -2601,22 +2634,45 @@ func (s *ShowStmt) FormatSQL(formatter *Formatter) {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(s.LikePattern)
 	}
-
+	if s.Where != nil {
+		formatter.WriteString(" WHERE ")
+		formatter.WriteExpr(s.Where)
+	}
 	if s.Limit != nil {
 		formatter.WriteString(" LIMIT ")
 		formatter.WriteExpr(s.Limit)
 	}
-
 	if s.OutFile != nil {
 		formatter.WriteString(" INTO OUTFILE ")
 		formatter.WriteExpr(s.OutFile)
 	}
-
 	if s.Format != nil {
 		formatter.WriteString(" FORMAT ")
-		formatter.WriteExpr(s.Format)
+		if s.FormatIsName {
+			formatter.WriteString(s.Format.Literal)
+		} else {
+			formatter.WriteExpr(s.Format)
+		}
 	}
+}
 
+func (s *ShowStmt) formatShowCreateHead(formatter *Formatter) {
+	if !s.Temporary {
+		formatter.WriteString(s.ShowType)
+		return
+	}
+	rest := strings.TrimPrefix(s.ShowType, KeywordCreate)
+	formatter.WriteString("CREATE TEMPORARY")
+	formatter.WriteString(rest)
+}
+
+// showsTableAfterFrom reports whether the table of this SHOW statement is written after FROM, as in SHOW COLUMNS FROM t.
+func (s *ShowStmt) showsTableAfterFrom() bool {
+	switch s.ShowType {
+	case KeywordColumns, KeywordFields, KeywordIndexes, KeywordIndex, KeywordIndices, KeywordKeys:
+		return true
+	}
+	return false
 }
 
 func (f *Formatter) writeHeredoc(delimiter, body string) {
