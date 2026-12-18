@@ -240,6 +240,11 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// OR REPLACE is only accepted for MATERIALIZED VIEW under CREATE,
 		// never under ATTACH
 		"ATTACH OR REPLACE MATERIALIZED VIEW mv TO dest AS SELECT * FROM src",
+		// A lightweight UPDATE needs a WHERE, its IN PARTITION comes after SET, its SETTINGS after WHERE, and a column name is plain
+		"UPDATE t SET a = 1",
+		"UPDATE t IN PARTITION 'p' SET a = 1 WHERE 1",
+		"UPDATE t SET a = 1 SETTINGS mutations_sync = 1 WHERE 1",
+		"UPDATE t SET t.a = 1 WHERE 1",
 		// A TTL GROUP BY key list is greedy: after the keys the comma
 		// continues the list, so a trailing TTL action after a
 		// comma-separated key is rejected by ClickHouse (unlike after a
