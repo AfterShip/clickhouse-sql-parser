@@ -1835,8 +1835,10 @@ func (i *IntervalExpr) FormatSQL(formatter *Formatter) {
 		formatter.WriteString("INTERVAL ")
 	}
 	formatter.WriteExpr(i.Expr)
-	formatter.WriteByte(whitespace)
-	formatter.WriteExpr(i.Unit)
+	if i.Unit != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(i.Unit)
+	}
 }
 
 func (i *IntervalFrom) FormatSQL(formatter *Formatter) {
@@ -2948,6 +2950,11 @@ func (t *TypedPlaceholder) FormatSQL(formatter *Formatter) {
 	formatter.WriteByte(':')
 	formatter.WriteExpr(t.Type)
 	formatter.WriteString("}")
+}
+
+func (t *TypedStringLiteral) FormatSQL(formatter *Formatter) {
+	formatter.WriteString(string(t.Type) + " ")
+	formatter.WriteExpr(t.Value)
 }
 
 func (u *UUID) FormatSQL(formatter *Formatter) {

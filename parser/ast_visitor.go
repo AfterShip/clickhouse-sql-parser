@@ -115,6 +115,7 @@ type ASTVisitor interface {
 	VisitCompressionCodec(expr *CompressionCodec) error
 	VisitNumberLiteral(expr *NumberLiteral) error
 	VisitStringLiteral(expr *StringLiteral) error
+	VisitTypedStringLiteral(expr *TypedStringLiteral) error
 	VisitRatioExpr(expr *RatioExpr) error
 	VisitEnumValue(expr *EnumValue) error
 	VisitEnumType(expr *EnumType) error
@@ -1022,6 +1023,13 @@ func (v *DefaultASTVisitor) VisitNumberLiteral(expr *NumberLiteral) error {
 }
 
 func (v *DefaultASTVisitor) VisitStringLiteral(expr *StringLiteral) error {
+	if v.Visit != nil {
+		return v.Visit(expr)
+	}
+	return nil
+}
+
+func (v *DefaultASTVisitor) VisitTypedStringLiteral(expr *TypedStringLiteral) error {
 	if v.Visit != nil {
 		return v.Visit(expr)
 	}
