@@ -79,6 +79,7 @@ const (
 	KeywordExpression   = "EXPRESSION"
 	KeywordExtract      = "EXTRACT"
 	KeywordFalse        = "FALSE"
+	KeywordFetch        = "FETCH"
 	KeywordFetches      = "FETCHES"
 	KeywordFileSystem   = "FILESYSTEM"
 	KeywordFill         = "FILL"
@@ -152,6 +153,7 @@ const (
 	KeywordName         = "NAME"
 	KeywordNamed        = "NAMED"
 	KeywordNan_sql      = "NAN_SQL"
+	KeywordNext         = "NEXT"
 	KeywordNo           = "NO"
 	KeywordNone         = "NONE"
 	KeywordNot          = "NOT"
@@ -159,6 +161,7 @@ const (
 	KeywordNulls        = "NULLS"
 	KeywordOffset       = "OFFSET"
 	KeywordOn           = "ON"
+	KeywordOnly         = "ONLY"
 	KeywordOptimize     = "OPTIMIZE"
 	KeywordOption       = "OPTION"
 	KeywordOr           = "OR"
@@ -470,6 +473,7 @@ var keywords = NewSet(
 	KeywordExpression,
 	KeywordExtract,
 	KeywordFalse,
+	KeywordFetch,
 	KeywordFetches,
 	KeywordFileSystem,
 	KeywordFill,
@@ -543,6 +547,7 @@ var keywords = NewSet(
 	KeywordName,
 	KeywordNamed,
 	KeywordNan_sql,
+	KeywordNext,
 	KeywordNo,
 	KeywordNone,
 	KeywordNot,
@@ -550,6 +555,7 @@ var keywords = NewSet(
 	KeywordNulls,
 	KeywordOffset,
 	KeywordOn,
+	KeywordOnly,
 	KeywordOptimize,
 	KeywordOption,
 	KeywordOr,
