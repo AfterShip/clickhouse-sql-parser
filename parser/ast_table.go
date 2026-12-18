@@ -369,6 +369,7 @@ type PartitionClause struct {
 	Expr         Expr
 	ID           *StringLiteral
 	All          bool
+	AllEnd       Pos `json:",omitempty"` // where ALL ends, since PARTITION ALL has no expression to take the end from
 }
 
 func (p *PartitionClause) Pos() Pos {
@@ -378,6 +379,9 @@ func (p *PartitionClause) Pos() Pos {
 func (p *PartitionClause) End() Pos {
 	if p.ID != nil {
 		return p.ID.LiteralEnd
+	}
+	if p.All {
+		return p.AllEnd
 	}
 	return p.Expr.End()
 }
