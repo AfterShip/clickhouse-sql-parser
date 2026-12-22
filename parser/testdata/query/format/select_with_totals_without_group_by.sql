@@ -1,0 +1,8 @@
+-- Origin SQL:
+SELECT count() FROM t WITH TOTALS;
+SELECT sum(x) FROM t WHERE y > 1 WITH TOTALS LIMIT 10;
+
+
+-- Format SQL:
+SELECT count() FROM t WITH TOTALS;
+SELECT sum(x) FROM t WHERE y > 1 WITH TOTALS LIMIT 10;
