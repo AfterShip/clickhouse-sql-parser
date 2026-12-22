@@ -5,6 +5,8 @@ import (
 	goparser "go/parser"
 	"go/token"
 	"os"
+	"path/filepath"
+	"reflect"
 	"sort"
 	"strings"
 	"testing"
@@ -346,4 +348,94 @@ func TestTraversalVisitsJSONTypeOptions(t *testing.T) {
 		require.Contains(t, values.numbers, "9")
 		require.Contains(t, values.strings, "re")
 	}
+}
+
+// TestTraversalEnginesReachEveryNode asserts that Accept and Walk visit every
+// AST node reachable through the fields of a parsed statement. The tests above
+// compare the two engines with each other, so a child both engines skip, such
+// as a node whose children are visited directly instead of through the node
+// itself, passes them.
+func TestTraversalEnginesReachEveryNode(t *testing.T) {
+	for _, dir := range []string{"./testdata/dml", "./testdata/ddl", "./testdata/query", "./testdata/basic"} {
+		entries, err := os.ReadDir(dir)
+		require.NoError(t, err)
+		for _, entry := range entries {
+			if !strings.HasSuffix(entry.Name(), ".sql") {
+				continue
+			}
+			t.Run(entry.Name(), func(t *testing.T) {
+				fileBytes, err := os.ReadFile(filepath.Join(dir, entry.Name()))
+				require.NoError(t, err)
+				stmts, err := NewParser(string(fileBytes)).ParseStmts()
+				require.NoError(t, err)
+				for _, stmt := range stmts {
+					reachable := reachableNodes(stmt)
+
+					acceptVisited := map[uintptr]bool{}
+					require.NoError(t, stmt.Accept(&DefaultASTVisitor{Visit: func(expr Expr) error {
+						acceptVisited[reflect.ValueOf(expr).Pointer()] = true
+						return nil
+					}}))
+
+					walkVisited := map[uintptr]bool{}
+					Walk(stmt, func(node Expr) bool {
+						walkVisited[reflect.ValueOf(node).Pointer()] = true
+						return true
+					})
+
+					require.Empty(t, unvisitedNodes(reachable, acceptVisited), "nodes Accept does not visit")
+					require.Empty(t, unvisitedNodes(reachable, walkVisited), "nodes Walk does not visit")
+				}
+			})
+		}
+	}
+}
+
+// reachableNodes maps the address of every AST node reachable from root to
+// its field path, such as RenameStmt.TargetPairList[].
+func reachableNodes(root Expr) map[uintptr]string {
+	exprType := reflect.TypeOf((*Expr)(nil)).Elem()
+	nodes := map[uintptr]string{}
+	seen := map[uintptr]bool{}
+	var collect func(value reflect.Value, path string)
+	collect = func(value reflect.Value, path string) {
+		switch value.Kind() {
+		case reflect.Interface:
+			if !value.IsNil() {
+				collect(value.Elem(), path)
+			}
+		case reflect.Pointer:
+			if value.IsNil() || seen[value.Pointer()] {
+				return
+			}
+			seen[value.Pointer()] = true
+			if value.Type().Implements(exprType) {
+				nodes[value.Pointer()] = path
+			}
+			collect(value.Elem(), path)
+		case reflect.Struct:
+			for i := 0; i < value.NumField(); i++ {
+				collect(value.Field(i), path+"."+value.Type().Field(i).Name)
+			}
+		case reflect.Slice, reflect.Array:
+			for i := 0; i < value.Len(); i++ {
+				collect(value.Index(i), path+"[]")
+			}
+		}
+	}
+	collect(reflect.ValueOf(root), reflect.TypeOf(root).Elem().Name())
+	return nodes
+}
+
+// unvisitedNodes returns the sorted field paths of the reachable nodes that
+// are not in visited.
+func unvisitedNodes(reachable map[uintptr]string, visited map[uintptr]bool) []string {
+	var paths []string
+	for address, path := range reachable {
+		if !visited[address] {
+			paths = append(paths, path)
+		}
+	}
+	sort.Strings(paths)
+	return paths
 }
