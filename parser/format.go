@@ -1401,6 +1401,9 @@ func (d *DropDatabase) FormatSQL(formatter *Formatter) {
 	if d.IfExists {
 		formatter.WriteString("IF EXISTS ")
 	}
+	if d.IfEmpty {
+		formatter.WriteString("IF EMPTY ")
+	}
 	formatter.WriteExpr(d.Name)
 	if d.OnCluster != nil {
 		formatter.WriteByte(whitespace)
@@ -1439,7 +1442,14 @@ func (d *DropStmt) FormatSQL(formatter *Formatter) {
 	if d.IfExists {
 		formatter.WriteString("IF EXISTS ")
 	}
+	if d.IfEmpty {
+		formatter.WriteString("IF EMPTY ")
+	}
 	formatter.WriteExpr(d.Name)
+	for _, name := range d.AdditionalNames {
+		formatter.WriteString(", ")
+		formatter.WriteExpr(name)
+	}
 	if d.OnCluster != nil {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(d.OnCluster)
