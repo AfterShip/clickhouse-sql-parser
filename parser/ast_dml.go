@@ -170,6 +170,8 @@ type InsertStmt struct {
 	HasTableKeyword bool
 	Table           Expr
 	ColumnNames     *ColumnNamesExpr
+	PartitionBy     *PartitionByClause `json:",omitempty"`
+	Settings        *SettingsClause    `json:",omitempty"`
 	Values          []*AssignmentValues
 	SelectExpr      *SelectQuery
 }
@@ -204,6 +206,16 @@ func (i *InsertStmt) Accept(visitor ASTVisitor) error {
 	}
 	if i.ColumnNames != nil {
 		if err := i.ColumnNames.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if i.PartitionBy != nil {
+		if err := i.PartitionBy.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if i.Settings != nil {
+		if err := i.Settings.Accept(visitor); err != nil {
 			return err
 		}
 	}

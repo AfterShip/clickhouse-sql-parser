@@ -1,0 +1,97 @@
+[
+  {
+    "DropPos": 0,
+    "StatementEnd": 14,
+    "DropTarget": "TABLE",
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 13,
+        "NameEnd": 14
+      }
+    },
+    "IfExists": false,
+    "OnCluster": null,
+    "IsTemporary": false,
+    "Modifier": "",
+    "IsDetach": true
+  },
+  {
+    "DropPos": 16,
+    "StatementEnd": 82,
+    "DropTarget": "TABLE",
+    "Name": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 39,
+        "NameEnd": 41
+      },
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 42,
+        "NameEnd": 43
+      }
+    },
+    "IfExists": true,
+    "OnCluster": {
+      "OnPos": 44,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 55,
+        "NameEnd": 65
+      }
+    },
+    "IsTemporary": false,
+    "Modifier": "SYNC",
+    "IsDetach": true,
+    "Permanently": true
+  },
+  {
+    "DropPos": 84,
+    "StatementEnd": 109,
+    "DropTarget": "VIEW",
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 96,
+        "NameEnd": 97
+      }
+    },
+    "IfExists": false,
+    "OnCluster": null,
+    "IsTemporary": false,
+    "Modifier": "",
+    "IsDetach": true,
+    "Permanently": true
+  },
+  {
+    "DropPos": 111,
+    "StatementEnd": 181,
+    "Name": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 137,
+      "NameEnd": 138
+    },
+    "IfExists": true,
+    "OnCluster": {
+      "OnPos": 139,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 150,
+        "NameEnd": 160
+      }
+    },
+    "Modifier": "NO DELAY",
+    "IsDetach": true,
+    "Permanently": true
+  }
+]

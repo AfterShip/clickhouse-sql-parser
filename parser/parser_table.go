@@ -72,25 +72,36 @@ func (p *Parser) parseDDL(pos Pos) (DDL, error) {
 		isDrop := p.matchKeyword(KeywordDrop)
 		_ = p.lexer.consumeToken()
 		switch {
+		case p.matchOneOfKeywords(KeywordFunction, KeywordNamed, KeywordWorkload, KeywordResource):
+			if !isDrop {
+				return nil, fmt.Errorf("DETACH %s is not supported", p.currentTokenString())
+			}
+			return p.parseDropObject(pos)
 		case p.matchKeyword(KeywordRow), p.matchKeyword(KeywordPolicy):
 			if !isDrop {
 				return nil, fmt.Errorf("DETACH ROW POLICY is not supported")
 			}
 			return p.parseDropRowPolicy(pos)
 		case p.matchKeyword(KeywordDatabase):
-			return p.parseDropDatabase(pos)
+			return p.parseDropDatabase(pos, !isDrop)
 		case p.matchKeyword(KeywordTemporary),
 			p.matchKeyword(KeywordView),
 			p.matchKeyword(KeywordDictionary),
 			p.matchKeyword(KeywordTable):
-			return p.parseDropStmt(pos)
+			return p.parseDropStmt(pos, !isDrop)
 		case p.matchKeyword(KeywordUser),
 			p.matchKeyword(KeywordRole):
+			if !isDrop {
+				return nil, fmt.Errorf("DETACH USER and DETACH ROLE are not supported")
+			}
 			return p.parserDropUserOrRole(pos)
 		default:
 			return nil, fmt.Errorf("expected keyword: DATABASE|TABLE, but got %q", p.currentTokenString())
 		}
 	case p.matchKeyword(KeywordTruncate):
+		if p.peekKeyword(KeywordDatabase) || p.peekKeyword(KeywordAll) || p.peekKeyword(KeywordTables) {
+			return p.parseTruncateDatabase(pos)
+		}
 		return p.parseTruncateTable(pos)
 	case p.matchKeyword(KeywordRename):
 		return p.parseRenameStmt(pos)
@@ -1717,6 +1728,9 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 		expr, err = p.parseShowWithPolicies(pos)
 	case p.matchKeyword(KeywordDesc), p.matchKeyword(KeywordDescribe):
 		expr, err = p.parseDescribeStmt(pos)
+	// EXISTS (SELECT ...) is an expression, so a statement is EXISTS followed by what it asks about.
+	case p.matchKeyword(KeywordExists) && !p.peekTokenKind(TokenKindLParen):
+		expr, err = p.parseExistsStmt(pos)
 	default:
 		if p.current() == nil {
 			return nil, errors.New("unexpected end of input")
@@ -1725,6 +1739,11 @@ func (p *Parser) parseStmt(pos Pos) (Expr, error) {
 	}
 	if err != nil {
 		return nil, err
+	}
+	if query, ok := expr.(*SelectQuery); ok {
+		if err = p.parseQueryOutput(query); err != nil {
+			return nil, err
+		}
 	}
 	_, err = p.tryParseFormat(p.Pos())
 	if err != nil {
@@ -1935,7 +1954,83 @@ func (p *Parser) parseDescribeStmt(pos Pos) (*DescribeStmt, error) {
 	}, nil
 }
 
-// syntax: TRUNCATE TEMPORARY? TABLE (IF EXISTS)? tableIdentifier clusterClause?;
+// syntax: TRUNCATE (DATABASE | ALL? TABLES FROM) (IF EXISTS)? ident ((NOT)? (LIKE | ILIKE) string)? clusterClause?
+// (SYNC | NO DELAY)?;
+func (p *Parser) parseTruncateDatabase(pos Pos) (*TruncateDatabase, error) {
+	if err := p.expectKeyword(KeywordTruncate); err != nil {
+		return nil, err
+	}
+
+	var form string
+	switch {
+	case p.tryConsumeKeywords(KeywordDatabase):
+		form = KeywordDatabase
+	case p.tryConsumeKeywords(KeywordAll, KeywordTables, KeywordFrom):
+		form = KeywordAll + " " + KeywordTables + " " + KeywordFrom
+	case p.tryConsumeKeywords(KeywordTables, KeywordFrom):
+		form = KeywordTables + " " + KeywordFrom
+	default:
+		return nil, fmt.Errorf("expected DATABASE, TABLES FROM or ALL TABLES FROM, got %s", p.currentTokenKind())
+	}
+
+	ifExists, err := p.tryParseIfExists()
+	if err != nil {
+		return nil, err
+	}
+	name, err := p.parseIdent()
+	if err != nil {
+		return nil, err
+	}
+	statementEnd := name.End()
+
+	// [[NOT] LIKE | ILIKE pattern] only goes with the TABLES forms.
+	var notLike bool
+	var likeType string
+	var likePattern Expr
+	if form != KeywordDatabase {
+		notLike = p.tryConsumeKeywords(KeywordNot)
+		if p.matchOneOfKeywords(KeywordLike, KeywordIlike) {
+			likeType = strings.ToUpper(p.current().String)
+			_ = p.lexer.consumeToken()
+			if likePattern, err = p.parseString(p.Pos()); err != nil {
+				return nil, err
+			}
+			statementEnd = likePattern.End()
+		} else if notLike {
+			return nil, fmt.Errorf("expected LIKE or ILIKE after NOT, got %s", p.currentTokenKind())
+		}
+	}
+
+	onCluster, err := p.tryParseClusterClause(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	if onCluster != nil {
+		statementEnd = onCluster.End()
+	}
+	modifier, err := p.tryParseModifier()
+	if err != nil {
+		return nil, err
+	}
+	if modifier != "" {
+		statementEnd = p.Pos()
+	}
+
+	return &TruncateDatabase{
+		TruncatePos:  pos,
+		StatementEnd: statementEnd,
+		Form:         form,
+		IfExists:     ifExists,
+		Name:         name,
+		NotLike:      notLike,
+		LikeType:     likeType,
+		LikePattern:  likePattern,
+		OnCluster:    onCluster,
+		Modifier:     modifier,
+	}, nil
+}
+
+// syntax: TRUNCATE TEMPORARY? (TABLE | VIEW | DICTIONARY)? (IF EXISTS)? tableIdentifier clusterClause? (SYNC | NO DELAY)?;
 func (p *Parser) parseTruncateTable(pos Pos) (*TruncateTable, error) {
 	if err := p.expectKeyword(KeywordTruncate); err != nil {
 		return nil, err
@@ -1943,8 +2038,13 @@ func (p *Parser) parseTruncateTable(pos Pos) (*TruncateTable, error) {
 
 	isTemporary := p.tryConsumeKeywords(KeywordTemporary)
 
-	if err := p.expectKeyword(KeywordTable); err != nil {
-		return nil, err
+	// The object keyword is optional: TRUNCATE t is TRUNCATE TABLE t.
+	var target string
+	if p.matchOneOfKeywords(KeywordView, KeywordDictionary) {
+		target = strings.ToUpper(p.current().String)
+		_ = p.lexer.consumeToken()
+	} else {
+		_ = p.tryConsumeKeywords(KeywordTable)
 	}
 
 	ifExists, err := p.tryParseIfExists()
@@ -1962,6 +2062,11 @@ func (p *Parser) parseTruncateTable(pos Pos) (*TruncateTable, error) {
 		return nil, err
 	}
 
+	modifier, err := p.tryParseModifier()
+	if err != nil {
+		return nil, err
+	}
+
 	truncateTable := &TruncateTable{
 		TruncatePos:  pos,
 		IsTemporary:  isTemporary,
@@ -1969,10 +2074,15 @@ func (p *Parser) parseTruncateTable(pos Pos) (*TruncateTable, error) {
 		Name:         tableName,
 		OnCluster:    onCluster,
 		StatementEnd: tableName.End(),
+		Target:       target,
+		Modifier:     modifier,
 	}
 
 	if onCluster != nil {
 		truncateTable.StatementEnd = onCluster.End()
+	}
+	if modifier != "" {
+		truncateTable.StatementEnd = p.Pos()
 	}
 
 	return truncateTable, nil
@@ -2202,12 +2312,24 @@ func (p *Parser) parseInsertStmt(pos Pos) (*InsertStmt, error) {
 	}
 	insertExpr.Table = table
 
-	if p.matchTokenKind(TokenKindLParen) {
+	if p.matchTokenKind(TokenKindLParen) && !p.parenOpensQuery() {
 		// parse column names
 		insertExpr.ColumnNames, err = p.parseColumnNamesExpr(p.Pos())
 		if err != nil {
 			return nil, err
 		}
+	}
+
+	// A column list after the function was read as a second argument list; PARTITION BY comes before it.
+	if function, isFunction := table.(*FunctionExpr); isFunction && function.Params.ColumnArgList == nil {
+		insertExpr.PartitionBy, err = p.tryParsePartitionByClause(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+	}
+	insertExpr.Settings, err = p.tryParseSettingsClause(p.Pos())
+	if err != nil {
+		return nil, err
 	}
 
 	switch {
@@ -2230,16 +2352,25 @@ func (p *Parser) parseInsertStmt(pos Pos) (*InsertStmt, error) {
 			}
 		}
 		insertExpr.Values = values
-	case p.matchKeyword(KeywordSelect):
+	case p.matchKeyword(KeywordSelect), p.matchKeyword(KeywordWith), p.matchTokenKind(TokenKindLParen):
 		insertExpr.SelectExpr, err = p.parseSelectQuery(p.Pos())
 	default:
-		// do nothing
+		// do nothing, except that the clauses before the data need it
+		if insertExpr.Settings != nil || insertExpr.PartitionBy != nil {
+			return nil, fmt.Errorf("expected VALUES, FORMAT or SELECT after the INSERT clauses, got %s", p.currentTokenKind())
+		}
 	}
 
 	if err != nil {
 		return nil, err
 	}
 	return insertExpr, nil
+}
+
+// parenOpensQuery reports whether the ( under the cursor starts a subquery
+// (INSERT INTO t (SELECT 1)) rather than a column list.
+func (p *Parser) parenOpensQuery() bool {
+	return p.peekKeyword(KeywordSelect) || p.peekKeyword(KeywordWith) || p.peekTokenKind(TokenKindLParen)
 }
 
 func (p *Parser) parseRenameStmt(pos Pos) (*RenameStmt, error) {

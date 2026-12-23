@@ -194,6 +194,13 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT 1 /*",
 		"SELECT 1 +> 2",
 		"SELECT * FROM",
+		// PARTITION BY belongs to INSERT INTO FUNCTION only, before any column list; SETTINGS comes once, after it, and both need data after them
+		"INSERT INTO t PARTITION BY a SELECT 1",
+		"INSERT INTO t SETTINGS a = 1 SETTINGS b = 2 VALUES (1)",
+		"INSERT INTO t SETTINGS a = 1",
+		"INSERT INTO FUNCTION file('x.csv') PARTITION BY a",
+		"INSERT INTO FUNCTION file('x.csv') (a, b) PARTITION BY a VALUES (1)",
+		"INSERT INTO FUNCTION file('x.csv') SETTINGS a = 1 PARTITION BY a SELECT 1",
 		// A backslash escapes the closing quote, so these identifiers are unclosed
 		`SELECT 1 AS "a\"`,
 		"SELECT 1 AS `a\\`",
@@ -216,6 +223,12 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"CREATE TABLE t (x String DEFAULT CAST(a +, 'String'))",
 		"CREATE TABLE t (x String MATERIALIZED a +)",
 		"CREATE TABLE t (x String ALIAS a +)",
+		// EXCEPT and INTERSECT take a quantifier or a query, and only one quantifier; after a column matcher
+		// EXCEPT takes columns, and after any other item it is the set operator
+		"SELECT 1 EXCEPT ALL",
+		"SELECT 1 EXCEPT ALL ALL SELECT 2",
+		"SELECT * EXCEPT ALL SELECT 1",
+		"SELECT a EXCEPT b FROM t",
 		// A TTL GROUP BY action only accepts a plain expression list; the
 		// query-level modifiers are syntax errors for ClickHouse in a TTL.
 		// (GROUP BY ALL and CUBE/ROLLUP(...) read as ordinary key
@@ -262,6 +275,16 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// A locality without a join is not an alias, so it can't be dropped
 		"SELECT * FROM t1 GLOBAL",
 		"SELECT * FROM t1 LOCAL",
+		// EXISTS takes one name, DICTIONARY and DATABASE are keywords that are never TEMPORARY and need a name, and a
+		// database name is unqualified
+		"EXISTS TEMPORARY dictionary",
+		"EXISTS DATABASE",
+		"EXISTS database.t",
+		"EXISTS TEMPORARY DICTIONARY x",
+		"EXISTS DATABASE d.x",
+		"EXISTS TABLE t, u",
+		"EXISTS TABLE t ON CLUSTER c",
+		"EXISTS TEMPORARY DATABASE d",
 		"SELECT * FROM t global",
 		"SELECT * FROM t1 GLOBAL JOIN t2 ON t1.a = t2.a GLOBAL",
 		"SELECT * FROM t1 GLOBAL WHERE a = 1",
@@ -273,6 +296,11 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT * FROM t WHERE a GLOBAL LIKE 'x'",
 		"SELECT * FROM t WHERE a GLOBAL NOT LIKE 'x'",
 		"SELECT * FROM t WHERE a GLOBAL BETWEEN 1 AND 2",
+		// IF EXISTS comes before IF EMPTY, a list needs a name after each comma, and DETACH takes a single name
+		"DROP TABLE IF EMPTY IF EXISTS t",
+		"DROP DATABASE IF EMPTY IF EXISTS d",
+		"DROP TABLE t,",
+		"DETACH TABLE t, u",
 		"SELECT * FROM t WHERE a NOT GLOBAL IN (SELECT 1)",
 		"SELECT * FROM t WHERE a GLOBAL GLOBAL IN (SELECT 1)",
 		"SELECT * FROM t WHERE a LOCAL IN (SELECT 1)",
@@ -284,11 +312,24 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"ALTER ",
 		"SELECT*FROM A(0A",
 		"SET A=",
+		// EXPLAIN needs a statement, takes comma-separated options, and explains only a query, CREATE TABLE, INSERT or
+		// SYSTEM (AST takes any statement, QUERY TREE only a query)
+		"EXPLAIN PLAN",
+		"EXPLAIN PLAN header = 1 actions = 1 SELECT 1",
+		"EXPLAIN EXPLAIN SELECT 1",
+		"EXPLAIN SHOW TABLES",
+		"EXPLAIN PLAN DROP TABLE t",
+		"EXPLAIN QUERY TREE INSERT INTO t VALUES (1)",
 		// An operator as the last token of the input is missing its right
 		// operand. The infix loop used to stop before it, so the operator
 		// either reached the statement parser as unexpected trailing input or,
 		// when it was a keyword, was read as an implicit alias.
 		"SELECT a +",
+		// DROP FUNCTION, NAMED COLLECTION, WORKLOAD and RESOURCE take a single name, NAMED needs COLLECTION, and there is
+		// no DETACH for them
+		"DROP FUNCTION f, g",
+		"DROP NAMED",
+		"DETACH FUNCTION f",
 		"SELECT a GLOBAL",
 		"SELECT a REGEXP",
 		"SELECT * FROM t WHERE a AND",
@@ -301,6 +342,11 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"(SELECT 1) SETTINGS max_threads=1 UNION ALL SELECT 2",
 		// AS at the very end of an ORDER BY item leaves no token to check for SELECT
 		"SELECT * FROM t ORDER BY a AS",
+		// DETACH has PERMANENTLY before SYNC, no TEMPORARY, no USER or ROLE, and DROP has no PERMANENTLY
+		"DETACH TABLE t SYNC PERMANENTLY",
+		"DETACH TEMPORARY TABLE t",
+		"DETACH USER u",
+		"DROP TABLE t PERMANENTLY",
 		// WITH TIES follows LIMIT n or LIMIT m, n only
 		"SELECT a FROM t ORDER BY a LIMIT 2 OFFSET 1 WITH TIES",
 		"SELECT a FROM t ORDER BY a LIMIT 2 WITH TIES OFFSET 1",
@@ -310,6 +356,13 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// a leading SEMI or ANTI takes LEFT or RIGHT only
 		"SELECT * FROM t1 ANTI INNER JOIN t2 ON t1.a = t2.a",
 		"SELECT * FROM t1 ANTI ANY LEFT JOIN t2 ON t1.a = t2.a",
+		// TRUNCATE: LIKE only goes with the TABLES forms, before ON CLUSTER and takes a string literal, ALL TABLES needs
+		// FROM, and it takes one name
+		"TRUNCATE DATABASE d LIKE 'a%'",
+		"TRUNCATE TABLES FROM d LIKE concat('a', 'b')",
+		"TRUNCATE ALL TABLES FROM d ON CLUSTER c LIKE 'a%'",
+		"TRUNCATE ALL TABLES",
+		"TRUNCATE TABLE t, u",
 		// arguments of a parameterized view call
 		"SELECT * FROM db.v(a = {x})",      // query parameter without a type
 		"SELECT * FROM db.v(a = {'k': 1})", // not a query parameter
@@ -319,6 +372,24 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		// QUALIFY takes one expression and sits between WINDOW and ORDER BY
 		"SELECT a FROM t QUALIFY",
 		"SELECT a FROM t QUALIFY a = 1, a = 2",
+		// INTO OUTFILE options come in a fixed order and before FORMAT; only one SETTINGS and one FORMAT may follow the
+		// output clauses, no set operator follows INTO OUTFILE or that SETTINGS, and only a statement has them
+		"SELECT 1 INTO OUTFILE 'x.csv' UNION ALL SELECT 2",
+		"SELECT 1 INTO OUTFILE 'x.csv' FORMAT CSV FORMAT TSV",
+		"SELECT 1 INTO OUTFILE 'x.csv' SETTINGS a = 1 FORMAT CSV FORMAT TSV",
+		"SELECT * FROM (SELECT 1 INTO OUTFILE 'x.csv')",
+		"INSERT INTO t SELECT 1 INTO OUTFILE 'x.csv'",
+		"SELECT 1 FORMAT CSV SETTINGS a = 1 UNION ALL SELECT 2",
+		"SELECT 1 FORMAT CSV SETTINGS a = 1 FORMAT TSV",
+		"(SELECT 1) FORMAT CSV SETTINGS a = 1 FORMAT TSV",
+		"(SELECT 1) SETTINGS a = 1 INTO OUTFILE 'x.csv'",
+		"SELECT 1 INTO OUTFILE 'x.csv' AND STDOUT APPEND",
+		"SELECT 1 INTO OUTFILE 'x.csv' TRUNCATE APPEND",
+		"SELECT 1 INTO OUTFILE 'x.csv' COMPRESSION 'gzip' APPEND",
+		"SELECT 1 INTO OUTFILE 'x.csv' LEVEL 3",
+		"SELECT 1 FORMAT CSV INTO OUTFILE 'x.csv'",
+		"SELECT 1 FORMAT CSV SETTINGS a = 1 SETTINGS b = 2",
+		"(SELECT 1) SETTINGS a = 1 FORMAT CSV SETTINGS b = 2",
 		"SELECT a FROM t QUALIFY a = 1 QUALIFY a = 2",
 		"SELECT a FROM t ORDER BY a QUALIFY a = 1",
 		"SELECT a FROM t QUALIFY a = 1 HAVING a = 1",
@@ -369,9 +440,11 @@ func TestParser_ParenthesizedSetOperationOperands(t *testing.T) {
 	group, ok := stmts[0].(*SelectQuery)
 	require.True(t, ok)
 	require.NotNil(t, group.InnerQuery)
-	require.NotNil(t, group.InnerQuery.UnionDistinct)
-	require.NotNil(t, group.UnionAll)
-	require.Nil(t, group.InnerQuery.UnionDistinct.UnionAll)
+	require.NotNil(t, group.InnerQuery.Union)
+	require.Equal(t, SetQuantifierDistinct, group.InnerQuery.SetQuantifier)
+	require.NotNil(t, group.Union)
+	require.Equal(t, SetQuantifierAll, group.SetQuantifier)
+	require.Nil(t, group.InnerQuery.Union.Union)
 
 	stmts, err = NewParser("SELECT a FROM ((SELECT 1 AS a) UNION ALL (SELECT 2 AS a))").ParseStmts()
 	require.NoError(t, err)
@@ -384,8 +457,8 @@ func TestParser_ParenthesizedSetOperationOperands(t *testing.T) {
 	subQuery, ok := joinTable.Table.Expr.(*SubQuery)
 	require.True(t, ok)
 	require.NotNil(t, subQuery.Select.InnerQuery)
-	require.NotNil(t, subQuery.Select.UnionAll)
-	require.NotNil(t, subQuery.Select.UnionAll.InnerQuery)
+	require.NotNil(t, subQuery.Select.Union)
+	require.NotNil(t, subQuery.Select.Union.InnerQuery)
 
 	// Grouping survives the round trip: ClickHouse gives INTERSECT higher
 	// precedence than UNION, so dropping the parens would change semantics.

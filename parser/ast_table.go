@@ -847,6 +847,9 @@ type DropDatabase struct {
 	IfExists     bool
 	OnCluster    *ClusterClause
 	Modifier     string
+	IsDetach     bool `json:",omitempty"`
+	Permanently  bool `json:",omitempty"`
+	IfEmpty      bool `json:",omitempty"`
 }
 
 func (d *DropDatabase) Pos() Pos {
@@ -885,6 +888,12 @@ type DropStmt struct {
 	OnCluster   *ClusterClause
 	IsTemporary bool
 	Modifier    string
+	IsDetach    bool `json:",omitempty"`
+	Permanently bool `json:",omitempty"`
+
+	// IfEmpty is IF EMPTY. AdditionalNames holds the names after the first one in DROP TABLE a, b; Name is always the first.
+	IfEmpty         bool               `json:",omitempty"`
+	AdditionalNames []*TableIdentifier `json:",omitempty"`
 }
 
 func (d *DropStmt) Pos() Pos {
@@ -896,6 +905,9 @@ func (d *DropStmt) End() Pos {
 }
 
 func (d *DropStmt) Type() string {
+	if d.IsDetach {
+		return "DETACH " + d.DropTarget
+	}
 	return "DROP " + d.DropTarget
 }
 
@@ -904,6 +916,11 @@ func (d *DropStmt) Accept(visitor ASTVisitor) error {
 	defer visitor.Leave(d)
 	if err := d.Name.Accept(visitor); err != nil {
 		return err
+	}
+	for _, name := range d.AdditionalNames {
+		if err := name.Accept(visitor); err != nil {
+			return err
+		}
 	}
 	if d.OnCluster != nil {
 		if err := d.OnCluster.Accept(visitor); err != nil {
@@ -921,6 +938,10 @@ type TruncateTable struct {
 	IfExists     bool
 	Name         *TableIdentifier
 	OnCluster    *ClusterClause
+
+	// Target is VIEW or DICTIONARY, and empty for a table, with or without the TABLE keyword.
+	Target   string `json:",omitempty"`
+	Modifier string `json:",omitempty"`
 }
 
 func (t *TruncateTable) Pos() Pos {
@@ -932,7 +953,10 @@ func (t *TruncateTable) End() Pos {
 }
 
 func (t *TruncateTable) Type() string {
-	return "TRUNCATE TABLE"
+	if t.Target == "" {
+		return "TRUNCATE TABLE"
+	}
+	return "TRUNCATE " + t.Target
 }
 
 func (t *TruncateTable) Accept(visitor ASTVisitor) error {
@@ -947,6 +971,52 @@ func (t *TruncateTable) Accept(visitor ASTVisitor) error {
 		}
 	}
 	return visitor.VisitTruncateTable(t)
+}
+
+// TruncateDatabase is TRUNCATE DATABASE db, or TRUNCATE [ALL] TABLES FROM db [[NOT] LIKE | ILIKE pattern].
+// Form is DATABASE, TABLES FROM or ALL TABLES FROM, as written. The LIKE clause only goes with the TABLES forms.
+type TruncateDatabase struct {
+	TruncatePos  Pos
+	StatementEnd Pos
+	Form         string
+	IfExists     bool
+	Name         *Ident
+	NotLike      bool
+	LikeType     string
+	LikePattern  Expr
+	OnCluster    *ClusterClause
+	Modifier     string
+}
+
+func (t *TruncateDatabase) Pos() Pos {
+	return t.TruncatePos
+}
+
+func (t *TruncateDatabase) End() Pos {
+	return t.StatementEnd
+}
+
+func (t *TruncateDatabase) Type() string {
+	return "TRUNCATE DATABASE"
+}
+
+func (t *TruncateDatabase) Accept(visitor ASTVisitor) error {
+	visitor.Enter(t)
+	defer visitor.Leave(t)
+	if err := t.Name.Accept(visitor); err != nil {
+		return err
+	}
+	if t.LikePattern != nil {
+		if err := t.LikePattern.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if t.OnCluster != nil {
+		if err := t.OnCluster.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	return visitor.VisitTruncateDatabase(t)
 }
 
 type RenameStmt struct {
@@ -974,10 +1044,7 @@ func (r *RenameStmt) Accept(visitor ASTVisitor) error {
 	visitor.Enter(r)
 	defer visitor.Leave(r)
 	for _, pair := range r.TargetPairList {
-		if err := pair.Old.Accept(visitor); err != nil {
-			return err
-		}
-		if err := pair.New.Accept(visitor); err != nil {
+		if err := pair.Accept(visitor); err != nil {
 			return err
 		}
 	}
