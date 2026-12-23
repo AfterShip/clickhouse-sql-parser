@@ -1241,43 +1241,37 @@ func (p *Parser) parseSelectQuery(_ Pos) (*SelectQuery, error) {
 // The right operand consumes the rest of the chain by recursing into
 // parseSelectQuery, so at most one operator is bound per call.
 func (p *Parser) parseSetOperation(selectStmt *SelectQuery) error {
+	var err error
 	switch {
 	case p.tryConsumeKeywords(KeywordUnion):
-		switch {
-		case p.tryConsumeKeywords(KeywordAll):
-			unionAllExpr, err := p.parseSelectQuery(p.Pos())
-			if err != nil {
-				return err
-			}
-			selectStmt.UnionAll = unionAllExpr
-			selectStmt.StatementEnd = unionAllExpr.End()
-		case p.tryConsumeKeywords(KeywordDistinct):
-			unionDistinctExpr, err := p.parseSelectQuery(p.Pos())
-			if err != nil {
-				return err
-			}
-			selectStmt.UnionDistinct = unionDistinctExpr
-			selectStmt.StatementEnd = unionDistinctExpr.End()
-		default:
+		// ClickHouse rejects a bare UNION unless union_default_mode is set.
+		if !p.matchOneOfKeywords(KeywordAll, KeywordDistinct) {
 			return fmt.Errorf("expected ALL or DISTINCT, got %s", p.currentTokenKind())
 		}
+		selectStmt.Union, err = p.parseSetOperand(selectStmt)
 	case p.tryConsumeKeywords(KeywordExcept):
-		exceptExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.Except = exceptExpr
-		selectStmt.StatementEnd = exceptExpr.End()
+		selectStmt.Except, err = p.parseSetOperand(selectStmt)
 	case p.tryConsumeKeywords(KeywordIntersect):
-		intersectExpr, err := p.parseSelectQuery(p.Pos())
-		if err != nil {
-			return err
-		}
-		selectStmt.Intersect = intersectExpr
-		selectStmt.StatementEnd = intersectExpr.End()
+		selectStmt.Intersect, err = p.parseSetOperand(selectStmt)
 	}
+	return err
+}
 
-	return nil
+// parseSetOperand parses the optional ALL or DISTINCT and the right operand of a set operator,
+// recording the quantifier and StatementEnd on selectStmt.
+func (p *Parser) parseSetOperand(selectStmt *SelectQuery) (*SelectQuery, error) {
+	switch {
+	case p.tryConsumeKeywords(KeywordAll):
+		selectStmt.SetQuantifier = SetQuantifierAll
+	case p.tryConsumeKeywords(KeywordDistinct):
+		selectStmt.SetQuantifier = SetQuantifierDistinct
+	}
+	operand, err := p.parseSelectQuery(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	selectStmt.StatementEnd = operand.End()
+	return operand, nil
 }
 
 func (p *Parser) parseSelectStmt(pos Pos) (*SelectQuery, error) { // nolint: funlen
@@ -1448,6 +1442,70 @@ func (p *Parser) parseSelectStmt(pos Pos) (*SelectQuery, error) { // nolint: fun
 	}, nil
 }
 
+// parseQueryOutput parses what follows a whole SELECT statement: INTO OUTFILE, FORMAT and SETTINGS, where a FORMAT can
+// also follow the SETTINGS when there was none before. They belong to the query as a whole, so they are bound to query,
+// the first SELECT of its set operations, and not to the last one. A FORMAT that the last SELECT has already read stays
+// there, and so does a SETTINGS that follows a ')'.
+func (p *Parser) parseQueryOutput(query *SelectQuery) error {
+	if err := p.parseQueryOutputClauses(query); err != nil {
+		return err
+	}
+	// The statement would otherwise swallow a second FORMAT.
+	if (query.IntoOutfile != nil || query.OutputSettings != nil) && p.matchKeyword(KeywordFormat) {
+		return fmt.Errorf("FORMAT is specified twice")
+	}
+	return nil
+}
+
+func (p *Parser) parseQueryOutputClauses(query *SelectQuery) error {
+	last := query.lastOperand()
+	if last.InnerQuery != nil && last.Settings != nil {
+		return nil
+	}
+	var err error
+	format := last.Format
+	if format == nil {
+		if query.IntoOutfile, err = p.tryParseIntoOutfile(p.Pos()); err != nil || query.IntoOutfile == nil {
+			return err
+		}
+		query.StatementEnd = query.IntoOutfile.End()
+		if format, err = p.tryParseFormat(p.Pos()); err != nil {
+			return err
+		}
+		if format != nil {
+			query.Format = format
+			query.StatementEnd = format.End()
+		}
+	}
+	if query.OutputSettings, err = p.tryParseSettingsClause(p.Pos()); err != nil || query.OutputSettings == nil {
+		return err
+	}
+	query.StatementEnd = query.OutputSettings.End()
+	if format != nil {
+		return nil
+	}
+	if query.Format, err = p.tryParseFormat(p.Pos()); err != nil || query.Format == nil {
+		return err
+	}
+	query.StatementEnd = query.Format.End()
+	return nil
+}
+
+// lastOperand returns the last SELECT of a chain of set operations, which is s when it has none.
+func (s *SelectQuery) lastOperand() *SelectQuery {
+	for {
+		switch {
+		case s.Union != nil:
+			s = s.Union
+		case s.Except != nil:
+			s = s.Except
+		case s.Intersect != nil:
+			s = s.Intersect
+		default:
+			return s
+		}
+	}
+}
 func (p *Parser) parseCTEStmt(pos Pos) (*CTEStmt, error) {
 	expr, err := p.parseExpr(pos)
 	if err != nil {
@@ -1517,29 +1575,70 @@ func (p *Parser) parseSampleClause(pos Pos) (*SampleClause, error) {
 	}, nil
 }
 
+// explainsStatement reports whether ClickHouse lets this kind of EXPLAIN explain stmt: AST takes any statement,
+// QUERY TREE only a query, and the others a query, CREATE TABLE, INSERT or SYSTEM.
+func explainsStatement(explainType string, stmt Expr) bool {
+	if strings.EqualFold(explainType, KeywordAst) {
+		return true
+	}
+	switch stmt.(type) {
+	case *SelectQuery:
+		return true
+	case *CreateTable, *InsertStmt, *SystemStmt:
+		return explainType != KeywordQuery+" "+KeywordTree
+	}
+	return false
+}
+
 func (p *Parser) parseExplainStmt(pos Pos) (*ExplainStmt, error) {
 	if err := p.expectKeyword(KeywordExplain); err != nil {
 		return nil, err
 	}
 
 	var explainType string
+	var transactionEnd Pos
 	switch {
 	case p.matchKeyword(KeywordSyntax),
 		p.matchKeyword(KeywordPipeline),
 		p.matchKeyword(KeywordEstimate),
-		p.matchKeyword(KeywordAst):
+		p.matchKeyword(KeywordAst),
+		p.matchKeyword(KeywordPlan):
 		explainType = p.current().String
 		_ = p.lexer.consumeToken()
-	default:
-		return nil, fmt.Errorf("expected SYNTAX, PIPELINE, ESTIMATE or AST, got %s", p.currentTokenKind())
+	case p.tryConsumeKeywords(KeywordQuery, KeywordTree):
+		explainType = KeywordQuery + " " + KeywordTree
+	case p.matchKeyword(KeywordCurrent):
+		_ = p.lexer.consumeToken()
+		transactionEnd = p.End()
+		if err := p.expectKeyword(KeywordTransaction); err != nil {
+			return nil, err
+		}
+		explainType = KeywordCurrent + " " + KeywordTransaction
 	}
-	stmt, err := p.parseSelectQuery(p.Pos())
+
+	var options []*SettingExpr
+	if p.matchTokenKind(TokenKindIdent) && p.peekTokenKind(TokenKindSingleEQ) {
+		var err error
+		if options, err = p.parseSettingsList(p.Pos()); err != nil {
+			return nil, err
+		}
+	}
+
+	if transactionEnd != 0 {
+		return &ExplainStmt{ExplainPos: pos, TypeEnd: transactionEnd, Type: explainType, Options: options}, nil
+	}
+
+	stmt, err := p.parseStmt(p.Pos())
 	if err != nil {
 		return nil, err
+	}
+	if !explainsStatement(explainType, stmt) {
+		return nil, fmt.Errorf("EXPLAIN %s cannot explain this statement", explainType)
 	}
 	return &ExplainStmt{
 		ExplainPos: pos,
 		Type:       explainType,
+		Options:    options,
 		Statement:  stmt,
 	}, nil
 }

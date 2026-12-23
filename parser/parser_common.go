@@ -467,6 +467,48 @@ func (p *Parser) parseFormat(pos Pos) (*FormatClause, error) {
 	}, nil
 }
 
+func (p *Parser) tryParseIntoOutfile(pos Pos) (*IntoOutfileClause, error) {
+	if !p.tryConsumeKeywords(KeywordInto, KeywordOutfile) {
+		return nil, nil // nolint
+	}
+	file, err := p.parseString(p.Pos())
+	if err != nil {
+		return nil, err
+	}
+	clause := &IntoOutfileClause{IntoPos: pos, File: file, ClauseEnd: file.End()}
+
+	if p.matchKeyword(KeywordAppend) {
+		clause.HasAppend = true
+		clause.ClauseEnd = p.End()
+		_ = p.lexer.consumeToken()
+	}
+	if p.matchKeyword(KeywordTruncate) {
+		clause.HasTruncate = true
+		clause.ClauseEnd = p.End()
+		_ = p.lexer.consumeToken()
+	}
+	if p.tryConsumeKeywords(KeywordAnd) {
+		clause.HasAndStdout = true
+		clause.ClauseEnd = p.End()
+		if err := p.expectKeyword(KeywordStdout); err != nil {
+			return nil, err
+		}
+	}
+	if p.tryConsumeKeywords(KeywordCompression) {
+		if clause.Compression, err = p.parseString(p.Pos()); err != nil {
+			return nil, err
+		}
+		clause.ClauseEnd = clause.Compression.End()
+		if p.tryConsumeKeywords(KeywordLevel) {
+			if clause.Level, err = p.parseNumber(p.Pos()); err != nil {
+				return nil, err
+			}
+			clause.ClauseEnd = clause.Level.End()
+		}
+	}
+	return clause, nil
+}
+
 // wrapError finalizes a parse error: it ensures the error is a *ParseError with
 // line/column resolved and the input attached for caret rendering. Errors that
 // already originate as *ParseError (from the expect* helpers) keep their

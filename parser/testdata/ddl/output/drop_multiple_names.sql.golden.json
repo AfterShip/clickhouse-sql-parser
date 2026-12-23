@@ -1,0 +1,156 @@
+[
+  {
+    "DropPos": 0,
+    "StatementEnd": 15,
+    "DropTarget": "TABLE",
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 11,
+        "NameEnd": 12
+      }
+    },
+    "IfExists": false,
+    "OnCluster": null,
+    "IsTemporary": false,
+    "Modifier": "",
+    "AdditionalNames": [
+      {
+        "Database": null,
+        "Table": {
+          "Name": "u",
+          "QuoteType": 1,
+          "NamePos": 14,
+          "NameEnd": 15
+        }
+      }
+    ]
+  },
+  {
+    "DropPos": 17,
+    "StatementEnd": 75,
+    "DropTarget": "TABLE",
+    "Name": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 38,
+        "NameEnd": 40
+      },
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 41,
+        "NameEnd": 42
+      }
+    },
+    "IfExists": true,
+    "OnCluster": {
+      "OnPos": 49,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 60,
+        "NameEnd": 70
+      }
+    },
+    "IsTemporary": false,
+    "Modifier": "SYNC",
+    "AdditionalNames": [
+      {
+        "Database": {
+          "Name": "db",
+          "QuoteType": 1,
+          "NamePos": 44,
+          "NameEnd": 46
+        },
+        "Table": {
+          "Name": "u",
+          "QuoteType": 1,
+          "NamePos": 47,
+          "NameEnd": 48
+        }
+      }
+    ]
+  },
+  {
+    "DropPos": 77,
+    "StatementEnd": 98,
+    "DropTarget": "TABLE",
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 97,
+        "NameEnd": 98
+      }
+    },
+    "IfExists": false,
+    "OnCluster": null,
+    "IsTemporary": false,
+    "Modifier": "",
+    "IfEmpty": true
+  },
+  {
+    "DropPos": 100,
+    "StatementEnd": 134,
+    "DropTarget": "TABLE",
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 130,
+        "NameEnd": 131
+      }
+    },
+    "IfExists": true,
+    "OnCluster": null,
+    "IsTemporary": false,
+    "Modifier": "",
+    "IfEmpty": true,
+    "AdditionalNames": [
+      {
+        "Database": null,
+        "Table": {
+          "Name": "u",
+          "QuoteType": 1,
+          "NamePos": 133,
+          "NameEnd": 134
+        }
+      }
+    ]
+  },
+  {
+    "DropPos": 136,
+    "StatementEnd": 160,
+    "Name": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 159,
+      "NameEnd": 160
+    },
+    "IfExists": false,
+    "OnCluster": null,
+    "Modifier": "",
+    "IfEmpty": true
+  },
+  {
+    "DropPos": 162,
+    "StatementEnd": 203,
+    "Name": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 197,
+      "NameEnd": 198
+    },
+    "IfExists": true,
+    "OnCluster": null,
+    "Modifier": "SYNC",
+    "IsDetach": true,
+    "IfEmpty": true
+  }
+]

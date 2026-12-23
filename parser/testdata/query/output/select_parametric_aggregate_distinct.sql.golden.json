@@ -1,0 +1,150 @@
+[
+  {
+    "SelectPos": 0,
+    "StatementEnd": 75,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "Name": {
+            "Name": "quantile",
+            "QuoteType": 1,
+            "NamePos": 7,
+            "NameEnd": 15
+          },
+          "Params": {
+            "LeftParenPos": 15,
+            "RightParenPos": 19,
+            "Items": {
+              "ListPos": 16,
+              "ListEnd": 19,
+              "HasDistinct": false,
+              "Items": [
+                {
+                  "Expr": {
+                    "NumPos": 16,
+                    "NumEnd": 19,
+                    "Literal": "0.5",
+                    "Base": 10
+                  },
+                  "Alias": null
+                }
+              ]
+            },
+            "ColumnArgList": {
+              "Distinct": true,
+              "LeftParenPos": 20,
+              "RightParenPos": 31,
+              "Items": [
+                {
+                  "Name": "x",
+                  "QuoteType": 1,
+                  "NamePos": 30,
+                  "NameEnd": 31
+                }
+              ]
+            }
+          }
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "Name": {
+            "Name": "groupArraySample",
+            "QuoteType": 1,
+            "NamePos": 34,
+            "NameEnd": 50
+          },
+          "Params": {
+            "LeftParenPos": 50,
+            "RightParenPos": 55,
+            "Items": {
+              "ListPos": 51,
+              "ListEnd": 55,
+              "HasDistinct": false,
+              "Items": [
+                {
+                  "Expr": {
+                    "NumPos": 51,
+                    "NumEnd": 52,
+                    "Literal": "5",
+                    "Base": 10
+                  },
+                  "Alias": null
+                },
+                {
+                  "Expr": {
+                    "NumPos": 54,
+                    "NumEnd": 55,
+                    "Literal": "1",
+                    "Base": 10
+                  },
+                  "Alias": null
+                }
+              ]
+            },
+            "ColumnArgList": {
+              "Distinct": true,
+              "LeftParenPos": 56,
+              "RightParenPos": 67,
+              "Items": [
+                {
+                  "Name": "y",
+                  "QuoteType": 1,
+                  "NamePos": 66,
+                  "NameEnd": 67
+                }
+              ]
+            }
+          }
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": {
+      "FromPos": 69,
+      "Expr": {
+        "Table": {
+          "TablePos": 74,
+          "TableEnd": 75,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 74,
+              "NameEnd": 75
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 75,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null
+  }
+]
