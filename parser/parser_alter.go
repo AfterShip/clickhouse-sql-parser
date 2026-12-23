@@ -371,8 +371,10 @@ func (p *Parser) parsePartitionClause(pos Pos) (*PartitionClause, error) {
 			return nil, err
 		}
 		partition.ID = id
-	} else if p.tryConsumeKeywords(KeywordAll) {
+	} else if p.matchKeyword(KeywordAll) {
 		partition.All = true
+		partition.AllEnd = p.End()
+		_ = p.lexer.consumeToken()
 	} else {
 		expr, err := p.parseExpr(p.Pos())
 		if err != nil {
@@ -968,10 +970,10 @@ func (p *Parser) parseUpdateAssignment(pos Pos) (*UpdateAssignment, error) {
 		return nil, err
 	}
 
-	// Why don't we use parseExpr here? Because `ALTER TABLE UPDATE` syntax allows to
-	// use `IN PARTITION` keywords after assignments. So we need to limit the precedence
-	// to avoid parsing `IN PARTITION` as part of the expression.
-	expr, err := p.parseSubExpr(p.Pos(), precedenceIn)
+	// The value takes every operator, except the IN of an IN PARTITION that follows the assignments.
+	p.inAssignment = true
+	expr, err := p.parseExpr(p.Pos())
+	p.inAssignment = false
 	if err != nil {
 		return nil, err
 	}

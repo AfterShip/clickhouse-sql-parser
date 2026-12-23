@@ -15,6 +15,9 @@ type Parser struct {
 	// position at most once. See the KeywordInterval case there for why the
 	// memo is sound and what it prevents.
 	failedIntervalOffsets map[Pos]struct{}
+
+	// inAssignment is set while the value of an UPDATE assignment is parsed, where IN PARTITION starts a clause.
+	inAssignment bool
 }
 
 // lineStarts returns the line-start offsets for the input, building them on

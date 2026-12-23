@@ -2120,6 +2120,7 @@ func (p *PartitionByClause) FormatSQL(formatter *Formatter) {
 func (p *PartitionClause) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("PARTITION ")
 	if p.ID != nil {
+		formatter.WriteString("ID ")
 		formatter.WriteExpr(p.ID)
 	} else if p.All {
 		formatter.WriteString("ALL")

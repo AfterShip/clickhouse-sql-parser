@@ -15,3 +15,10 @@ func TestUpdateStmtEnd(t *testing.T) {
 		require.Equal(t, Pos(len(sql)), parseOneStmt(t, sql).End(), sql)
 	}
 }
+
+func TestUpdateStmtPartitionAllEnd(t *testing.T) {
+	sql := "UPDATE t SET a = 1 IN PARTITION ALL WHERE 1"
+	update, ok := parseOneStmt(t, sql).(*UpdateStmt)
+	require.True(t, ok)
+	require.Equal(t, Pos(len("UPDATE t SET a = 1 IN PARTITION ALL")), update.InPartition.End())
+}
