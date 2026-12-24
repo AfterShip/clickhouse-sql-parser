@@ -1747,17 +1747,17 @@ func (i *Ident) FormatSQL(formatter *Formatter) {
 	switch i.QuoteType {
 	case BackTicks:
 		formatter.WriteByte('`')
-		formatter.WriteString(i.Name)
+		formatter.writeVerbatim(i.Name)
 		formatter.WriteByte('`')
 	case DoubleQuote:
 		formatter.WriteByte('"')
-		formatter.WriteString(i.Name)
+		formatter.writeVerbatim(i.Name)
 		formatter.WriteByte('"')
 	case HeredocQuote:
 		formatter.writeHeredoc(i.HeredocDelimiter, i.Name)
 	case SingleQuote:
 		formatter.WriteByte('\'')
-		formatter.WriteString(i.Name)
+		formatter.writeVerbatim(i.Name)
 		formatter.WriteByte('\'')
 	default:
 		formatter.WriteString(i.Name)
@@ -2638,6 +2638,12 @@ func (s *ShowStmt) FormatSQL(formatter *Formatter) {
 
 }
 
+// writeVerbatim writes s as is: a line break inside a quoted string or
+// identifier is part of its value, so beautify must not indent after it.
+func (f *Formatter) writeVerbatim(s string) {
+	f.builder.WriteString(s)
+}
+
 func (f *Formatter) writeHeredoc(delimiter, body string) {
 	f.WriteString(delimiter)
 	// Indentation inside the body would change the string value.
@@ -2651,7 +2657,7 @@ func (s *StringLiteral) FormatSQL(formatter *Formatter) {
 		return
 	}
 	formatter.WriteByte('\'')
-	formatter.WriteString(s.Literal)
+	formatter.writeVerbatim(s.Literal)
 	formatter.WriteByte('\'')
 }
 
@@ -2823,7 +2829,7 @@ func (a *TableIndex) formatDefinition(formatter *Formatter) {
 	if len(columnExprStr) > 0 && columnExprStr[0] != '(' {
 		formatter.WriteByte(whitespace)
 	}
-	formatter.WriteString(columnExprStr)
+	formatter.writeVerbatim(columnExprStr)
 	formatter.WriteByte(whitespace)
 	formatter.WriteString("TYPE")
 	formatter.WriteByte(whitespace)

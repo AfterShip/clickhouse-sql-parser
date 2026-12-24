@@ -1,0 +1,192 @@
+[
+  {
+    "CreatePos": 0,
+    "StatementEnd": 157,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 13,
+        "NameEnd": 14
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "TableSchema": {
+      "SchemaPos": 15,
+      "SchemaEnd": 126,
+      "Columns": [
+        {
+          "NamePos": 16,
+          "ColumnEnd": 24,
+          "Name": {
+            "Ident": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 16,
+              "NameEnd": 17
+            },
+            "DotIdent": null
+          },
+          "Type": {
+            "Name": {
+              "Name": "String",
+              "QuoteType": 1,
+              "NamePos": 18,
+              "NameEnd": 24
+            }
+          },
+          "NotNull": null,
+          "Nullable": null,
+          "DefaultExpr": null,
+          "MaterializedExpr": null,
+          "AliasExpr": null,
+          "Codec": null,
+          "TTL": null,
+          "Comment": null,
+          "CompressionCodec": null
+        },
+        {
+          "IndexPos": 26,
+          "Name": {
+            "Ident": {
+              "Name": "i",
+              "QuoteType": 1,
+              "NamePos": 32,
+              "NameEnd": 33
+            },
+            "DotIdent": null
+          },
+          "ColumnExpr": {
+            "Expr": {
+              "Name": {
+                "Name": "position",
+                "QuoteType": 1,
+                "NamePos": 34,
+                "NameEnd": 42
+              },
+              "Params": {
+                "LeftParenPos": 42,
+                "RightParenPos": 51,
+                "Items": {
+                  "ListPos": 43,
+                  "ListEnd": 51,
+                  "HasDistinct": false,
+                  "Items": [
+                    {
+                      "Expr": {
+                        "Name": "a",
+                        "QuoteType": 1,
+                        "NamePos": 43,
+                        "NameEnd": 44
+                      },
+                      "Alias": null
+                    },
+                    {
+                      "Expr": {
+                        "LiteralPos": 46,
+                        "LiteralEnd": 51,
+                        "Literal": "x\ny"
+                      },
+                      "Alias": null
+                    }
+                  ]
+                },
+                "ColumnArgList": null
+              }
+            },
+            "Alias": null
+          },
+          "ColumnType": {
+            "Name": {
+              "Name": "minmax",
+              "QuoteType": 1,
+              "NamePos": 58,
+              "NameEnd": 64
+            }
+          },
+          "Granularity": {
+            "NumPos": 77,
+            "NumEnd": 78,
+            "Literal": "1",
+            "Base": 10
+          }
+        },
+        {
+          "IndexPos": 80,
+          "Name": {
+            "Ident": {
+              "Name": "j",
+              "QuoteType": 1,
+              "NamePos": 86,
+              "NameEnd": 87
+            },
+            "DotIdent": null
+          },
+          "ColumnExpr": {
+            "Expr": {
+              "Name": "multi\nline",
+              "QuoteType": 3,
+              "NamePos": 89,
+              "NameEnd": 99
+            },
+            "Alias": null
+          },
+          "ColumnType": {
+            "Name": {
+              "Name": "minmax",
+              "QuoteType": 1,
+              "NamePos": 106,
+              "NameEnd": 112
+            }
+          },
+          "Granularity": {
+            "NumPos": 125,
+            "NumEnd": 126,
+            "Literal": "1",
+            "Base": 10
+          }
+        }
+      ],
+      "AliasTable": null,
+      "TableFunction": null
+    },
+    "Engine": {
+      "EnginePos": 128,
+      "EngineEnd": 157,
+      "Name": "MergeTree",
+      "Params": null,
+      "PrimaryKey": null,
+      "PartitionBy": null,
+      "SampleBy": null,
+      "TTL": null,
+      "Settings": null,
+      "OrderBy": {
+        "OrderPos": 147,
+        "ListEnd": 157,
+        "Items": [
+          {
+            "OrderPos": 147,
+            "Expr": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 156,
+              "NameEnd": 157
+            },
+            "Alias": null,
+            "Direction": "",
+            "Fill": null
+          }
+        ],
+        "Interpolate": null
+      }
+    },
+    "SubQuery": null,
+    "TableFunction": null,
+    "HasTemporary": false,
+    "Comment": null
+  }
+]
