@@ -213,3 +213,29 @@ func mustParseOne(t *testing.T, sql string) Expr {
 	require.Len(t, stmts, 1)
 	return stmts[0]
 }
+
+// TestIntervalSignedValue covers a sign right after INTERVAL. Only the unit
+// tells `INTERVAL -1 DAY` apart from a column named interval minus one.
+func TestIntervalSignedValue(t *testing.T) {
+	for _, sql := range []string{
+		"SELECT INTERVAL -1 DAY",
+		"SELECT INTERVAL +1 DAY",
+		"SELECT INTERVAL -(a + 1) DAY",
+		"SELECT INTERVAL -1 DAY AS x",
+	} {
+		interval, ok := parseSelectItemExpr(t, sql).(*IntervalExpr)
+		require.True(t, ok, sql)
+		require.Equal(t, "DAY", interval.Unit.Name, sql)
+	}
+
+	for _, sql := range []string{
+		"SELECT interval - 1",
+		"SELECT interval + 1 AS day",
+		"SELECT interval - 1 FROM t",
+		"SELECT interval - 1 x FROM t",
+	} {
+		operation, ok := parseSelectItemExpr(t, sql).(*BinaryOperation)
+		require.True(t, ok, sql)
+		require.Equal(t, "interval", operation.LeftExpr.(*Ident).Name, sql)
+	}
+}

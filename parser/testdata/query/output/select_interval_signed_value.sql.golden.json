@@ -1,0 +1,573 @@
+[
+  {
+    "SelectPos": 0,
+    "StatementEnd": 75,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "IntervalPos": 7,
+          "Expr": {
+            "UnaryPos": 16,
+            "Kind": "-",
+            "Expr": {
+              "NumPos": 17,
+              "NumEnd": 18,
+              "Literal": "1",
+              "Base": 10
+            }
+          },
+          "Unit": {
+            "Name": "DAY",
+            "QuoteType": 1,
+            "NamePos": 19,
+            "NameEnd": 22
+          }
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "IntervalPos": 24,
+          "Expr": {
+            "UnaryPos": 33,
+            "Kind": "+",
+            "Expr": {
+              "NumPos": 34,
+              "NumEnd": 35,
+              "Literal": "1",
+              "Base": 10
+            }
+          },
+          "Unit": {
+            "Name": "DAY",
+            "QuoteType": 1,
+            "NamePos": 36,
+            "NameEnd": 39
+          }
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "IntervalPos": 41,
+          "Expr": {
+            "UnaryPos": 50,
+            "Kind": "-",
+            "Expr": {
+              "LeftParenPos": 51,
+              "RightParenPos": 57,
+              "Items": {
+                "ListPos": 52,
+                "ListEnd": 57,
+                "HasDistinct": false,
+                "Items": [
+                  {
+                    "Expr": {
+                      "LeftExpr": {
+                        "Name": "a",
+                        "QuoteType": 1,
+                        "NamePos": 52,
+                        "NameEnd": 53
+                      },
+                      "Operation": "+",
+                      "RightExpr": {
+                        "NumPos": 56,
+                        "NumEnd": 57,
+                        "Literal": "1",
+                        "Base": 10
+                      },
+                      "HasGlobal": false,
+                      "HasNot": false
+                    },
+                    "Alias": null
+                  }
+                ]
+              },
+              "ColumnArgList": null
+            }
+          },
+          "Unit": {
+            "Name": "HOUR",
+            "QuoteType": 1,
+            "NamePos": 59,
+            "NameEnd": 63
+          }
+        },
+        "Modifiers": [],
+        "Alias": {
+          "Name": "x",
+          "QuoteType": 1,
+          "NamePos": 67,
+          "NameEnd": 68
+        }
+      }
+    ],
+    "From": {
+      "FromPos": 69,
+      "Expr": {
+        "Table": {
+          "TablePos": 74,
+          "TableEnd": 75,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 74,
+              "NameEnd": 75
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 75,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 77,
+    "StatementEnd": 127,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "Name": "a",
+          "QuoteType": 1,
+          "NamePos": 84,
+          "NameEnd": 85
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": {
+      "FromPos": 86,
+      "Expr": {
+        "Table": {
+          "TablePos": 91,
+          "TableEnd": 92,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 91,
+              "NameEnd": 92
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 92,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": {
+      "WherePos": 93,
+      "Expr": {
+        "LeftExpr": {
+          "Name": "ts",
+          "QuoteType": 1,
+          "NamePos": 99,
+          "NameEnd": 101
+        },
+        "Operation": "\u003e",
+        "RightExpr": {
+          "LeftExpr": {
+            "Name": {
+              "Name": "now",
+              "QuoteType": 1,
+              "NamePos": 104,
+              "NameEnd": 107
+            },
+            "Params": {
+              "LeftParenPos": 107,
+              "RightParenPos": 108,
+              "Items": {
+                "ListPos": 108,
+                "ListEnd": 108,
+                "HasDistinct": false,
+                "Items": []
+              },
+              "ColumnArgList": null
+            }
+          },
+          "Operation": "+",
+          "RightExpr": {
+            "IntervalPos": 112,
+            "Expr": {
+              "UnaryPos": 121,
+              "Kind": "-",
+              "Expr": {
+                "NumPos": 122,
+                "NumEnd": 123,
+                "Literal": "7",
+                "Base": 10
+              }
+            },
+            "Unit": {
+              "Name": "DAY",
+              "QuoteType": 1,
+              "NamePos": 124,
+              "NameEnd": 127
+            }
+          },
+          "HasGlobal": false,
+          "HasNot": false
+        },
+        "HasGlobal": false,
+        "HasNot": false
+      }
+    },
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 129,
+    "StatementEnd": 192,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "Name": "a",
+          "QuoteType": 1,
+          "NamePos": 136,
+          "NameEnd": 137
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": {
+      "FromPos": 138,
+      "Expr": {
+        "Table": {
+          "TablePos": 143,
+          "TableEnd": 144,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 143,
+              "NameEnd": 144
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 144,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": {
+      "OrderPos": 145,
+      "ListEnd": 192,
+      "Items": [
+        {
+          "OrderPos": 145,
+          "Expr": {
+            "Name": "ts",
+            "QuoteType": 1,
+            "NamePos": 154,
+            "NameEnd": 156
+          },
+          "Alias": null,
+          "Direction": "DESC",
+          "Fill": {
+            "FillPos": 172,
+            "From": null,
+            "To": null,
+            "Step": {
+              "IntervalPos": 177,
+              "Expr": {
+                "UnaryPos": 186,
+                "Kind": "-",
+                "Expr": {
+                  "NumPos": 187,
+                  "NumEnd": 188,
+                  "Literal": "1",
+                  "Base": 10
+                }
+              },
+              "Unit": {
+                "Name": "DAY",
+                "QuoteType": 1,
+                "NamePos": 189,
+                "NameEnd": 192
+              }
+            },
+            "Staleness": null
+          }
+        }
+      ],
+      "Interpolate": null
+    },
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 194,
+    "StatementEnd": 255,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "LeftExpr": {
+            "Name": "interval",
+            "QuoteType": 1,
+            "NamePos": 201,
+            "NameEnd": 209
+          },
+          "Operation": "-",
+          "RightExpr": {
+            "NumPos": 212,
+            "NumEnd": 213,
+            "Literal": "1",
+            "Base": 10
+          },
+          "HasGlobal": false,
+          "HasNot": false
+        },
+        "Modifiers": [],
+        "Alias": null
+      },
+      {
+        "Expr": {
+          "LeftExpr": {
+            "Name": "interval",
+            "QuoteType": 1,
+            "NamePos": 215,
+            "NameEnd": 223
+          },
+          "Operation": "-",
+          "RightExpr": {
+            "NumPos": 226,
+            "NumEnd": 227,
+            "Literal": "1",
+            "Base": 10
+          },
+          "HasGlobal": false,
+          "HasNot": false
+        },
+        "Modifiers": [],
+        "Alias": {
+          "Name": "day",
+          "QuoteType": 1,
+          "NamePos": 231,
+          "NameEnd": 234
+        }
+      },
+      {
+        "Expr": {
+          "LeftExpr": {
+            "Name": "interval",
+            "QuoteType": 1,
+            "NamePos": 236,
+            "NameEnd": 244
+          },
+          "Operation": "+",
+          "RightExpr": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 247,
+            "NameEnd": 248
+          },
+          "HasGlobal": false,
+          "HasNot": false
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": {
+      "FromPos": 249,
+      "Expr": {
+        "Table": {
+          "TablePos": 254,
+          "TableEnd": 255,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 254,
+              "NameEnd": 255
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 255,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": null,
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null
+  },
+  {
+    "SelectPos": 257,
+    "StatementEnd": 295,
+    "With": null,
+    "Top": null,
+    "HasDistinct": false,
+    "DistinctOn": null,
+    "SelectItems": [
+      {
+        "Expr": {
+          "Name": "a",
+          "QuoteType": 1,
+          "NamePos": 264,
+          "NameEnd": 265
+        },
+        "Modifiers": [],
+        "Alias": null
+      }
+    ],
+    "From": {
+      "FromPos": 266,
+      "Expr": {
+        "Table": {
+          "TablePos": 271,
+          "TableEnd": 272,
+          "Alias": null,
+          "Expr": {
+            "Database": null,
+            "Table": {
+              "Name": "t",
+              "QuoteType": 1,
+              "NamePos": 271,
+              "NameEnd": 272
+            }
+          },
+          "HasFinal": false
+        },
+        "StatementEnd": 272,
+        "SampleRatio": null,
+        "HasFinal": false
+      }
+    },
+    "Window": null,
+    "Prewhere": null,
+    "Where": {
+      "WherePos": 273,
+      "Expr": {
+        "LeftExpr": {
+          "LeftExpr": {
+            "Name": "interval",
+            "QuoteType": 1,
+            "NamePos": 279,
+            "NameEnd": 287
+          },
+          "Operation": "-",
+          "RightExpr": {
+            "NumPos": 290,
+            "NumEnd": 291,
+            "Literal": "1",
+            "Base": 10
+          },
+          "HasGlobal": false,
+          "HasNot": false
+        },
+        "Operation": "\u003e",
+        "RightExpr": {
+          "NumPos": 294,
+          "NumEnd": 295,
+          "Literal": "2",
+          "Base": 10
+        },
+        "HasGlobal": false,
+        "HasNot": false
+      }
+    },
+    "GroupBy": null,
+    "WithTotal": false,
+    "Having": null,
+    "Qualify": null,
+    "OrderBy": null,
+    "LimitBy": null,
+    "Limit": null,
+    "Settings": null,
+    "Format": null,
+    "SetQuantifier": "",
+    "Union": null,
+    "Except": null,
+    "Intersect": null
+  }
+]
