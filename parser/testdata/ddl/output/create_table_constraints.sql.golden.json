@@ -1,0 +1,313 @@
+[
+  {
+    "CreatePos": 0,
+    "StatementEnd": 87,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 13,
+        "NameEnd": 14
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "TableSchema": {
+      "SchemaPos": 15,
+      "SchemaEnd": 56,
+      "Columns": [
+        {
+          "NamePos": 16,
+          "ColumnEnd": 23,
+          "Name": {
+            "Ident": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 16,
+              "NameEnd": 17
+            },
+            "DotIdent": null
+          },
+          "Type": {
+            "Name": {
+              "Name": "UInt8",
+              "QuoteType": 1,
+              "NamePos": 18,
+              "NameEnd": 23
+            }
+          },
+          "NotNull": null,
+          "Nullable": null,
+          "DefaultExpr": null,
+          "MaterializedExpr": null,
+          "AliasExpr": null,
+          "Codec": null,
+          "TTL": null,
+          "Comment": null,
+          "CompressionCodec": null
+        },
+        {
+          "ConstraintPos": 25,
+          "Constraint": {
+            "Name": "positive",
+            "QuoteType": 1,
+            "NamePos": 36,
+            "NameEnd": 44
+          },
+          "Expr": {
+            "LeftExpr": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 51,
+              "NameEnd": 52
+            },
+            "Operation": "\u003e",
+            "RightExpr": {
+              "NumPos": 55,
+              "NumEnd": 56,
+              "Literal": "0",
+              "Base": 10
+            },
+            "HasGlobal": false,
+            "HasNot": false
+          },
+          "Kind": "CHECK"
+        }
+      ],
+      "AliasTable": null,
+      "TableFunction": null
+    },
+    "Engine": {
+      "EnginePos": 58,
+      "EngineEnd": 87,
+      "Name": "MergeTree",
+      "Params": null,
+      "PrimaryKey": null,
+      "PartitionBy": null,
+      "SampleBy": null,
+      "TTL": null,
+      "Settings": null,
+      "OrderBy": {
+        "OrderPos": 77,
+        "ListEnd": 87,
+        "Items": [
+          {
+            "OrderPos": 77,
+            "Expr": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 86,
+              "NameEnd": 87
+            },
+            "Alias": null,
+            "Direction": "",
+            "Fill": null
+          }
+        ],
+        "Interpolate": null
+      }
+    },
+    "SubQuery": null,
+    "TableFunction": null,
+    "HasTemporary": false,
+    "Comment": null
+  },
+  {
+    "CreatePos": 89,
+    "StatementEnd": 229,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 102,
+        "NameEnd": 103
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "TableSchema": {
+      "SchemaPos": 104,
+      "SchemaEnd": 198,
+      "Columns": [
+        {
+          "NamePos": 105,
+          "ColumnEnd": 112,
+          "Name": {
+            "Ident": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 105,
+              "NameEnd": 106
+            },
+            "DotIdent": null
+          },
+          "Type": {
+            "Name": {
+              "Name": "UInt8",
+              "QuoteType": 1,
+              "NamePos": 107,
+              "NameEnd": 112
+            }
+          },
+          "NotNull": null,
+          "Nullable": null,
+          "DefaultExpr": null,
+          "MaterializedExpr": null,
+          "AliasExpr": null,
+          "Codec": null,
+          "TTL": null,
+          "Comment": null,
+          "CompressionCodec": null
+        },
+        {
+          "NamePos": 114,
+          "ColumnEnd": 121,
+          "Name": {
+            "Ident": {
+              "Name": "b",
+              "QuoteType": 1,
+              "NamePos": 114,
+              "NameEnd": 115
+            },
+            "DotIdent": null
+          },
+          "Type": {
+            "Name": {
+              "Name": "UInt8",
+              "QuoteType": 1,
+              "NamePos": 116,
+              "NameEnd": 121
+            }
+          },
+          "NotNull": null,
+          "Nullable": null,
+          "DefaultExpr": null,
+          "MaterializedExpr": null,
+          "AliasExpr": null,
+          "Codec": null,
+          "TTL": null,
+          "Comment": null,
+          "CompressionCodec": null
+        },
+        {
+          "ConstraintPos": 123,
+          "Constraint": {
+            "Name": "ordered",
+            "QuoteType": 1,
+            "NamePos": 134,
+            "NameEnd": 141
+          },
+          "Expr": {
+            "LeftExpr": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 149,
+              "NameEnd": 150
+            },
+            "Operation": "\u003c",
+            "RightExpr": {
+              "Name": "b",
+              "QuoteType": 1,
+              "NamePos": 153,
+              "NameEnd": 154
+            },
+            "HasGlobal": false,
+            "HasNot": false
+          },
+          "Kind": "ASSUME"
+        },
+        {
+          "ConstraintPos": 156,
+          "Constraint": {
+            "Name": "small",
+            "QuoteType": 1,
+            "NamePos": 167,
+            "NameEnd": 172
+          },
+          "Expr": {
+            "LeftExpr": {
+              "LeftExpr": {
+                "Name": "a",
+                "QuoteType": 1,
+                "NamePos": 179,
+                "NameEnd": 180
+              },
+              "Operation": "\u003c",
+              "RightExpr": {
+                "NumPos": 183,
+                "NumEnd": 186,
+                "Literal": "100",
+                "Base": 10
+              },
+              "HasGlobal": false,
+              "HasNot": false
+            },
+            "Operation": "AND",
+            "RightExpr": {
+              "LeftExpr": {
+                "Name": "b",
+                "QuoteType": 1,
+                "NamePos": 191,
+                "NameEnd": 192
+              },
+              "Operation": "\u003c",
+              "RightExpr": {
+                "NumPos": 195,
+                "NumEnd": 198,
+                "Literal": "100",
+                "Base": 10
+              },
+              "HasGlobal": false,
+              "HasNot": false
+            },
+            "HasGlobal": false,
+            "HasNot": false
+          },
+          "Kind": "CHECK"
+        }
+      ],
+      "AliasTable": null,
+      "TableFunction": null
+    },
+    "Engine": {
+      "EnginePos": 200,
+      "EngineEnd": 229,
+      "Name": "MergeTree",
+      "Params": null,
+      "PrimaryKey": null,
+      "PartitionBy": null,
+      "SampleBy": null,
+      "TTL": null,
+      "Settings": null,
+      "OrderBy": {
+        "OrderPos": 219,
+        "ListEnd": 229,
+        "Items": [
+          {
+            "OrderPos": 219,
+            "Expr": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 228,
+              "NameEnd": 229
+            },
+            "Alias": null,
+            "Direction": "",
+            "Fill": null
+          }
+        ],
+        "Interpolate": null
+      }
+    },
+    "SubQuery": null,
+    "TableFunction": null,
+    "HasTemporary": false,
+    "Comment": null
+  }
+]

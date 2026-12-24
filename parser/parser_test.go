@@ -190,6 +190,10 @@ func validFormatSQL(t *testing.T, sql string) {
 func TestParser_InvalidSyntax(t *testing.T) {
 	invalidSQLs := []string{
 		"SELECT",
+		// A CONSTRAINT needs CHECK or ASSUME and an expression, and has a name
+		"CREATE TABLE t (a UInt8, CONSTRAINT c ASSUME) ENGINE = MergeTree ORDER BY a",
+		"CREATE TABLE t (a UInt8, CONSTRAINT c a > 0) ENGINE = MergeTree ORDER BY a",
+		"CREATE TABLE t (a UInt8, CONSTRAINT ASSUME a > 0) ENGINE = MergeTree ORDER BY a",
 		"SELECT 1; SELECT",
 		"SELECT 1 /*",
 		"SELECT 1 +> 2",
