@@ -533,6 +533,13 @@ func (p *Parser) isSelectItemTerminatorKeyword() bool {
 	return p.matchClauseStarterKeyword()
 }
 
+// isIntervalBeforeSign reports whether the current token is INTERVAL and the
+// next one is '-' or '+'.
+func (p *Parser) isIntervalBeforeSign() bool {
+	return p.matchKeyword(KeywordInterval) &&
+		(p.peekTokenKind(TokenKindMinus) || p.peekTokenKind(TokenKindPlus))
+}
+
 func (p *Parser) parseColumnExpr(pos Pos) (Expr, error) { //nolint:funlen
 	// A keyword followed by a dot is unambiguously the left side of a
 	// qualified column reference, even when it is otherwise reserved (for
@@ -553,9 +560,14 @@ func (p *Parser) parseColumnExpr(pos Pos) (Expr, error) { //nolint:funlen
 	// is only valid in expression position, so it's applied inline here
 	// rather than in keywordIsSelectItemIdentifier (which is shared with the
 	// terminator/alias check).
-	if p.keywordIsSelectItemIdentifier() ||
-		(p.matchTokenKind(TokenKindKeyword) &&
-			(p.peekIsEndOfStatement() || p.peekIsExpressionContinuation())) {
+	//
+	// INTERVAL before a sign is the exception: `INTERVAL -1 DAY` and
+	// `interval - 1` look the same up to the unit, so the INTERVAL case below
+	// has to tell them apart.
+	if !p.isIntervalBeforeSign() &&
+		(p.keywordIsSelectItemIdentifier() ||
+			(p.matchTokenKind(TokenKindKeyword) &&
+				(p.peekIsEndOfStatement() || p.peekIsExpressionContinuation()))) {
 		return p.parseAnyKeyword()
 	}
 	switch {
