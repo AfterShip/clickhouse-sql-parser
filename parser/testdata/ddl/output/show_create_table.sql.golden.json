@@ -1,7 +1,7 @@
 [
   {
     "ShowPos": 0,
-    "StatementEnd": 26,
+    "StatementEnd": 25,
     "ShowType": "CREATE TABLE",
     "Target": {
       "Database": null,
