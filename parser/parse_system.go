@@ -155,21 +155,10 @@ func (p *Parser) parseSystemCtrlExpr(pos Pos) (*SystemCtrlExpr, error) {
 	var typ string
 	switch {
 	case p.tryConsumeKeywords(KeywordDistributed):
-		switch {
-		case p.matchKeyword(KeywordSends):
-			typ = "DISTRIBUTED SENDS"
-		case p.matchKeyword(KeywordFetches):
-			typ = "FETCHES"
-		case p.matchKeyword(KeywordMerges):
-			typ = "MERGES"
-		case p.matchKeyword(KeywordTtl):
-			typ = "TTL MERGES"
-			if err := p.expectKeyword(KeywordMerges); err != nil {
-				return nil, err
-			}
-		default:
-			return nil, fmt.Errorf("expected SENDS|FETCHES|MERGES|TTL")
+		if err := p.expectKeyword(KeywordSends); err != nil {
+			return nil, err
 		}
+		typ = "DISTRIBUTED SENDS"
 		cluster, err := p.parseTableIdentifier(p.Pos())
 		if err != nil {
 			return nil, err
@@ -336,6 +325,7 @@ func (p *Parser) parseSystemStmt(pos Pos) (*SystemStmt, error) {
 
 	var err error
 	var expr Expr
+	state := p.lexer.saveState()
 	switch {
 	case p.matchKeyword(KeywordFlush):
 		expr, err = p.parseSystemFlushExpr(p.Pos())
@@ -347,8 +337,19 @@ func (p *Parser) parseSystemStmt(pos Pos) (*SystemStmt, error) {
 		expr, err = p.parseSystemCtrlExpr(p.Pos())
 	case p.matchKeyword(KeywordDrop):
 		expr, err = p.parseSystemDropExpr(p.Pos())
-	default:
-		return nil, fmt.Errorf("expected FLUSH|RELOAD|SYNC|START|STOP")
+	}
+
+	// The commands above have arguments of their own. Every other command is SYSTEM, its words and an optional target,
+	// and it also wins over a command above when it reads more of the statement (SYSTEM FLUSH LOGS ON CLUSTER c).
+	specificState, specificEnd := p.lexer.saveState(), p.End()
+	p.lexer.restoreState(state)
+	if command, commandErr := p.parseSystemCommandExpr(p.Pos()); commandErr == nil && (expr == nil || err != nil || p.End() > specificEnd) {
+		expr, err = command, nil
+	} else {
+		p.lexer.restoreState(specificState)
+	}
+	if err == nil && expr == nil {
+		err = fmt.Errorf("expected a SYSTEM command, got %q", p.currentTokenString())
 	}
 	if err != nil {
 		return nil, err

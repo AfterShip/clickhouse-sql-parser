@@ -2665,6 +2665,22 @@ func (s *SubQuery) FormatSQL(formatter *Formatter) {
 	}
 }
 
+func (s *SystemCommandExpr) FormatSQL(formatter *Formatter) {
+	formatter.WriteString(s.Command)
+	if s.OnCluster != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(s.OnCluster)
+	}
+	if s.Target != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(s.Target)
+	}
+	if s.Name != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(s.Name)
+	}
+}
+
 func (s *SystemCtrlExpr) FormatSQL(formatter *Formatter) {
 	formatter.WriteString(s.Command)
 	formatter.WriteByte(whitespace)

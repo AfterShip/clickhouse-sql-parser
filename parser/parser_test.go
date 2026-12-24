@@ -195,6 +195,12 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"CREATE TABLE t (a UInt8, CONSTRAINT c a > 0) ENGINE = MergeTree ORDER BY a",
 		"CREATE TABLE t (a UInt8, CONSTRAINT ASSUME a > 0) ENGINE = MergeTree ORDER BY a",
 		"SELECT 1; SELECT",
+		// SYSTEM: a command takes only the target and ON CLUSTER it is defined with, ON CLUSTER comes before the target, and a name has no database
+		"SYSTEM STOP MERGES t ON CLUSTER c",
+		"SYSTEM STOP VIEW",
+		"SYSTEM CLEAR MARK CACHE t",
+		"SYSTEM ENABLE FAILPOINT d.x",
+		"SYSTEM NO SUCH COMMAND",
 		"SELECT 1 /*",
 		"SELECT 1 +> 2",
 		"SELECT * FROM",
