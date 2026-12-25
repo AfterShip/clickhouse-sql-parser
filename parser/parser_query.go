@@ -185,6 +185,24 @@ func (p *Parser) parseJoinType(_ Pos) []string {
 	switch {
 	case p.tryConsumeKeywords(KeywordCross): // cross join
 		modifiers = append(modifiers, KeywordCross)
+	case p.matchKeyword(KeywordPaste):
+		modifiers = append(modifiers, p.current().String)
+		_ = p.lexer.consumeToken()
+	case p.matchKeyword(KeywordNatural):
+		// NATURAL takes a join kind but no strictness, as on the server.
+		modifiers = append(modifiers, p.current().String)
+		_ = p.lexer.consumeToken()
+		if p.matchKeyword(KeywordInner) {
+			modifiers = append(modifiers, p.current().String)
+			_ = p.lexer.consumeToken()
+		} else if p.matchOneOfKeywords(KeywordLeft, KeywordRight, KeywordFull) {
+			modifiers = append(modifiers, p.current().String)
+			_ = p.lexer.consumeToken()
+			if p.matchKeyword(KeywordOuter) {
+				modifiers = append(modifiers, p.current().String)
+				_ = p.lexer.consumeToken()
+			}
+		}
 	case p.matchKeyword(KeywordAny), p.matchKeyword(KeywordAll):
 		modifiers = append(modifiers, p.current().String)
 		_ = p.lexer.consumeToken()
@@ -446,8 +464,8 @@ func (p *Parser) parseJoinExpr(pos Pos) (expr Expr, err error) {
 var tableAliasRestrictedKeywords = NewSet(
 	KeywordAll, KeywordAnti, KeywordAny, KeywordArray, KeywordAsof,
 	KeywordFinal, KeywordFull, KeywordGlobal, KeywordIntersect, KeywordJoin,
-	KeywordLeft, KeywordLocal, KeywordQualify, KeywordRight, KeywordSample,
-	KeywordSemi,
+	KeywordLeft, KeywordLocal, KeywordNatural, KeywordPaste, KeywordQualify,
+	KeywordRight, KeywordSample, KeywordSemi,
 )
 
 // matchTableAliasWithoutAs reports whether the current token aliases table
