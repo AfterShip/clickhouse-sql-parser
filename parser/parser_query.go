@@ -420,6 +420,17 @@ func (p *Parser) parseJoinRightExpr(pos Pos) (expr Expr, err error) {
 	if err != nil {
 		return nil, err
 	}
+	// NATURAL derives its keys and PASTE matches rows by position, so neither
+	// takes a predicate.
+	if i := slices.IndexFunc(modifiers, func(modifier string) bool {
+		return strings.EqualFold(modifier, KeywordNatural) || strings.EqualFold(modifier, KeywordPaste)
+	}); i >= 0 && p.matchOneOfKeywords(KeywordOn, KeywordUsing) {
+		return nil, &ParseError{
+			Pos: p.Pos(),
+			Got: p.current(),
+			Msg: fmt.Sprintf("%s JOIN does not take %s", strings.ToUpper(modifiers[i]), strings.ToUpper(p.current().String)),
+		}
+	}
 	constrains, err := p.tryParseJoinConstraints(p.Pos())
 	if err != nil {
 		return nil, err
