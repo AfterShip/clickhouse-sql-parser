@@ -359,6 +359,9 @@ type ColumnExprList struct {
 	ListEnd     Pos
 	HasDistinct bool
 	Items       []Expr
+	// HasTrailingComma is set when a comma follows the only item. In parentheses
+	// it makes a one-element tuple: `(1,)` is tuple(1), while `(1)` is 1.
+	HasTrailingComma bool `json:",omitempty"`
 }
 
 func (c *ColumnExprList) Pos() Pos {

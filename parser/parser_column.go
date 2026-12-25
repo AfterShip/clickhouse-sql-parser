@@ -737,6 +737,8 @@ func (p *Parser) parseColumnExprListWithTerm(term TokenKind, pos Pos) (*ColumnEx
 	columnList := make([]Expr, 0)
 	for !p.lexer.isEOF() || p.current() != nil {
 		if term != "" && p.matchTokenKind(term) {
+			// Only a comma leads back here with an item already parsed.
+			columnExprList.HasTrailingComma = len(columnList) == 1
 			break
 		}
 		columnExpr, err := p.parseColumnsExpr(p.Pos())
