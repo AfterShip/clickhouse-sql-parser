@@ -2208,6 +2208,9 @@ func (o *OrderExpr) FormatSQL(formatter *Formatter) {
 func (f *ParamExprList) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("(")
 	formatter.WriteExpr(f.Items)
+	if f.Items.HasTrailingComma {
+		formatter.WriteByte(',')
+	}
 	formatter.WriteString(")")
 	if f.ColumnArgList != nil {
 		formatter.WriteExpr(f.ColumnArgList)
