@@ -185,6 +185,24 @@ func (p *Parser) parseJoinType(_ Pos) []string {
 	switch {
 	case p.tryConsumeKeywords(KeywordCross): // cross join
 		modifiers = append(modifiers, KeywordCross)
+	case p.matchKeyword(KeywordPaste):
+		modifiers = append(modifiers, p.current().String)
+		_ = p.lexer.consumeToken()
+	case p.matchKeyword(KeywordNatural):
+		// NATURAL takes a join kind but no strictness, as on the server.
+		modifiers = append(modifiers, p.current().String)
+		_ = p.lexer.consumeToken()
+		if p.matchKeyword(KeywordInner) {
+			modifiers = append(modifiers, p.current().String)
+			_ = p.lexer.consumeToken()
+		} else if p.matchOneOfKeywords(KeywordLeft, KeywordRight, KeywordFull) {
+			modifiers = append(modifiers, p.current().String)
+			_ = p.lexer.consumeToken()
+			if p.matchKeyword(KeywordOuter) {
+				modifiers = append(modifiers, p.current().String)
+				_ = p.lexer.consumeToken()
+			}
+		}
 	case p.matchKeyword(KeywordAny), p.matchKeyword(KeywordAll):
 		modifiers = append(modifiers, p.current().String)
 		_ = p.lexer.consumeToken()
@@ -402,6 +420,17 @@ func (p *Parser) parseJoinRightExpr(pos Pos) (expr Expr, err error) {
 	if err != nil {
 		return nil, err
 	}
+	// NATURAL derives its keys and PASTE matches rows by position, so neither
+	// takes a predicate.
+	if i := slices.IndexFunc(modifiers, func(modifier string) bool {
+		return strings.EqualFold(modifier, KeywordNatural) || strings.EqualFold(modifier, KeywordPaste)
+	}); i >= 0 && p.matchOneOfKeywords(KeywordOn, KeywordUsing) {
+		return nil, &ParseError{
+			Pos: p.Pos(),
+			Got: p.current(),
+			Msg: fmt.Sprintf("%s JOIN does not take %s", strings.ToUpper(modifiers[i]), strings.ToUpper(p.current().String)),
+		}
+	}
 	constrains, err := p.tryParseJoinConstraints(p.Pos())
 	if err != nil {
 		return nil, err
@@ -446,8 +475,8 @@ func (p *Parser) parseJoinExpr(pos Pos) (expr Expr, err error) {
 var tableAliasRestrictedKeywords = NewSet(
 	KeywordAll, KeywordAnti, KeywordAny, KeywordArray, KeywordAsof,
 	KeywordFinal, KeywordFull, KeywordGlobal, KeywordIntersect, KeywordJoin,
-	KeywordLeft, KeywordLocal, KeywordQualify, KeywordRight, KeywordSample,
-	KeywordSemi,
+	KeywordLeft, KeywordLocal, KeywordNatural, KeywordPaste, KeywordQualify,
+	KeywordRight, KeywordSample, KeywordSemi,
 )
 
 // matchTableAliasWithoutAs reports whether the current token aliases table
