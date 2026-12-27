@@ -253,7 +253,7 @@ func (d *DictionarySourceClause) Accept(visitor ASTVisitor) error {
 type DictionaryArgExpr struct {
 	ArgPos Pos
 	Name   *Ident
-	Value  Expr // can be Ident with optional parentheses or literal, nil for a nested argument list
+	Value  Expr // can be Ident, FunctionExpr or literal, nil for a nested argument list
 	// Args holds a nested argument list such as CREDENTIALS(USER 'u' PASSWORD 'p').
 	Args []*DictionaryArgExpr
 	// LParenPos tells a nested list apart from a value: it is only set when the

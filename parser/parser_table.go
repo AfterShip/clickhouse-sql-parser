@@ -2747,14 +2747,15 @@ func (p *Parser) parseDictionaryArgExpr(pos Pos) (*DictionaryArgExpr, error) {
 		if err != nil {
 			return nil, err
 		}
-		// Check if it's followed by optional parentheses
+		// A function call such as DB currentDatabase()
 		if p.matchTokenKind(TokenKindLParen) {
-			_ = p.lexer.consumeToken() // consume (
-			if err := p.expectTokenKind(TokenKindRParen); err != nil {
+			params, err := p.parseFunctionParams(p.Pos())
+			if err != nil {
 				return nil, err
 			}
 			value = &FunctionExpr{
-				Name: ident,
+				Name:   ident,
+				Params: params,
 			}
 		} else {
 			value = ident
