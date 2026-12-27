@@ -198,6 +198,9 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT 1 /*",
 		"SELECT 1 +> 2",
 		"SELECT * FROM",
+		"SELECT * FROM a JOIN b ON",
+		"SELECT * FROM a JOIN b ON , c",
+		"SELECT * FROM a JOIN b ON a.x = b.x,",
 		// PARTITION BY belongs to INSERT INTO FUNCTION only, before any column list; SETTINGS comes once, after it, and both need data after them
 		"INSERT INTO t PARTITION BY a SELECT 1",
 		"INSERT INTO t SETTINGS a = 1 SETTINGS b = 2 VALUES (1)",

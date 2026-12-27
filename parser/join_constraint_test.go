@@ -29,3 +29,30 @@ func TestNaturalAndPasteJoinRejectConstraints(t *testing.T) {
 		})
 	}
 }
+
+func TestJoinConstraintBeforeComma(t *testing.T) {
+	for _, tc := range []struct {
+		sql        string
+		constraint string
+		formatted  string
+	}{
+		{"SELECT * FROM a JOIN b ON a.x = b.x, c", "ON a.x = b.x", "SELECT * FROM a JOIN b ON a.x = b.x,c"},
+		{"SELECT * FROM a JOIN b USING (x), c", "USING x", "SELECT * FROM a JOIN b USING (x),c"},
+		{"SELECT * FROM a JOIN b USING (x, y), c", "USING x, y", "SELECT * FROM a JOIN b USING (x, y),c"},
+	} {
+		t.Run(tc.sql, func(t *testing.T) {
+			join := parseOneStmt(t, tc.sql).(*SelectQuery).From.Expr.(*JoinExpr).Right.(*JoinExpr)
+			require.Equal(t, tc.constraint, Format(join.Constraints))
+			require.Equal(t, "c", Format(join.Right))
+
+			formatted := Format(parseOneStmt(t, tc.sql))
+			require.Equal(t, tc.formatted, formatted)
+			require.Equal(t, formatted, Format(parseOneStmt(t, formatted)))
+		})
+	}
+
+	// without brackets every name after USING is a column
+	join := parseOneStmt(t, "SELECT * FROM a JOIN b USING x, c").(*SelectQuery).From.Expr.(*JoinExpr).Right.(*JoinExpr)
+	require.Equal(t, "USING x, c", Format(join.Constraints))
+	require.Nil(t, join.Right)
+}
