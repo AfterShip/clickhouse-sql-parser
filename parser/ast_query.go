@@ -8,6 +8,15 @@ const (
 	OrderDirectionDesc OrderDirection = "DESC"
 )
 
+// NullsOrder says where ORDER BY puts NULL and NaN values. It is empty when the
+// query does not say.
+type NullsOrder string
+
+const (
+	NullsOrderFirst NullsOrder = "FIRST"
+	NullsOrderLast  NullsOrder = "LAST"
+)
+
 type SetQuantifier string
 
 const (
@@ -194,7 +203,10 @@ type OrderExpr struct {
 	Expr      Expr
 	Alias     *Ident
 	Direction OrderDirection
-	Fill      *Fill // optional WITH FILL clause
+	Nulls     NullsOrder     `json:",omitempty"` // optional NULLS FIRST or NULLS LAST
+	NullsEnd  Pos            `json:",omitempty"`
+	Collate   *StringLiteral `json:",omitempty"` // optional COLLATE 'locale'
+	Fill      *Fill          // optional WITH FILL clause
 }
 
 func (o *OrderExpr) Pos() Pos {
@@ -204,6 +216,12 @@ func (o *OrderExpr) Pos() Pos {
 func (o *OrderExpr) End() Pos {
 	if o.Fill != nil {
 		return o.Fill.End()
+	}
+	if o.Collate != nil {
+		return o.Collate.End()
+	}
+	if o.Nulls != "" {
+		return o.NullsEnd
 	}
 	if o.Alias != nil {
 		return o.Alias.End()
@@ -219,6 +237,11 @@ func (o *OrderExpr) Accept(visitor ASTVisitor) error {
 	}
 	if o.Alias != nil {
 		if err := o.Alias.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if o.Collate != nil {
+		if err := o.Collate.Accept(visitor); err != nil {
 			return err
 		}
 	}

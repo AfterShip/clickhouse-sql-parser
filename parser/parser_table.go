@@ -1042,6 +1042,9 @@ func (p *Parser) tryParseTableOrderByClause(pos Pos) (*OrderByClause, error) {
 	if err != nil {
 		return nil, err
 	}
+	if sortingKey.Nulls != "" || sortingKey.Collate != nil {
+		return nil, errors.New("a sorting key does not take NULLS or COLLATE")
+	}
 	return &OrderByClause{
 		OrderPos: pos,
 		ListEnd:  sortingKey.End(),
@@ -1131,6 +1134,28 @@ func (p *Parser) parseOrderExpr(pos Pos) (*OrderExpr, error) {
 		_ = p.lexer.consumeToken()
 	}
 
+	var nulls NullsOrder
+	var nullsEnd Pos
+	if p.tryConsumeKeywords(KeywordNulls) {
+		nullsEnd = p.End()
+		switch {
+		case p.tryConsumeKeywords(KeywordFirst):
+			nulls = NullsOrderFirst
+		case p.tryConsumeKeywords(KeywordLast):
+			nulls = NullsOrderLast
+		default:
+			return nil, fmt.Errorf("expected FIRST or LAST after NULLS, got %s", p.currentTokenKind())
+		}
+	}
+
+	var collate *StringLiteral
+	if p.tryConsumeKeywords(KeywordCollate) {
+		collate, err = p.parseString(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+	}
+
 	// Parse optional WITH FILL clause
 	var fill *Fill
 	if p.tryConsumeKeywords(KeywordWith, KeywordFill) {
@@ -1146,6 +1171,9 @@ func (p *Parser) parseOrderExpr(pos Pos) (*OrderExpr, error) {
 		Alias:     alias,
 		Expr:      columnExpr,
 		Direction: direction,
+		Nulls:     nulls,
+		NullsEnd:  nullsEnd,
+		Collate:   collate,
 		Fill:      fill,
 	}, nil
 }

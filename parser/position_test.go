@@ -177,3 +177,14 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.Union.End(), root.End())
 }
+
+func TestOrderByNullsAndCollateEnd(t *testing.T) {
+	for _, sql := range []string{
+		"SELECT a FROM t ORDER BY a NULLS FIRST",
+		"SELECT a FROM t ORDER BY a DESC NULLS LAST",
+		"SELECT a FROM t ORDER BY a NULLS LAST COLLATE 'en'",
+	} {
+		items := parseOneStmt(t, sql).(*SelectQuery).OrderBy.Items
+		require.Equal(t, Pos(len(sql)), items[len(items)-1].End(), sql)
+	}
+}
