@@ -153,6 +153,7 @@ const (
 	KeywordName         = "NAME"
 	KeywordNamed        = "NAMED"
 	KeywordNan_sql      = "NAN_SQL"
+	KeywordNatural      = "NATURAL"
 	KeywordNo           = "NO"
 	KeywordNone         = "NONE"
 	KeywordNot          = "NOT"
@@ -171,6 +172,7 @@ const (
 	KeywordOverlay      = "OVERLAY"
 	KeywordOverlayUTF8  = "OVERLAYUTF8"
 	KeywordPartition    = "PARTITION"
+	KeywordPaste        = "PASTE"
 	KeywordPermanently  = "PERMANENTLY"
 	KeywordPlacing      = "PLACING"
 	KeywordPipeline     = "PIPELINE"
@@ -545,6 +547,7 @@ var keywords = NewSet(
 	KeywordName,
 	KeywordNamed,
 	KeywordNan_sql,
+	KeywordNatural,
 	KeywordNo,
 	KeywordNone,
 	KeywordNot,
@@ -563,6 +566,7 @@ var keywords = NewSet(
 	KeywordOverlay,
 	KeywordOverlayUTF8,
 	KeywordPartition,
+	KeywordPaste,
 	KeywordPermanently,
 	KeywordPipeline,
 	KeywordPlacing,
