@@ -99,7 +99,7 @@ type TableIndex struct {
 	Name        *NestedIdentifier
 	ColumnExpr  *ColumnExpr
 	ColumnType  Expr
-	Granularity *NumberLiteral
+	Granularity *NumberLiteral // nil when GRANULARITY is omitted
 }
 
 func (a *TableIndex) Pos() Pos {
@@ -107,6 +107,9 @@ func (a *TableIndex) Pos() Pos {
 }
 
 func (a *TableIndex) End() Pos {
+	if a.Granularity == nil {
+		return a.ColumnType.End()
+	}
 	return a.Granularity.End()
 }
 
@@ -122,8 +125,10 @@ func (a *TableIndex) Accept(visitor ASTVisitor) error {
 	if err := a.ColumnType.Accept(visitor); err != nil {
 		return err
 	}
-	if err := a.Granularity.Accept(visitor); err != nil {
-		return err
+	if a.Granularity != nil {
+		if err := a.Granularity.Accept(visitor); err != nil {
+			return err
+		}
 	}
 	return visitor.VisitTableIndex(a)
 }
