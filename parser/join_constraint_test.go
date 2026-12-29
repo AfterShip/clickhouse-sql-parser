@@ -56,3 +56,13 @@ func TestJoinConstraintBeforeComma(t *testing.T) {
 	require.Equal(t, "USING x, c", Format(join.Constraints))
 	require.Nil(t, join.Right)
 }
+
+func TestNamedTableArgumentKeepsQuotes(t *testing.T) {
+	for _, sql := range []string{
+		`SELECT * FROM v("a-b"=1)`,
+		"SELECT * FROM v(`a-b`=1)",
+		`SELECT * FROM l JOIN r ON l.k = r.k,v("a-b"=1)`,
+	} {
+		require.Equal(t, sql, Format(parseOneStmt(t, sql)))
+	}
+}
