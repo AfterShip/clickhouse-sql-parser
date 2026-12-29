@@ -1614,7 +1614,7 @@
   },
   {
     "SelectPos": 712,
-    "StatementEnd": 759,
+    "StatementEnd": 755,
     "With": null,
     "Top": null,
     "HasDistinct": false,
@@ -1663,7 +1663,7 @@
     "Qualify": null,
     "OrderBy": {
       "OrderPos": 728,
-      "ListEnd": 759,
+      "ListEnd": 755,
       "Items": [
         {
           "OrderPos": 728,
@@ -1676,7 +1676,7 @@
           "Alias": null,
           "Direction": "",
           "Fill": {
-            "FillPos": 755,
+            "FillPos": 751,
             "From": null,
             "To": null,
             "Step": null,
@@ -1759,11 +1759,11 @@
           "Alias": null,
           "Direction": "",
           "Fill": {
-            "FillPos": 801,
+            "FillPos": 796,
             "From": null,
             "To": null,
             "Step": {
-              "NumPos": 801,
+              "NumPos": 806,
               "NumEnd": 807,
               "Literal": "1",
               "Base": 10

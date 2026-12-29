@@ -1397,6 +1397,9 @@ func (p *Parser) parseSelectStmt(pos Pos) (*SelectQuery, error) { // nolint: fun
 		return nil, err
 	}
 	if orderBy != nil {
+		if err := checkOrderByAll(orderBy); err != nil {
+			return nil, err
+		}
 		statementEnd = orderBy.End()
 	}
 

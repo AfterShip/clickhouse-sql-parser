@@ -183,8 +183,22 @@ func TestOrderByNullsAndCollateEnd(t *testing.T) {
 		"SELECT a FROM t ORDER BY a NULLS FIRST",
 		"SELECT a FROM t ORDER BY a DESC NULLS LAST",
 		"SELECT a FROM t ORDER BY a NULLS LAST COLLATE 'en'",
+		"SELECT a FROM t ORDER BY a WITH FILL",
+		"SELECT a FROM t ORDER BY a NULLS LAST WITH FILL",
 	} {
-		items := parseOneStmt(t, sql).(*SelectQuery).OrderBy.Items
+		query := parseOneStmt(t, sql).(*SelectQuery)
+		items := query.OrderBy.Items
 		require.Equal(t, Pos(len(sql)), items[len(items)-1].End(), sql)
+		require.Equal(t, Pos(len(sql)), query.OrderBy.End(), sql)
+		require.Equal(t, Pos(len(sql)), query.End(), sql)
 	}
+}
+
+func TestWithFillPositions(t *testing.T) {
+	sql := "SELECT a FROM t ORDER BY a WITH FILL FROM 1 TO 5 STEP 2"
+	fill := parseOneStmt(t, sql).(*SelectQuery).OrderBy.Items[0].(*OrderExpr).Fill
+	require.Equal(t, "FILL FROM 1 TO 5 STEP 2", sql[fill.Pos():fill.End()])
+	require.Equal(t, "1", sql[fill.From.Pos():fill.From.End()])
+	require.Equal(t, "5", sql[fill.To.Pos():fill.To.End()])
+	require.Equal(t, "2", sql[fill.Step.Pos():fill.Step.End()])
 }
