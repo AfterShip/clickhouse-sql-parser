@@ -1,0 +1,415 @@
+[
+  {
+    "CreatePos": 0,
+    "StatementEnd": 196,
+    "OrReplace": false,
+    "Name": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 13,
+        "NameEnd": 14
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "TableSchema": {
+      "SchemaPos": 15,
+      "SchemaEnd": 165,
+      "Columns": [
+        {
+          "NamePos": 19,
+          "ColumnEnd": 27,
+          "Name": {
+            "Ident": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 19,
+              "NameEnd": 20
+            },
+            "DotIdent": null
+          },
+          "Type": {
+            "Name": {
+              "Name": "UInt64",
+              "QuoteType": 1,
+              "NamePos": 21,
+              "NameEnd": 27
+            }
+          },
+          "NotNull": null,
+          "Nullable": null,
+          "DefaultExpr": null,
+          "MaterializedExpr": null,
+          "AliasExpr": null,
+          "Codec": null,
+          "TTL": null,
+          "Comment": null,
+          "CompressionCodec": null
+        },
+        {
+          "NamePos": 31,
+          "ColumnEnd": 39,
+          "Name": {
+            "Ident": {
+              "Name": "s",
+              "QuoteType": 1,
+              "NamePos": 31,
+              "NameEnd": 32
+            },
+            "DotIdent": null
+          },
+          "Type": {
+            "Name": {
+              "Name": "String",
+              "QuoteType": 1,
+              "NamePos": 33,
+              "NameEnd": 39
+            }
+          },
+          "NotNull": null,
+          "Nullable": null,
+          "DefaultExpr": null,
+          "MaterializedExpr": null,
+          "AliasExpr": null,
+          "Codec": null,
+          "TTL": null,
+          "Comment": null,
+          "CompressionCodec": null
+        },
+        {
+          "IndexPos": 43,
+          "Name": {
+            "Ident": {
+              "Name": "a_idx",
+              "QuoteType": 1,
+              "NamePos": 49,
+              "NameEnd": 54
+            },
+            "DotIdent": null
+          },
+          "ColumnExpr": {
+            "Expr": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 55,
+              "NameEnd": 56
+            },
+            "Alias": null
+          },
+          "ColumnType": {
+            "Name": {
+              "Name": "minmax",
+              "QuoteType": 1,
+              "NamePos": 62,
+              "NameEnd": 68
+            }
+          },
+          "Granularity": null
+        },
+        {
+          "IndexPos": 72,
+          "Name": {
+            "Ident": {
+              "Name": "s_idx",
+              "QuoteType": 1,
+              "NamePos": 78,
+              "NameEnd": 83
+            },
+            "DotIdent": null
+          },
+          "ColumnExpr": {
+            "Expr": {
+              "Name": {
+                "Name": "lower",
+                "QuoteType": 1,
+                "NamePos": 84,
+                "NameEnd": 89
+              },
+              "Params": {
+                "LeftParenPos": 89,
+                "RightParenPos": 91,
+                "Items": {
+                  "ListPos": 90,
+                  "ListEnd": 91,
+                  "HasDistinct": false,
+                  "Items": [
+                    {
+                      "Expr": {
+                        "Name": "s",
+                        "QuoteType": 1,
+                        "NamePos": 90,
+                        "NameEnd": 91
+                      },
+                      "Alias": null
+                    }
+                  ]
+                },
+                "ColumnArgList": null
+              }
+            },
+            "Alias": null
+          },
+          "ColumnType": {
+            "LeftParenPos": 109,
+            "RightParenPos": 118,
+            "Name": {
+              "Name": "tokenbf_v1",
+              "QuoteType": 1,
+              "NamePos": 98,
+              "NameEnd": 108
+            },
+            "Params": [
+              {
+                "NumPos": 109,
+                "NumEnd": 112,
+                "Literal": "256",
+                "Base": 10
+              },
+              {
+                "NumPos": 114,
+                "NumEnd": 115,
+                "Literal": "2",
+                "Base": 10
+              },
+              {
+                "NumPos": 117,
+                "NumEnd": 118,
+                "Literal": "0",
+                "Base": 10
+              }
+            ]
+          },
+          "Granularity": null
+        },
+        {
+          "IndexPos": 123,
+          "Name": {
+            "Ident": {
+              "Name": "a_set",
+              "QuoteType": 1,
+              "NamePos": 129,
+              "NameEnd": 134
+            },
+            "DotIdent": null
+          },
+          "ColumnExpr": {
+            "Expr": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 135,
+              "NameEnd": 136
+            },
+            "Alias": null
+          },
+          "ColumnType": {
+            "LeftParenPos": 146,
+            "RightParenPos": 149,
+            "Name": {
+              "Name": "set",
+              "QuoteType": 1,
+              "NamePos": 142,
+              "NameEnd": 145
+            },
+            "Params": [
+              {
+                "NumPos": 146,
+                "NumEnd": 149,
+                "Literal": "100",
+                "Base": 10
+              }
+            ]
+          },
+          "Granularity": {
+            "NumPos": 163,
+            "NumEnd": 164,
+            "Literal": "4",
+            "Base": 10
+          }
+        }
+      ],
+      "AliasTable": null,
+      "TableFunction": null
+    },
+    "Engine": {
+      "EnginePos": 167,
+      "EngineEnd": 196,
+      "Name": "MergeTree",
+      "Params": null,
+      "PrimaryKey": null,
+      "PartitionBy": null,
+      "SampleBy": null,
+      "TTL": null,
+      "Settings": null,
+      "OrderBy": {
+        "OrderPos": 186,
+        "ListEnd": 196,
+        "Items": [
+          {
+            "OrderPos": 186,
+            "Expr": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 195,
+              "NameEnd": 196
+            },
+            "Alias": null,
+            "Direction": "",
+            "Fill": null
+          }
+        ],
+        "Interpolate": null
+      }
+    },
+    "SubQuery": null,
+    "TableFunction": null,
+    "HasTemporary": false,
+    "Comment": null
+  },
+  {
+    "AlterPos": 198,
+    "StatementEnd": 241,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 210,
+        "NameEnd": 211
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AddPos": 212,
+        "StatementEnd": 241,
+        "Index": {
+          "IndexPos": 216,
+          "Name": {
+            "Ident": {
+              "Name": "b_idx",
+              "QuoteType": 1,
+              "NamePos": 222,
+              "NameEnd": 227
+            },
+            "DotIdent": null
+          },
+          "ColumnExpr": {
+            "Expr": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 228,
+              "NameEnd": 229
+            },
+            "Alias": null
+          },
+          "ColumnType": {
+            "Name": {
+              "Name": "minmax",
+              "QuoteType": 1,
+              "NamePos": 235,
+              "NameEnd": 241
+            }
+          },
+          "Granularity": null
+        },
+        "IfNotExists": false,
+        "After": null
+      }
+    ],
+    "Settings": null
+  },
+  {
+    "AlterPos": 243,
+    "StatementEnd": 352,
+    "TableIdentifier": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 255,
+        "NameEnd": 256
+      }
+    },
+    "OnCluster": null,
+    "AlterExprs": [
+      {
+        "AddPos": 257,
+        "StatementEnd": 324,
+        "Index": {
+          "IndexPos": 261,
+          "Name": {
+            "Ident": {
+              "Name": "c_idx",
+              "QuoteType": 1,
+              "NamePos": 281,
+              "NameEnd": 286
+            },
+            "DotIdent": null
+          },
+          "ColumnExpr": {
+            "Expr": {
+              "Name": "a",
+              "QuoteType": 1,
+              "NamePos": 287,
+              "NameEnd": 288
+            },
+            "Alias": null
+          },
+          "ColumnType": {
+            "LeftParenPos": 307,
+            "RightParenPos": 311,
+            "Name": {
+              "Name": "bloom_filter",
+              "QuoteType": 1,
+              "NamePos": 294,
+              "NameEnd": 306
+            },
+            "Params": [
+              {
+                "NumPos": 307,
+                "NumEnd": 311,
+                "Literal": "0.01",
+                "Base": 10
+              }
+            ]
+          },
+          "Granularity": null
+        },
+        "IfNotExists": true,
+        "After": {
+          "Ident": {
+            "Name": "a_idx",
+            "QuoteType": 1,
+            "NamePos": 319,
+            "NameEnd": 324
+          },
+          "DotIdent": null
+        }
+      }
+    ],
+    "Settings": {
+      "SettingsPos": 325,
+      "ListEnd": 352,
+      "Items": [
+        {
+          "SettingsPos": 334,
+          "Name": {
+            "Name": "mutations_sync",
+            "QuoteType": 1,
+            "NamePos": 334,
+            "NameEnd": 348
+          },
+          "Expr": {
+            "NumPos": 351,
+            "NumEnd": 352,
+            "Literal": "1",
+            "Base": 10
+          }
+        }
+      ]
+    }
+  }
+]

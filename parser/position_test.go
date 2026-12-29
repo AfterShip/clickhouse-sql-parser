@@ -177,3 +177,11 @@ func TestSelectQuerySpanContainsSetOperations(t *testing.T) {
 	require.LessOrEqual(t, root.Intersect.End(), root.End())
 	require.LessOrEqual(t, root.Intersect.Union.End(), root.End())
 }
+
+func TestTableIndexWithoutGranularityEnd(t *testing.T) {
+	sql := "ALTER TABLE t ADD INDEX i a TYPE minmax"
+	index := parseOneStmt(t, sql).(*AlterTable).AlterExprs[0].(*AlterTableAddIndex).Index
+	require.Nil(t, index.Granularity)
+	require.Equal(t, Pos(len(sql)), index.End())
+	require.True(t, Walk(index, func(Expr) bool { return true }))
+}

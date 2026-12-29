@@ -2855,10 +2855,10 @@ func (a *TableIndex) formatDefinition(formatter *Formatter) {
 	formatter.WriteString("TYPE")
 	formatter.WriteByte(whitespace)
 	formatter.WriteExpr(a.ColumnType)
-	formatter.WriteByte(whitespace)
-	formatter.WriteString("GRANULARITY")
-	formatter.WriteByte(whitespace)
-	formatter.WriteExpr(a.Granularity)
+	if a.Granularity != nil {
+		formatter.WriteString(" GRANULARITY ")
+		formatter.WriteExpr(a.Granularity)
+	}
 }
 
 func (t *TableProjection) FormatSQL(formatter *Formatter) {
