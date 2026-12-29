@@ -280,7 +280,8 @@ func (p *Parser) parseJoinType(_ Pos) []string {
 
 func (p *Parser) parseJoinTableExpr(_ Pos) (Expr, error) {
 	switch {
-	case p.matchTokenKind(TokenKindIdent), p.matchTokenKind(TokenKindString), p.matchTokenKind(TokenKindLParen):
+	case p.matchTokenKind(TokenKindIdent), p.matchTokenKind(TokenKindString), p.matchTokenKind(TokenKindLParen),
+		p.isFormatTableFunction():
 		tableExpr, err := p.parseTableExpr(p.Pos())
 		if err != nil {
 			return nil, err
@@ -505,10 +506,30 @@ func (p *Parser) matchTableAliasWithoutAs(table Expr) bool {
 	}
 }
 
+// isFormatTableFunction reports whether the current token starts a call of the
+// format table function. FORMAT is reserved for the output clause, which takes a
+// format name instead of a bracket.
+func (p *Parser) isFormatTableFunction() bool {
+	return p.matchKeyword(KeywordFormat) && p.peekTokenKind(TokenKindLParen)
+}
+
 func (p *Parser) parseTableExpr(pos Pos) (*TableExpr, error) {
 	var expr Expr
 	var err error
 	switch {
+	case p.isFormatTableFunction():
+		name, err := p.parseAnyKeyword()
+		if err != nil {
+			return nil, err
+		}
+		tableArgs, err := p.parseTableArgList(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+		expr = &TableFunctionExpr{
+			Name: name,
+			Args: tableArgs,
+		}
 	case p.matchTokenKind(TokenKindString), p.matchTokenKind(TokenKindIdent):
 		// table name
 		tableIdentifier, err := p.parseTableIdentifier(p.Pos())

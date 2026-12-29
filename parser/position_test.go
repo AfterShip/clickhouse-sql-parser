@@ -202,3 +202,11 @@ func TestWithFillPositions(t *testing.T) {
 	require.Equal(t, "5", sql[fill.To.Pos():fill.To.End()])
 	require.Equal(t, "2", sql[fill.Step.Pos():fill.Step.End()])
 }
+
+func TestTableIndexWithoutGranularityEnd(t *testing.T) {
+	sql := "ALTER TABLE t ADD INDEX i a TYPE minmax"
+	index := parseOneStmt(t, sql).(*AlterTable).AlterExprs[0].(*AlterTableAddIndex).Index
+	require.Nil(t, index.Granularity)
+	require.Equal(t, Pos(len(sql)), index.End())
+	require.True(t, Walk(index, func(Expr) bool { return true }))
+}

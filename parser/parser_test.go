@@ -209,6 +209,8 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT a FROM t ORDER BY ALL COLLATE 'en'",
 		"SELECT a FROM t ORDER BY ALL DESC NULLS LAST COLLATE 'en'",
 		"SELECT a FROM t ORDER BY all WITH FILL",
+		"CREATE TABLE t (a UInt8, INDEX i a TYPE minmax GRANULARITY) ENGINE = MergeTree ORDER BY a",
+		"CREATE TABLE t (a UInt8, INDEX i a) ENGINE = MergeTree ORDER BY a",
 		// PARTITION BY belongs to INSERT INTO FUNCTION only, before any column list; SETTINGS comes once, after it, and both need data after them
 		"INSERT INTO t PARTITION BY a SELECT 1",
 		"INSERT INTO t SETTINGS a = 1 SETTINGS b = 2 VALUES (1)",
