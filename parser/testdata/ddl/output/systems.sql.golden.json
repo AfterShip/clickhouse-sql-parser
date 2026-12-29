@@ -154,5 +154,47 @@
       "Dictionary": null,
       "Type": "EMBEDDED DICTIONARIES"
     }
+  },
+  {
+    "SystemPos": 374,
+    "Expr": {
+      "FlushPos": 381,
+      "StatementEnd": 406,
+      "Logs": false,
+      "Distributed": {
+        "Database": {
+          "Name": "db",
+          "QuoteType": 1,
+          "NamePos": 399,
+          "NameEnd": 401
+        },
+        "Table": {
+          "Name": "dist",
+          "QuoteType": 1,
+          "NamePos": 402,
+          "NameEnd": 406
+        }
+      }
+    }
+  },
+  {
+    "SystemPos": 408,
+    "Expr": {
+      "SyncPos": 415,
+      "Cluster": {
+        "Database": {
+          "Name": "db",
+          "QuoteType": 1,
+          "NamePos": 428,
+          "NameEnd": 430
+        },
+        "Table": {
+          "Name": "t",
+          "QuoteType": 1,
+          "NamePos": 431,
+          "NameEnd": 432
+        }
+      }
+    }
   }
 ]
