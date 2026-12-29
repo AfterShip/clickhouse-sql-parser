@@ -637,7 +637,7 @@ func (p *Parser) parseColumnExpr(pos Pos) (Expr, error) { //nolint:funlen
 				return p.parseSubQuery(pos)
 			}
 		}
-		return p.parseFunctionParams(p.Pos())
+		return p.parseTupleParams(p.Pos())
 	case p.matchTokenKind("*"):
 		return p.parseColumnStar(p.Pos())
 	case p.matchTokenKind(TokenKindLBracket):
@@ -717,18 +717,18 @@ func (p *Parser) parseColumnCastExpr(pos Pos) (Expr, error) {
 }
 
 func (p *Parser) parseColumnExprListWithLParen(pos Pos) (*ColumnExprList, error) {
-	return p.parseColumnExprListWithTerm(TokenKindRParen, pos)
+	return p.parseColumnExprListWithTerm(TokenKindRParen, true, pos)
 }
 
 func (p *Parser) parseColumnExprListWithSquareBracket(pos Pos) (*ColumnExprList, error) {
-	return p.parseColumnExprListWithTerm(TokenKindRBracket, pos)
+	return p.parseColumnExprListWithTerm(TokenKindRBracket, true, pos)
 }
 
 func (p *Parser) parseColumnExprList(pos Pos) (*ColumnExprList, error) {
-	return p.parseColumnExprListWithTerm("", pos)
+	return p.parseColumnExprListWithTerm("", true, pos)
 }
 
-func (p *Parser) parseColumnExprListWithTerm(term TokenKind, pos Pos) (*ColumnExprList, error) {
+func (p *Parser) parseColumnExprListWithTerm(term TokenKind, allowTrailingComma bool, pos Pos) (*ColumnExprList, error) {
 	columnExprList := &ColumnExprList{
 		ListPos: pos,
 		ListEnd: pos,
@@ -738,6 +738,9 @@ func (p *Parser) parseColumnExprListWithTerm(term TokenKind, pos Pos) (*ColumnEx
 	for !p.lexer.isEOF() || p.current() != nil {
 		if term != "" && p.matchTokenKind(term) {
 			// Only a comma leads back here with an item already parsed.
+			if len(columnList) > 0 && !allowTrailingComma {
+				return nil, fmt.Errorf("unexpected trailing comma before %q", term)
+			}
 			columnExprList.HasTrailingComma = len(columnList) == 1
 			break
 		}
@@ -852,6 +855,9 @@ func (p *Parser) parseColumnArgList(pos Pos) (*ColumnArgList, error) {
 			return nil, consumeErr
 		} else if token == nil {
 			break
+		}
+		if p.matchTokenKind(TokenKindRParen) {
+			return nil, fmt.Errorf("unexpected trailing comma before %q", TokenKindRParen)
 		}
 	}
 	rightParenPos := p.Pos()
@@ -1054,11 +1060,22 @@ func (p *Parser) parseKeywordArgFunctionParams(pos Pos, form keywordArgForm) (*P
 	return paramExprList, nil
 }
 
+// parseFunctionParams parses the arguments of a named function. ClickHouse
+// rejects a trailing comma there, unlike in a tuple.
 func (p *Parser) parseFunctionParams(pos Pos) (*ParamExprList, error) {
+	return p.parseParams(pos, false)
+}
+
+// parseTupleParams parses a parenthesized expression or a tuple such as (1,).
+func (p *Parser) parseTupleParams(pos Pos) (*ParamExprList, error) {
+	return p.parseParams(pos, true)
+}
+
+func (p *Parser) parseParams(pos Pos, allowTrailingComma bool) (*ParamExprList, error) {
 	if err := p.expectTokenKind(TokenKindLParen); err != nil {
 		return nil, err
 	}
-	params, err := p.parseColumnExprListWithLParen(p.Pos())
+	params, err := p.parseColumnExprListWithTerm(TokenKindRParen, allowTrailingComma, p.Pos())
 	if err != nil {
 		return nil, err
 	}
