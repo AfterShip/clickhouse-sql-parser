@@ -149,13 +149,19 @@ func (p *Parser) parseFromClause(pos Pos) (*FromClause, error) {
 func (p *Parser) tryParseJoinConstraints(pos Pos) (Expr, error) {
 	switch {
 	case p.tryConsumeKeywords(KeywordOn):
-		columnExprList, err := p.parseColumnExprList(p.Pos())
+		// ON takes one expression: a comma after it starts the next table.
+		onPos := p.Pos()
+		onExpr, err := p.parseColumnsExpr(onPos)
 		if err != nil {
 			return nil, err
 		}
 		return &OnClause{
 			OnPos: pos,
-			On:    columnExprList,
+			On: &ColumnExprList{
+				ListPos: onPos,
+				ListEnd: onExpr.End(),
+				Items:   []Expr{onExpr},
+			},
 		}, nil
 	case p.tryConsumeKeywords(KeywordUsing):
 		lparen, consumeErr := p.tryConsumeTokenKind(TokenKindLParen)

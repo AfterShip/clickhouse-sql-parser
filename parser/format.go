@@ -1980,6 +1980,16 @@ func (j *JoinExpr) FormatSQL(formatter *Formatter) {
 	}
 }
 
+// isCommaJoin reports whether the right side of a join is written after a comma
+// instead of a JOIN keyword.
+func isCommaJoin(right Expr) bool {
+	if right == nil {
+		return false
+	}
+	joinExpr, ok := right.(*JoinExpr)
+	return !ok || len(joinExpr.Modifiers) == 0
+}
+
 func writeJoinSQL(formatter *Formatter, expr Expr) {
 	joinExpr, ok := expr.(*JoinExpr)
 	if !ok {
@@ -1999,7 +2009,15 @@ func writeJoinSQL(formatter *Formatter, expr Expr) {
 		formatter.WriteExpr(joinExpr.Left)
 		if joinExpr.Constraints != nil {
 			formatter.WriteByte(whitespace)
-			formatter.WriteExpr(joinExpr.Constraints)
+			using, isUsing := joinExpr.Constraints.(*UsingClause)
+			if isUsing && isCommaJoin(joinExpr.Right) {
+				// without the brackets the next table would be one more USING column
+				formatter.WriteString("USING (")
+				formatter.WriteExpr(using.Using)
+				formatter.WriteByte(')')
+			} else {
+				formatter.WriteExpr(joinExpr.Constraints)
+			}
 		}
 		formatter.Dedent()
 	}

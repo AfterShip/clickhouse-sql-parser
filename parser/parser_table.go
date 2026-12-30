@@ -899,9 +899,10 @@ func (p *Parser) parseTableArgList(pos Pos) (*TableArgListExpr, error) {
 			// Parse as named parameter - the identifier is already the last token
 			// We need to get it, consume the =, and parse the value
 			name := &Ident{
-				NamePos: p.current().Pos,
-				NameEnd: p.current().End,
-				Name:    p.current().String,
+				NamePos:   p.current().Pos,
+				NameEnd:   p.current().End,
+				Name:      p.current().String,
+				QuoteType: p.current().QuoteType,
 			}
 			// Consume the = token
 			if err := p.lexer.consumeToken(); err != nil {

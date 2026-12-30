@@ -198,6 +198,9 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT 1 /*",
 		"SELECT 1 +> 2",
 		"SELECT * FROM",
+		"SELECT * FROM a JOIN b ON",
+		"SELECT * FROM a JOIN b ON , c",
+		"SELECT * FROM a JOIN b ON a.x = b.x,",
 		"CREATE TABLE t (a UInt8, INDEX i a TYPE minmax GRANULARITY) ENGINE = MergeTree ORDER BY a",
 		"CREATE TABLE t (a UInt8, INDEX i a) ENGINE = MergeTree ORDER BY a",
 		// PARTITION BY belongs to INSERT INTO FUNCTION only, before any column list; SETTINGS comes once, after it, and both need data after them
