@@ -1,0 +1,257 @@
+[
+  {
+    "CreatePos": 0,
+    "StatementEnd": 196,
+    "OrReplace": false,
+    "Name": {
+      "Database": {
+        "Name": "test",
+        "QuoteType": 1,
+        "NamePos": 18,
+        "NameEnd": 22
+      },
+      "Table": {
+        "Name": "cast_dict",
+        "QuoteType": 1,
+        "NamePos": 23,
+        "NameEnd": 32
+      }
+    },
+    "IfNotExists": false,
+    "UUID": null,
+    "OnCluster": null,
+    "Schema": {
+      "SchemaPos": 33,
+      "Attributes": [
+        {
+          "NamePos": 34,
+          "AttrEnd": 43,
+          "Name": {
+            "Name": "id",
+            "QuoteType": 1,
+            "NamePos": 34,
+            "NameEnd": 36
+          },
+          "Type": {
+            "Name": {
+              "Name": "UInt64",
+              "QuoteType": 1,
+              "NamePos": 37,
+              "NameEnd": 43
+            }
+          },
+          "Default": null,
+          "Expression": null,
+          "Hierarchical": false,
+          "Injective": false,
+          "IsObjectId": false
+        }
+      ],
+      "RParenPos": 43
+    },
+    "Engine": {
+      "EnginePos": 45,
+      "PrimaryKey": {
+        "PrimaryKeyPos": 45,
+        "Keys": {
+          "ListPos": 57,
+          "ListEnd": 59,
+          "HasDistinct": false,
+          "Items": [
+            {
+              "Expr": {
+                "Name": "id",
+                "QuoteType": 1,
+                "NamePos": 57,
+                "NameEnd": 59
+              },
+              "Alias": null
+            }
+          ]
+        },
+        "RParenPos": 58
+      },
+      "Source": {
+        "SourcePos": 60,
+        "Source": {
+          "Name": "CLICKHOUSE",
+          "QuoteType": 1,
+          "NamePos": 67,
+          "NameEnd": 77
+        },
+        "Args": [
+          {
+            "ArgPos": 78,
+            "Name": {
+              "Name": "PORT",
+              "QuoteType": 1,
+              "NamePos": 78,
+              "NameEnd": 82
+            },
+            "Value": {
+              "CastPos": 83,
+              "Expr": {
+                "LiteralPos": 88,
+                "LiteralEnd": 94,
+                "Literal": "9000"
+              },
+              "Separator": "AS",
+              "AsPos": 95,
+              "AsType": {
+                "Name": {
+                  "Name": "UInt16",
+                  "QuoteType": 1,
+                  "NamePos": 98,
+                  "NameEnd": 104
+                }
+              }
+            },
+            "Args": null,
+            "LParenPos": 0,
+            "RParenPos": 0
+          },
+          {
+            "ArgPos": 106,
+            "Name": {
+              "Name": "DB",
+              "QuoteType": 1,
+              "NamePos": 106,
+              "NameEnd": 108
+            },
+            "Value": {
+              "Name": {
+                "Name": "substring",
+                "QuoteType": 1,
+                "NamePos": 109,
+                "NameEnd": 118
+              },
+              "Params": {
+                "LeftParenPos": 118,
+                "RightParenPos": 136,
+                "Items": {
+                  "ListPos": 119,
+                  "ListEnd": 136,
+                  "HasDistinct": false,
+                  "Items": [
+                    {
+                      "Expr": {
+                        "LeftExpr": {
+                          "LiteralPos": 119,
+                          "LiteralEnd": 129,
+                          "Literal": "xdefault"
+                        },
+                        "Operation": "FROM",
+                        "RightExpr": {
+                          "NumPos": 135,
+                          "NumEnd": 136,
+                          "Literal": "2",
+                          "Base": 10
+                        },
+                        "HasGlobal": false,
+                        "HasNot": false
+                      },
+                      "Alias": null
+                    }
+                  ]
+                },
+                "ColumnArgList": null
+              }
+            },
+            "Args": null,
+            "LParenPos": 0,
+            "RParenPos": 0
+          },
+          {
+            "ArgPos": 138,
+            "Name": {
+              "Name": "TABLE",
+              "QuoteType": 1,
+              "NamePos": 138,
+              "NameEnd": 143
+            },
+            "Value": {
+              "Name": {
+                "Name": "format",
+                "QuoteType": 1,
+                "NamePos": 144,
+                "NameEnd": 150
+              },
+              "Params": {
+                "LeftParenPos": 150,
+                "RightParenPos": 178,
+                "Items": {
+                  "ListPos": 151,
+                  "ListEnd": 178,
+                  "HasDistinct": false,
+                  "Items": [
+                    {
+                      "Expr": {
+                        "LiteralPos": 151,
+                        "LiteralEnd": 159,
+                        "Literal": "src_{}"
+                      },
+                      "Alias": null
+                    },
+                    {
+                      "Expr": {
+                        "Name": {
+                          "Name": "currentDatabase",
+                          "QuoteType": 1,
+                          "NamePos": 161,
+                          "NameEnd": 176
+                        },
+                        "Params": {
+                          "LeftParenPos": 176,
+                          "RightParenPos": 177,
+                          "Items": {
+                            "ListPos": 177,
+                            "ListEnd": 177,
+                            "HasDistinct": false,
+                            "Items": []
+                          },
+                          "ColumnArgList": null
+                        }
+                      },
+                      "Alias": null
+                    }
+                  ]
+                },
+                "ColumnArgList": null
+              }
+            },
+            "Args": null,
+            "LParenPos": 0,
+            "RParenPos": 0
+          }
+        ],
+        "RParenPos": 180
+      },
+      "Lifetime": {
+        "LifetimePos": 197,
+        "Min": null,
+        "Max": null,
+        "Value": {
+          "NumPos": 206,
+          "NumEnd": 207,
+          "Literal": "0",
+          "Base": 10
+        },
+        "RParenPos": 207
+      },
+      "Layout": {
+        "LayoutPos": 182,
+        "Layout": {
+          "Name": "FLAT",
+          "QuoteType": 1,
+          "NamePos": 189,
+          "NameEnd": 193
+        },
+        "Args": null,
+        "RParenPos": 195
+      },
+      "Range": null,
+      "Settings": null
+    },
+    "Comment": null
+  }
+]

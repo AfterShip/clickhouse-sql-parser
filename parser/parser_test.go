@@ -194,6 +194,12 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"CREATE TABLE t (a UInt8, CONSTRAINT c ASSUME) ENGINE = MergeTree ORDER BY a",
 		"CREATE TABLE t (a UInt8, CONSTRAINT c a > 0) ENGINE = MergeTree ORDER BY a",
 		"CREATE TABLE t (a UInt8, CONSTRAINT ASSUME a > 0) ENGINE = MergeTree ORDER BY a",
+		// Only a tuple may end with a comma, a function call may not
+		"SELECT concat('a', 'b',)",
+		"SELECT f(1,)",
+		"SELECT quantile(0.5)(x,)",
+		"CREATE TABLE t (a UInt8) ENGINE = MergeTree(a,) ORDER BY a",
+		"CREATE DICTIONARY d (id UInt64) PRIMARY KEY id SOURCE(CLICKHOUSE(TABLE concat('my_', 'table',))) LAYOUT(FLAT()) LIFETIME(0)",
 		"SELECT 1; SELECT",
 		"SELECT 1 /*",
 		"SELECT 1 +> 2",

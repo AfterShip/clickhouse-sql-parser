@@ -858,7 +858,7 @@ func (p *Parser) parseTableArgPrimaryExpr(pos Pos) (Expr, error) {
 			return p.parseSubQuery(p.Pos())
 		}
 
-		return p.parseFunctionParams(p.Pos())
+		return p.parseTupleParams(p.Pos())
 	case p.matchTokenKind(TokenKindInt), p.matchTokenKind(TokenKindFloat),
 		p.matchTokenKind(TokenKindString), p.matchKeyword(KeywordNull):
 		return p.parseLiteral(p.Pos())
@@ -2413,7 +2413,7 @@ func (p *Parser) parseCreateFunction(pos Pos, orReplace bool) (*CreateFunction, 
 	if err := p.expectKeyword(KeywordAs); err != nil {
 		return nil, err
 	}
-	params, err := p.parseFunctionParams(p.Pos())
+	params, err := p.parseTupleParams(p.Pos())
 	if err != nil {
 		return nil, err
 	}
@@ -2730,6 +2730,14 @@ func (p *Parser) parseDictionaryArgExpr(pos Pos) (*DictionaryArgExpr, error) {
 	var value Expr
 	// Parse the value part
 	switch {
+	case p.matchTokenKind(TokenKindIdent, TokenKindKeyword) && p.peekTokenKind(TokenKindLParen):
+		// A function call such as DB currentDatabase(). Functions like CAST and
+		// substring have their own argument syntax, which parseColumnExpr handles.
+		function, err := p.parseColumnExpr(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+		value = function
 	case p.matchTokenKind(TokenKindString):
 		literal, err := p.parseLiteral(p.Pos())
 		if err != nil {
@@ -2747,18 +2755,7 @@ func (p *Parser) parseDictionaryArgExpr(pos Pos) (*DictionaryArgExpr, error) {
 		if err != nil {
 			return nil, err
 		}
-		// Check if it's followed by optional parentheses
-		if p.matchTokenKind(TokenKindLParen) {
-			_ = p.lexer.consumeToken() // consume (
-			if err := p.expectTokenKind(TokenKindRParen); err != nil {
-				return nil, err
-			}
-			value = &FunctionExpr{
-				Name: ident,
-			}
-		} else {
-			value = ident
-		}
+		value = ident
 	default:
 		return nil, fmt.Errorf("expected identifier, string or number in dictionary argument, got %s", p.currentTokenKind())
 	}
