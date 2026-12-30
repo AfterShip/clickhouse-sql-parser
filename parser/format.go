@@ -2199,6 +2199,14 @@ func (o *OrderExpr) FormatSQL(formatter *Formatter) {
 		formatter.WriteByte(whitespace)
 		formatter.WriteString(string(o.Direction))
 	}
+	if o.Nulls != "" {
+		formatter.WriteString(" NULLS ")
+		formatter.WriteString(string(o.Nulls))
+	}
+	if o.Collate != nil {
+		formatter.WriteString(" COLLATE ")
+		formatter.WriteExpr(o.Collate)
+	}
 	if o.Fill != nil {
 		formatter.WriteByte(whitespace)
 		formatter.WriteExpr(o.Fill)

@@ -1,7 +1,7 @@
 [
   {
     "SelectPos": 0,
-    "StatementEnd": 151,
+    "StatementEnd": 147,
     "With": null,
     "Top": null,
     "HasDistinct": false,
@@ -207,7 +207,7 @@
     "Qualify": null,
     "OrderBy": {
       "OrderPos": 127,
-      "ListEnd": 151,
+      "ListEnd": 147,
       "Items": [
         {
           "OrderPos": 127,
@@ -220,7 +220,7 @@
           "Alias": null,
           "Direction": "",
           "Fill": {
-            "FillPos": 147,
+            "FillPos": 143,
             "From": null,
             "To": null,
             "Step": null,

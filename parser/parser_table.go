@@ -1042,6 +1042,9 @@ func (p *Parser) tryParseTableOrderByClause(pos Pos) (*OrderByClause, error) {
 	if err != nil {
 		return nil, err
 	}
+	if sortingKey.Nulls != "" || sortingKey.Collate != nil {
+		return nil, errors.New("a sorting key does not take NULLS or COLLATE")
+	}
 	return &OrderByClause{
 		OrderPos: pos,
 		ListEnd:  sortingKey.End(),
@@ -1091,9 +1094,65 @@ func (p *Parser) parseOrderByClause(pos Pos) (*OrderByClause, error) {
 	return orderByListExpr, nil
 }
 
+// checkOrderByAll rejects COLLATE and WITH FILL on the ALL of a query's
+// ORDER BY. ALL there stands for every selected column and takes only a
+// direction and NULLS. A quoted `all`, a later sort key and the ORDER BY of a
+// window are ordinary columns.
+func checkOrderByAll(orderBy *OrderByClause) error {
+	if len(orderBy.Items) == 0 {
+		return nil
+	}
+	item, ok := orderBy.Items[0].(*OrderExpr)
+	if !ok || (item.Collate == nil && item.Fill == nil) {
+		return nil
+	}
+	name, ok := item.Expr.(*Ident)
+	if ok && name.QuoteType == Unquoted && strings.EqualFold(name.Name, KeywordAll) {
+		return errors.New("ORDER BY ALL does not take COLLATE or WITH FILL")
+	}
+	return nil
+}
+
+// isKeywordSortKey reports whether the current keyword is a sort key of that
+// name, as in `ORDER BY order NULLS LAST`. That is the case when a complete
+// ORDER BY modifier follows it. A direction can also be a column, as in
+// `ORDER BY CASE desc + 1 WHEN ...`, so it only counts when the sort key ends
+// after it. NOT and INTERVAL are left out: ClickHouse reads `NOT desc` as an
+// expression, and the INTERVAL case of parseColumnExpr falls back to a column.
+func (p *Parser) isKeywordSortKey() bool {
+	if !p.matchTokenKind(TokenKindKeyword) || p.matchOneOfKeywords(KeywordNot, KeywordInterval) {
+		return false
+	}
+	savedState := p.lexer.saveState()
+	defer p.lexer.restoreState(savedState)
+	if err := p.lexer.consumeToken(); err != nil {
+		return false
+	}
+
+	if p.matchOneOfKeywords(KeywordAsc, KeywordAscending, KeywordDesc, KeywordDescending) {
+		if err := p.lexer.consumeToken(); err != nil {
+			return false
+		}
+		if p.matchTokenKind(TokenKindEOF, TokenKindComma, TokenKindRParen, ";") ||
+			p.matchClauseStarterKeyword() ||
+			p.matchOneOfKeywords(KeywordRows, KeywordRange, KeywordInterpolate) {
+			return true
+		}
+	}
+	return p.tryConsumeKeywords(KeywordNulls, KeywordFirst) ||
+		p.tryConsumeKeywords(KeywordNulls, KeywordLast) ||
+		p.tryConsumeKeywords(KeywordWith, KeywordFill) ||
+		(p.tryConsumeKeywords(KeywordCollate) && p.matchTokenKind(TokenKindString))
+}
+
 func (p *Parser) parseOrderExpr(pos Pos) (*OrderExpr, error) {
-	// parse column expr
-	columnExpr, err := p.parseExpr(pos)
+	var columnExpr Expr
+	var err error
+	if p.isKeywordSortKey() {
+		columnExpr, err = p.parseAnyKeyword()
+	} else {
+		columnExpr, err = p.parseExpr(pos)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -1131,10 +1190,34 @@ func (p *Parser) parseOrderExpr(pos Pos) (*OrderExpr, error) {
 		_ = p.lexer.consumeToken()
 	}
 
+	var nulls NullsOrder
+	var nullsEnd Pos
+	if p.tryConsumeKeywords(KeywordNulls) {
+		nullsEnd = p.End()
+		switch {
+		case p.tryConsumeKeywords(KeywordFirst):
+			nulls = NullsOrderFirst
+		case p.tryConsumeKeywords(KeywordLast):
+			nulls = NullsOrderLast
+		default:
+			return nil, fmt.Errorf("expected FIRST or LAST after NULLS, got %s", p.currentTokenKind())
+		}
+	}
+
+	var collate *StringLiteral
+	if p.tryConsumeKeywords(KeywordCollate) {
+		collate, err = p.parseString(p.Pos())
+		if err != nil {
+			return nil, err
+		}
+	}
+
 	// Parse optional WITH FILL clause
 	var fill *Fill
-	if p.tryConsumeKeywords(KeywordWith, KeywordFill) {
+	if p.matchKeyword(KeywordWith) && p.peekKeyword(KeywordFill) {
+		_ = p.lexer.consumeToken()
 		fillPos := p.Pos()
+		_ = p.lexer.consumeToken()
 		fill, err = p.parseFillClause(fillPos)
 		if err != nil {
 			return nil, err
@@ -1146,6 +1229,9 @@ func (p *Parser) parseOrderExpr(pos Pos) (*OrderExpr, error) {
 		Alias:     alias,
 		Expr:      columnExpr,
 		Direction: direction,
+		Nulls:     nulls,
+		NullsEnd:  nullsEnd,
+		Collate:   collate,
 		Fill:      fill,
 	}, nil
 }
@@ -1155,7 +1241,7 @@ func (p *Parser) parseFillClause(fillPos Pos) (*Fill, error) {
 
 	// Parse optional FROM clause
 	if p.tryConsumeKeywords(KeywordFrom) {
-		fromExpr, err := p.parseExpr(fillPos)
+		fromExpr, err := p.parseExpr(p.Pos())
 		if err != nil {
 			return nil, err
 		}
@@ -1164,7 +1250,7 @@ func (p *Parser) parseFillClause(fillPos Pos) (*Fill, error) {
 
 	// Parse optional TO clause
 	if p.tryConsumeKeywords(KeywordTo) {
-		toExpr, err := p.parseExpr(fillPos)
+		toExpr, err := p.parseExpr(p.Pos())
 		if err != nil {
 			return nil, err
 		}
@@ -1173,7 +1259,7 @@ func (p *Parser) parseFillClause(fillPos Pos) (*Fill, error) {
 
 	// Parse optional STEP clause
 	if p.tryConsumeKeywords(KeywordStep) {
-		stepExpr, err := p.parseExpr(fillPos)
+		stepExpr, err := p.parseExpr(p.Pos())
 		if err != nil {
 			return nil, err
 		}
@@ -1182,7 +1268,7 @@ func (p *Parser) parseFillClause(fillPos Pos) (*Fill, error) {
 
 	// Parse optional STALENESS clause
 	if p.tryConsumeKeywords(KeywordStaleness) {
-		stalenessExpr, err := p.parseExpr(fillPos)
+		stalenessExpr, err := p.parseExpr(p.Pos())
 		if err != nil {
 			return nil, err
 		}

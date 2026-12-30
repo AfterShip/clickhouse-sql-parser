@@ -198,6 +198,17 @@ func TestParser_InvalidSyntax(t *testing.T) {
 		"SELECT 1 /*",
 		"SELECT 1 +> 2",
 		"SELECT * FROM",
+		// NULLS needs FIRST or LAST, comes after the direction and before COLLATE, and a sorting key takes neither
+		"SELECT a FROM t ORDER BY a NULLS",
+		"SELECT a FROM t ORDER BY a NULLS LAST DESC",
+		"SELECT a FROM t ORDER BY a COLLATE en",
+		"SELECT a FROM t ORDER BY a COLLATE 'en' NULLS LAST",
+		"CREATE TABLE t (a UInt8) ENGINE = MergeTree ORDER BY a NULLS LAST",
+		"CREATE TABLE t (a String) ENGINE = MergeTree ORDER BY a COLLATE 'en'",
+		// ORDER BY ALL takes only a direction and NULLS
+		"SELECT a FROM t ORDER BY ALL COLLATE 'en'",
+		"SELECT a FROM t ORDER BY ALL DESC NULLS LAST COLLATE 'en'",
+		"SELECT a FROM t ORDER BY all WITH FILL",
 		"CREATE TABLE t (a UInt8, INDEX i a TYPE minmax GRANULARITY) ENGINE = MergeTree ORDER BY a",
 		"CREATE TABLE t (a UInt8, INDEX i a) ENGINE = MergeTree ORDER BY a",
 		// PARTITION BY belongs to INSERT INTO FUNCTION only, before any column list; SETTINGS comes once, after it, and both need data after them
