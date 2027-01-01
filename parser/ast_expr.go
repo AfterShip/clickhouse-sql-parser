@@ -313,6 +313,9 @@ func (i *IntervalExpr) Pos() Pos {
 }
 
 func (i *IntervalExpr) End() Pos {
+	if i.Unit == nil {
+		return i.Expr.End()
+	}
 	return i.Unit.End()
 }
 
@@ -322,8 +325,10 @@ func (i *IntervalExpr) Accept(visitor ASTVisitor) error {
 	if err := i.Expr.Accept(visitor); err != nil {
 		return err
 	}
-	if err := i.Unit.Accept(visitor); err != nil {
-		return err
+	if i.Unit != nil {
+		if err := i.Unit.Accept(visitor); err != nil {
+			return err
+		}
 	}
 	return visitor.VisitIntervalExpr(i)
 }
