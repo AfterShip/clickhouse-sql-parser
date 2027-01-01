@@ -60,6 +60,60 @@ func (d *DeleteClause) Accept(visitor ASTVisitor) error {
 	return visitor.VisitDeleteFromExpr(d)
 }
 
+// UpdateStmt is a lightweight update: UPDATE table [ON CLUSTER c] SET col = expr, ... [IN PARTITION p] WHERE expr.
+type UpdateStmt struct {
+	UpdatePos   Pos
+	Table       *TableIdentifier
+	OnCluster   *ClusterClause
+	Assignments []*UpdateAssignment
+	InPartition *PartitionClause
+	WhereExpr   Expr
+	Settings    *SettingsClause `json:",omitempty"`
+}
+
+func (u *UpdateStmt) Pos() Pos {
+	return u.UpdatePos
+}
+
+func (u *UpdateStmt) End() Pos {
+	if u.Settings != nil {
+		return u.Settings.End()
+	}
+	return u.WhereExpr.End()
+}
+
+func (u *UpdateStmt) Accept(visitor ASTVisitor) error {
+	visitor.Enter(u)
+	defer visitor.Leave(u)
+	if err := u.Table.Accept(visitor); err != nil {
+		return err
+	}
+	if u.OnCluster != nil {
+		if err := u.OnCluster.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	for _, assignment := range u.Assignments {
+		if err := assignment.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if u.InPartition != nil {
+		if err := u.InPartition.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	if err := u.WhereExpr.Accept(visitor); err != nil {
+		return err
+	}
+	if u.Settings != nil {
+		if err := u.Settings.Accept(visitor); err != nil {
+			return err
+		}
+	}
+	return visitor.VisitUpdateExpr(u)
+}
+
 type ColumnNamesExpr struct {
 	LeftParenPos  Pos
 	RightParenPos Pos

@@ -899,12 +899,8 @@ func (p *Parser) parseAlterTableDelete(pos Pos) (AlterTableClause, error) {
 }
 
 // Syntax: ALTER TABLE UPDATE column1 = expr1 [, column2 = expr2, ...] [IN PARTITION partition_id] WHERE condition
-func (p *Parser) parseAlterTableUpdate(pos Pos) (AlterTableClause, error) {
-	if err := p.expectKeyword(KeywordUpdate); err != nil {
-		return nil, err
-	}
-
-	// Parse at least one assignment
+// parseUpdateAssignments parses one or more comma-separated `column = expr` assignments.
+func (p *Parser) parseUpdateAssignments() ([]*UpdateAssignment, error) {
 	assignments := make([]*UpdateAssignment, 0)
 	assignment, err := p.parseUpdateAssignment(p.Pos())
 	if err != nil {
@@ -912,7 +908,6 @@ func (p *Parser) parseAlterTableUpdate(pos Pos) (AlterTableClause, error) {
 	}
 	assignments = append(assignments, assignment)
 
-	// Parse additional comma-separated assignments
 	for {
 		token, consumeErr := p.tryConsumeTokenKind(TokenKindComma)
 		if consumeErr != nil {
@@ -926,6 +921,17 @@ func (p *Parser) parseAlterTableUpdate(pos Pos) (AlterTableClause, error) {
 			return nil, err
 		}
 		assignments = append(assignments, assignment)
+	}
+	return assignments, nil
+}
+func (p *Parser) parseAlterTableUpdate(pos Pos) (AlterTableClause, error) {
+	if err := p.expectKeyword(KeywordUpdate); err != nil {
+		return nil, err
+	}
+
+	assignments, err := p.parseUpdateAssignments()
+	if err != nil {
+		return nil, err
 	}
 
 	var inPartition *PartitionClause
@@ -964,10 +970,10 @@ func (p *Parser) parseUpdateAssignment(pos Pos) (*UpdateAssignment, error) {
 		return nil, err
 	}
 
-	// Why don't we use parseExpr here? Because `ALTER TABLE UPDATE` syntax allows to
-	// use `IN PARTITION` keywords after assignments. So we need to limit the precedence
-	// to avoid parsing `IN PARTITION` as part of the expression.
-	expr, err := p.parseSubExpr(p.Pos(), precedenceIn)
+	// The value takes every operator, except the IN of an IN PARTITION that follows the assignments.
+	p.inAssignment = true
+	expr, err := p.parseExpr(p.Pos())
+	p.inAssignment = false
 	if err != nil {
 		return nil, err
 	}

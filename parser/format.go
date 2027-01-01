@@ -2225,6 +2225,7 @@ func (p *PartitionByClause) FormatSQL(formatter *Formatter) {
 func (p *PartitionClause) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("PARTITION ")
 	if p.ID != nil {
+		formatter.WriteString("ID ")
 		formatter.WriteExpr(p.ID)
 	} else if p.All {
 		formatter.WriteString("ALL")
@@ -3002,6 +3003,39 @@ func (u *UpdateAssignment) FormatSQL(formatter *Formatter) {
 	formatter.WriteExpr(u.Expr)
 }
 
+func (u *UpdateStmt) FormatSQL(formatter *Formatter) {
+	formatter.WriteString("UPDATE ")
+	formatter.WriteExpr(u.Table)
+	if u.OnCluster != nil {
+		formatter.WriteByte(whitespace)
+		formatter.WriteExpr(u.OnCluster)
+	}
+	formatter.Break()
+	formatter.WriteString("SET")
+	formatter.Indent()
+	for i, assignment := range u.Assignments {
+		if i == 0 {
+			formatter.Break()
+		} else {
+			formatter.WriteByte(',')
+			formatter.Break()
+		}
+		formatter.WriteExpr(assignment)
+	}
+	formatter.Dedent()
+	if u.InPartition != nil {
+		formatter.Break()
+		formatter.WriteString("IN ")
+		formatter.WriteExpr(u.InPartition)
+	}
+	formatter.Break()
+	formatter.WriteString("WHERE ")
+	formatter.WriteExpr(u.WhereExpr)
+	if u.Settings != nil {
+		formatter.Break()
+		formatter.WriteExpr(u.Settings)
+	}
+}
 func (u *UseStmt) FormatSQL(formatter *Formatter) {
 	formatter.WriteString("USE ")
 	formatter.WriteExpr(u.Database)

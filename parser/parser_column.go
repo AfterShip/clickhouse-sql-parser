@@ -31,6 +31,11 @@ func (p *Parser) getNextPrecedence() int {
 			return PrecedenceCompare
 		}
 	}
+	// As in ClickHouse, IN PARTITION after an assignment is the clause and never the IN operator. NOT IN and
+	// GLOBAL IN are unaffected.
+	if p.inAssignment && p.matchKeyword(KeywordIn) && p.peekKeyword(KeywordPartition) {
+		return PrecedenceUnknown
+	}
 	return operatorPrecedence(TokenKind(p.current().ToString()))
 }
 

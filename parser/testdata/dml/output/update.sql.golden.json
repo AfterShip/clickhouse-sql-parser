@@ -1,0 +1,546 @@
+[
+  {
+    "UpdatePos": 0,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 7,
+        "NameEnd": 8
+      }
+    },
+    "OnCluster": null,
+    "Assignments": [
+      {
+        "AssignmentPos": 13,
+        "Column": {
+          "Ident": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 13,
+            "NameEnd": 14
+          },
+          "DotIdent": null
+        },
+        "Expr": {
+          "NumPos": 17,
+          "NumEnd": 18,
+          "Literal": "1",
+          "Base": 10
+        }
+      }
+    ],
+    "InPartition": null,
+    "WhereExpr": {
+      "LeftExpr": {
+        "Name": "id",
+        "QuoteType": 1,
+        "NamePos": 25,
+        "NameEnd": 27
+      },
+      "Operation": "=",
+      "RightExpr": {
+        "NumPos": 30,
+        "NumEnd": 31,
+        "Literal": "1",
+        "Base": 10
+      },
+      "HasGlobal": false,
+      "HasNot": false
+    }
+  },
+  {
+    "UpdatePos": 33,
+    "Table": {
+      "Database": {
+        "Name": "db",
+        "QuoteType": 1,
+        "NamePos": 40,
+        "NameEnd": 42
+      },
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 43,
+        "NameEnd": 44
+      }
+    },
+    "OnCluster": {
+      "OnPos": 45,
+      "Expr": {
+        "Name": "my_cluster",
+        "QuoteType": 1,
+        "NamePos": 56,
+        "NameEnd": 66
+      }
+    },
+    "Assignments": [
+      {
+        "AssignmentPos": 71,
+        "Column": {
+          "Ident": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 71,
+            "NameEnd": 72
+          },
+          "DotIdent": null
+        },
+        "Expr": {
+          "LeftExpr": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 75,
+            "NameEnd": 76
+          },
+          "Operation": "+",
+          "RightExpr": {
+            "NumPos": 79,
+            "NumEnd": 80,
+            "Literal": "1",
+            "Base": 10
+          },
+          "HasGlobal": false,
+          "HasNot": false
+        }
+      },
+      {
+        "AssignmentPos": 82,
+        "Column": {
+          "Ident": {
+            "Name": "b",
+            "QuoteType": 1,
+            "NamePos": 82,
+            "NameEnd": 83
+          },
+          "DotIdent": null
+        },
+        "Expr": {
+          "Name": {
+            "Name": "concat",
+            "QuoteType": 1,
+            "NamePos": 86,
+            "NameEnd": 92
+          },
+          "Params": {
+            "LeftParenPos": 92,
+            "RightParenPos": 99,
+            "Items": {
+              "ListPos": 93,
+              "ListEnd": 99,
+              "HasDistinct": false,
+              "Items": [
+                {
+                  "Expr": {
+                    "Name": "b",
+                    "QuoteType": 1,
+                    "NamePos": 93,
+                    "NameEnd": 94
+                  },
+                  "Alias": null
+                },
+                {
+                  "Expr": {
+                    "LiteralPos": 96,
+                    "LiteralEnd": 99,
+                    "Literal": "x"
+                  },
+                  "Alias": null
+                }
+              ]
+            },
+            "ColumnArgList": null
+          }
+        }
+      }
+    ],
+    "InPartition": null,
+    "WhereExpr": {
+      "LeftExpr": {
+        "Name": "id",
+        "QuoteType": 1,
+        "NamePos": 107,
+        "NameEnd": 109
+      },
+      "Operation": "IN",
+      "RightExpr": {
+        "HasParen": true,
+        "Select": {
+          "SelectPos": 114,
+          "StatementEnd": 130,
+          "With": null,
+          "Top": null,
+          "HasDistinct": false,
+          "DistinctOn": null,
+          "SelectItems": [
+            {
+              "Expr": {
+                "Name": "id",
+                "QuoteType": 1,
+                "NamePos": 121,
+                "NameEnd": 123
+              },
+              "Modifiers": [],
+              "Alias": null
+            }
+          ],
+          "From": {
+            "FromPos": 124,
+            "Expr": {
+              "Table": {
+                "TablePos": 129,
+                "TableEnd": 130,
+                "Alias": null,
+                "Expr": {
+                  "Database": null,
+                  "Table": {
+                    "Name": "s",
+                    "QuoteType": 1,
+                    "NamePos": 129,
+                    "NameEnd": 130
+                  }
+                },
+                "HasFinal": false
+              },
+              "StatementEnd": 130,
+              "SampleRatio": null,
+              "HasFinal": false
+            }
+          },
+          "Window": null,
+          "Prewhere": null,
+          "Where": null,
+          "GroupBy": null,
+          "WithTotal": false,
+          "Having": null,
+          "Qualify": null,
+          "OrderBy": null,
+          "LimitBy": null,
+          "Limit": null,
+          "Settings": null,
+          "Format": null,
+          "SetQuantifier": "",
+          "Union": null,
+          "Except": null,
+          "Intersect": null
+        }
+      },
+      "HasGlobal": false,
+      "HasNot": false
+    }
+  },
+  {
+    "UpdatePos": 133,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 140,
+        "NameEnd": 141
+      }
+    },
+    "OnCluster": null,
+    "Assignments": [
+      {
+        "AssignmentPos": 146,
+        "Column": {
+          "Ident": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 146,
+            "NameEnd": 147
+          },
+          "DotIdent": null
+        },
+        "Expr": {
+          "NumPos": 150,
+          "NumEnd": 151,
+          "Literal": "1",
+          "Base": 10
+        }
+      }
+    ],
+    "InPartition": {
+      "PartitionPos": 155,
+      "Expr": {
+        "LiteralPos": 165,
+        "LiteralEnd": 174,
+        "Literal": "2026-01"
+      },
+      "ID": null,
+      "All": false
+    },
+    "WhereExpr": {
+      "LeftExpr": {
+        "Name": "b",
+        "QuoteType": 1,
+        "NamePos": 181,
+        "NameEnd": 182
+      },
+      "Operation": "\u003e",
+      "RightExpr": {
+        "NumPos": 185,
+        "NumEnd": 186,
+        "Literal": "0",
+        "Base": 10
+      },
+      "HasGlobal": false,
+      "HasNot": false
+    },
+    "Settings": {
+      "SettingsPos": 187,
+      "ListEnd": 214,
+      "Items": [
+        {
+          "SettingsPos": 196,
+          "Name": {
+            "Name": "mutations_sync",
+            "QuoteType": 1,
+            "NamePos": 196,
+            "NameEnd": 210
+          },
+          "Expr": {
+            "NumPos": 213,
+            "NumEnd": 214,
+            "Literal": "1",
+            "Base": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "UpdatePos": 216,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 223,
+        "NameEnd": 224
+      }
+    },
+    "OnCluster": null,
+    "Assignments": [
+      {
+        "AssignmentPos": 229,
+        "Column": {
+          "Ident": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 229,
+            "NameEnd": 230
+          },
+          "DotIdent": null
+        },
+        "Expr": {
+          "LeftExpr": {
+            "LeftExpr": {
+              "Name": "b",
+              "QuoteType": 1,
+              "NamePos": 233,
+              "NameEnd": 234
+            },
+            "Operation": "\u003e",
+            "RightExpr": {
+              "NumPos": 237,
+              "NumEnd": 238,
+              "Literal": "0",
+              "Base": 10
+            },
+            "HasGlobal": false,
+            "HasNot": false
+          },
+          "Operation": "OR",
+          "RightExpr": {
+            "IsPos": 244,
+            "NullEnd": 251,
+            "Expr": {
+              "Name": "c",
+              "QuoteType": 1,
+              "NamePos": 242,
+              "NameEnd": 243
+            }
+          },
+          "HasGlobal": false,
+          "HasNot": false
+        }
+      },
+      {
+        "AssignmentPos": 253,
+        "Column": {
+          "Ident": {
+            "Name": "d",
+            "QuoteType": 1,
+            "NamePos": 253,
+            "NameEnd": 254
+          },
+          "DotIdent": null
+        },
+        "Expr": {
+          "LeftExpr": {
+            "Name": "e",
+            "QuoteType": 1,
+            "NamePos": 257,
+            "NameEnd": 258
+          },
+          "Operation": "IN",
+          "RightExpr": {
+            "LeftParenPos": 262,
+            "RightParenPos": 267,
+            "Items": {
+              "ListPos": 263,
+              "ListEnd": 267,
+              "HasDistinct": false,
+              "Items": [
+                {
+                  "Expr": {
+                    "NumPos": 263,
+                    "NumEnd": 264,
+                    "Literal": "1",
+                    "Base": 10
+                  },
+                  "Alias": null
+                },
+                {
+                  "Expr": {
+                    "NumPos": 266,
+                    "NumEnd": 267,
+                    "Literal": "2",
+                    "Base": 10
+                  },
+                  "Alias": null
+                }
+              ]
+            },
+            "ColumnArgList": null
+          },
+          "HasGlobal": false,
+          "HasNot": false
+        }
+      }
+    ],
+    "InPartition": {
+      "PartitionPos": 272,
+      "Expr": null,
+      "ID": {
+        "LiteralPos": 285,
+        "LiteralEnd": 293,
+        "Literal": "202601"
+      },
+      "All": false
+    },
+    "WhereExpr": {
+      "NumPos": 300,
+      "NumEnd": 301,
+      "Literal": "1",
+      "Base": 10
+    }
+  },
+  {
+    "UpdatePos": 303,
+    "Table": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 310,
+        "NameEnd": 311
+      }
+    },
+    "OnCluster": null,
+    "Assignments": [
+      {
+        "AssignmentPos": 316,
+        "Column": {
+          "Ident": {
+            "Name": "a",
+            "QuoteType": 1,
+            "NamePos": 316,
+            "NameEnd": 317
+          },
+          "DotIdent": null
+        },
+        "Expr": {
+          "Condition": {
+            "Name": "x",
+            "QuoteType": 1,
+            "NamePos": 320,
+            "NameEnd": 321
+          },
+          "TrueExpr": {
+            "NumPos": 324,
+            "NumEnd": 325,
+            "Literal": "1",
+            "Base": 10
+          },
+          "FalseExpr": {
+            "NumPos": 328,
+            "NumEnd": 329,
+            "Literal": "2",
+            "Base": 10
+          }
+        }
+      },
+      {
+        "AssignmentPos": 331,
+        "Column": {
+          "Ident": {
+            "Name": "b",
+            "QuoteType": 1,
+            "NamePos": 331,
+            "NameEnd": 332
+          },
+          "DotIdent": null
+        },
+        "Expr": {
+          "LeftExpr": {
+            "Name": "y",
+            "QuoteType": 1,
+            "NamePos": 335,
+            "NameEnd": 336
+          },
+          "Operation": "NOT IN",
+          "RightExpr": {
+            "LeftParenPos": 344,
+            "RightParenPos": 346,
+            "Items": {
+              "ListPos": 345,
+              "ListEnd": 346,
+              "HasDistinct": false,
+              "Items": [
+                {
+                  "Expr": {
+                    "NumPos": 345,
+                    "NumEnd": 346,
+                    "Literal": "1",
+                    "Base": 10
+                  },
+                  "Alias": null
+                }
+              ]
+            },
+            "ColumnArgList": null
+          },
+          "HasGlobal": false,
+          "HasNot": false
+        }
+      }
+    ],
+    "InPartition": {
+      "PartitionPos": 351,
+      "Expr": null,
+      "ID": null,
+      "All": true,
+      "AllEnd": 364
+    },
+    "WhereExpr": {
+      "NumPos": 371,
+      "NumEnd": 372,
+      "Literal": "1",
+      "Base": 10
+    }
+  }
+]
