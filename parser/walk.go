@@ -600,6 +600,16 @@ func Walk(node Expr, fn WalkFunc) bool {
 		if !Walk(n.Cluster, fn) {
 			return false
 		}
+	case *SystemCommandExpr:
+		if !Walk(n.OnCluster, fn) {
+			return false
+		}
+		if !Walk(n.Target, fn) {
+			return false
+		}
+		if !Walk(n.Name, fn) {
+			return false
+		}
 	case *SystemDropExpr:
 		// Leaf node
 	case *UseStmt:
