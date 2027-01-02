@@ -1,0 +1,155 @@
+[
+  {
+    "ShowPos": 0,
+    "StatementEnd": 30,
+    "ShowType": "COLUMNS",
+    "Target": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 18,
+        "NameEnd": 19
+      }
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": {
+      "LiteralPos": 27,
+      "LiteralEnd": 30,
+      "Literal": "TSV"
+    },
+    "FormatIsName": true
+  },
+  {
+    "ShowPos": 32,
+    "StatementEnd": 94,
+    "ShowType": "COLUMNS",
+    "Target": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 59,
+        "NameEnd": 60
+      }
+    },
+    "Extended": true,
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": {
+      "LiteralPos": 74,
+      "LiteralEnd": 83,
+      "Literal": "out.tsv"
+    },
+    "Format": {
+      "LiteralPos": 91,
+      "LiteralEnd": 94,
+      "Literal": "CSV"
+    },
+    "FormatIsName": true
+  },
+  {
+    "ShowPos": 96,
+    "StatementEnd": 137,
+    "ShowType": "TABLES",
+    "Target": null,
+    "Database": {
+      "Name": "db",
+      "QuoteType": 1,
+      "NamePos": 113,
+      "NameEnd": 115
+    },
+    "NotLike": false,
+    "LikeType": "LIKE",
+    "LikePattern": {
+      "LiteralPos": 121,
+      "LiteralEnd": 125,
+      "Literal": "x%"
+    },
+    "Limit": null,
+    "OutFile": null,
+    "Format": {
+      "LiteralPos": 133,
+      "LiteralEnd": 137,
+      "Literal": "JSON"
+    },
+    "FormatIsName": true
+  },
+  {
+    "ShowPos": 139,
+    "StatementEnd": 178,
+    "ShowType": "CREATE TABLE",
+    "Target": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 157,
+        "NameEnd": 158
+      }
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": {
+      "LiteralPos": 166,
+      "LiteralEnd": 178,
+      "Literal": "TabSeparated"
+    },
+    "FormatIsName": true
+  },
+  {
+    "ShowPos": 180,
+    "StatementEnd": 230,
+    "ShowType": "PROCESSLIST",
+    "Target": null,
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": {
+      "LiteralPos": 210,
+      "LiteralEnd": 219,
+      "Literal": "out.tsv"
+    },
+    "Format": {
+      "LiteralPos": 227,
+      "LiteralEnd": 230,
+      "Literal": "TSV"
+    },
+    "FormatIsName": true
+  },
+  {
+    "ShowPos": 232,
+    "StatementEnd": 260,
+    "ShowType": "INDEX",
+    "Target": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 248,
+        "NameEnd": 249
+      }
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": {
+      "LiteralPos": 257,
+      "LiteralEnd": 260,
+      "Literal": "TSV"
+    },
+    "FormatIsName": true
+  }
+]

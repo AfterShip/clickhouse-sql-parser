@@ -1,0 +1,598 @@
+[
+  {
+    "ShowPos": 0,
+    "StatementEnd": 13,
+    "ShowType": "CREATE",
+    "Target": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 12,
+        "NameEnd": 13
+      }
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 15,
+    "StatementEnd": 44,
+    "ShowType": "CREATE TABLE",
+    "Target": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 43,
+        "NameEnd": 44
+      }
+    },
+    "Temporary": true,
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 46,
+    "StatementEnd": 64,
+    "ShowType": "CREATE VIEW",
+    "Target": {
+      "Database": null,
+      "Table": {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 63,
+        "NameEnd": 64
+      }
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 66,
+    "StatementEnd": 94,
+    "ShowType": "CREATE VIEW",
+    "Target": {
+      "Database": null,
+      "Table": {
+        "Name": "v",
+        "QuoteType": 1,
+        "NamePos": 93,
+        "NameEnd": 94
+      }
+    },
+    "Temporary": true,
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 96,
+    "StatementEnd": 120,
+    "ShowType": "CREATE DICTIONARY",
+    "Target": {
+      "Database": null,
+      "Table": {
+        "Name": "d",
+        "QuoteType": 1,
+        "NamePos": 119,
+        "NameEnd": 120
+      }
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 122,
+    "StatementEnd": 144,
+    "ShowType": "CREATE DATABASE",
+    "Target": null,
+    "Database": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 143,
+      "NameEnd": 144
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 146,
+    "StatementEnd": 186,
+    "ShowType": "TABLES",
+    "Target": null,
+    "Database": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 163,
+      "NameEnd": 164
+    },
+    "NotLike": true,
+    "LikeType": "LIKE",
+    "LikePattern": {
+      "LiteralPos": 174,
+      "LiteralEnd": 178,
+      "Literal": "a%"
+    },
+    "Limit": {
+      "NumPos": 185,
+      "NumEnd": 186,
+      "Literal": "5",
+      "Base": 10
+    },
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 188,
+    "StatementEnd": 221,
+    "ShowType": "TABLES",
+    "Target": null,
+    "Database": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 203,
+      "NameEnd": 204
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Where": {
+      "LeftExpr": {
+        "Name": "name",
+        "QuoteType": 1,
+        "NamePos": 211,
+        "NameEnd": 215
+      },
+      "Operation": "=",
+      "RightExpr": {
+        "LiteralPos": 218,
+        "LiteralEnd": 221,
+        "Literal": "t"
+      },
+      "HasGlobal": false,
+      "HasNot": false
+    },
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 223,
+    "StatementEnd": 249,
+    "ShowType": "TABLES",
+    "Target": null,
+    "Full": true,
+    "Temporary": true,
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 251,
+    "StatementEnd": 286,
+    "ShowType": "TABLES",
+    "Target": null,
+    "Database": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 268,
+      "NameEnd": 269
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": {
+      "LiteralPos": 283,
+      "LiteralEnd": 286,
+      "Literal": "f"
+    },
+    "Format": null
+  },
+  {
+    "ShowPos": 288,
+    "StatementEnd": 330,
+    "ShowType": "DICTIONARIES",
+    "Target": null,
+    "Database": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 311,
+      "NameEnd": 312
+    },
+    "NotLike": false,
+    "LikeType": "LIKE",
+    "LikePattern": {
+      "LiteralPos": 318,
+      "LiteralEnd": 322,
+      "Literal": "x%"
+    },
+    "Limit": {
+      "NumPos": 329,
+      "NumEnd": 330,
+      "Literal": "3",
+      "Base": 10
+    },
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 332,
+    "StatementEnd": 388,
+    "ShowType": "COLUMNS",
+    "Target": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 362,
+        "NameEnd": 363
+      }
+    },
+    "Extended": true,
+    "Full": true,
+    "Database": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 369,
+      "NameEnd": 370
+    },
+    "NotLike": false,
+    "LikeType": "LIKE",
+    "LikePattern": {
+      "LiteralPos": 376,
+      "LiteralEnd": 380,
+      "Literal": "a%"
+    },
+    "Limit": {
+      "NumPos": 387,
+      "NumEnd": 388,
+      "Literal": "1",
+      "Base": 10
+    },
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 390,
+    "StatementEnd": 428,
+    "ShowType": "FIELDS",
+    "Target": {
+      "Database": {
+        "Name": "d",
+        "QuoteType": 1,
+        "NamePos": 407,
+        "NameEnd": 408
+      },
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 409,
+        "NameEnd": 410
+      }
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Where": {
+      "LeftExpr": {
+        "Name": "field",
+        "QuoteType": 1,
+        "NamePos": 417,
+        "NameEnd": 422
+      },
+      "Operation": "=",
+      "RightExpr": {
+        "LiteralPos": 425,
+        "LiteralEnd": 428,
+        "Literal": "a"
+      },
+      "HasGlobal": false,
+      "HasNot": false
+    },
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 430,
+    "StatementEnd": 477,
+    "ShowType": "INDEXES",
+    "Target": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 448,
+        "NameEnd": 449
+      }
+    },
+    "Database": {
+      "Name": "d",
+      "QuoteType": 1,
+      "NamePos": 455,
+      "NameEnd": 456
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Where": {
+      "LeftExpr": {
+        "Name": "key_name",
+        "QuoteType": 1,
+        "NamePos": 463,
+        "NameEnd": 471
+      },
+      "Operation": "=",
+      "RightExpr": {
+        "LiteralPos": 474,
+        "LiteralEnd": 477,
+        "Literal": "a"
+      },
+      "HasGlobal": false,
+      "HasNot": false
+    },
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 479,
+    "StatementEnd": 519,
+    "ShowType": "INDICES",
+    "Target": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 497,
+        "NameEnd": 498
+      }
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Where": {
+      "LeftExpr": {
+        "Name": "key_name",
+        "QuoteType": 1,
+        "NamePos": 505,
+        "NameEnd": 513
+      },
+      "Operation": "=",
+      "RightExpr": {
+        "LiteralPos": 516,
+        "LiteralEnd": 519,
+        "Literal": "a"
+      },
+      "HasGlobal": false,
+      "HasNot": false
+    },
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 521,
+    "StatementEnd": 546,
+    "ShowType": "KEYS",
+    "Target": {
+      "Database": null,
+      "Table": {
+        "Name": "t",
+        "QuoteType": 1,
+        "NamePos": 545,
+        "NameEnd": 546
+      }
+    },
+    "Extended": true,
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 548,
+    "StatementEnd": 564,
+    "ShowType": "PROCESSLIST",
+    "Target": null,
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 566,
+    "StatementEnd": 599,
+    "ShowType": "PROCESSLIST",
+    "Target": null,
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": {
+      "LiteralPos": 596,
+      "LiteralEnd": 599,
+      "Literal": "f"
+    },
+    "Format": null
+  },
+  {
+    "ShowPos": 601,
+    "StatementEnd": 613,
+    "ShowType": "ENGINES",
+    "Target": null,
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 615,
+    "StatementEnd": 630,
+    "ShowType": "PRIVILEGES",
+    "Target": null,
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 632,
+    "StatementEnd": 667,
+    "ShowType": "CLUSTERS",
+    "Target": null,
+    "NotLike": true,
+    "LikeType": "LIKE",
+    "LikePattern": {
+      "LiteralPos": 655,
+      "LiteralEnd": 659,
+      "Literal": "a%"
+    },
+    "Limit": {
+      "NumPos": 666,
+      "NumEnd": 667,
+      "Literal": "1",
+      "Base": 10
+    },
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 669,
+    "StatementEnd": 685,
+    "ShowType": "CLUSTER",
+    "Target": null,
+    "ClusterName": {
+      "LiteralPos": 682,
+      "LiteralEnd": 685,
+      "Literal": "c"
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 687,
+    "StatementEnd": 701,
+    "ShowType": "CLUSTER",
+    "Target": null,
+    "ClusterName": {
+      "Name": "c",
+      "QuoteType": 1,
+      "NamePos": 700,
+      "NameEnd": 701
+    },
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 703,
+    "StatementEnd": 722,
+    "ShowType": "DATABASES",
+    "Target": null,
+    "Full": true,
+    "NotLike": false,
+    "LikeType": "",
+    "LikePattern": null,
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 724,
+    "StatementEnd": 758,
+    "ShowType": "SETTINGS",
+    "Target": null,
+    "Changed": true,
+    "NotLike": false,
+    "LikeType": "ILIKE",
+    "LikePattern": {
+      "LiteralPos": 752,
+      "LiteralEnd": 758,
+      "Literal": "max%"
+    },
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 760,
+    "StatementEnd": 790,
+    "ShowType": "MERGES",
+    "Target": null,
+    "NotLike": false,
+    "LikeType": "ILIKE",
+    "LikePattern": {
+      "LiteralPos": 778,
+      "LiteralEnd": 782,
+      "Literal": "a%"
+    },
+    "Limit": {
+      "NumPos": 789,
+      "NumEnd": 790,
+      "Literal": "5",
+      "Base": 10
+    },
+    "OutFile": null,
+    "Format": null
+  },
+  {
+    "ShowPos": 792,
+    "StatementEnd": 817,
+    "ShowType": "FUNCTIONS",
+    "Target": null,
+    "NotLike": false,
+    "LikeType": "ILIKE",
+    "LikePattern": {
+      "LiteralPos": 813,
+      "LiteralEnd": 817,
+      "Literal": "a%"
+    },
+    "Limit": null,
+    "OutFile": null,
+    "Format": null
+  }
+]

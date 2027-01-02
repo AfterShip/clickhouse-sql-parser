@@ -1,6 +1,7 @@
 package parser
 
 const (
+	KeywordAccess       = "ACCESS"
 	KeywordAdd          = "ADD"
 	KeywordAdmin        = "ADMIN"
 	KeywordAfter        = "AFTER"
@@ -27,9 +28,11 @@ const (
 	KeywordCache        = "CACHE"
 	KeywordCase         = "CASE"
 	KeywordCast         = "CAST"
+	KeywordChanged      = "CHANGED"
 	KeywordCheck        = "CHECK"
 	KeywordClear        = "CLEAR"
 	KeywordCluster      = "CLUSTER"
+	KeywordClusters     = "CLUSTERS"
 	KeywordCodec        = "CODEC"
 	KeywordCollate      = "COLLATE"
 	KeywordCollection   = "COLLECTION"
@@ -71,6 +74,7 @@ const (
 	KeywordEmpty        = "EMPTY"
 	KeywordEnd          = "END"
 	KeywordEngine       = "ENGINE"
+	KeywordEngines      = "ENGINES"
 	KeywordEstimate     = "ESTIMATE"
 	KeywordEvents       = "EVENTS"
 	KeywordEvery        = "EVERY"
@@ -78,9 +82,11 @@ const (
 	KeywordExists       = "EXISTS"
 	KeywordExplain      = "EXPLAIN"
 	KeywordExpression   = "EXPRESSION"
+	KeywordExtended     = "EXTENDED"
 	KeywordExtract      = "EXTRACT"
 	KeywordFalse        = "FALSE"
 	KeywordFetches      = "FETCHES"
+	KeywordFields       = "FIELDS"
 	KeywordFileSystem   = "FILESYSTEM"
 	KeywordFill         = "FILL"
 	KeywordFinal        = "FINAL"
@@ -110,6 +116,8 @@ const (
 	KeywordIlike        = "ILIKE"
 	KeywordIn           = "IN"
 	KeywordIndex        = "INDEX"
+	KeywordIndexes      = "INDEXES"
+	KeywordIndices      = "INDICES"
 	KeywordInf          = "INF"
 	KeywordInjective    = "INJECTIVE"
 	KeywordInner        = "INNER"
@@ -124,6 +132,7 @@ const (
 	KeywordJoin         = "JOIN"
 	KeywordJSON         = "JSON"
 	KeywordKey          = "KEY"
+	KeywordKeys         = "KEYS"
 	KeywordKill         = "KILL"
 	KeywordKerberos     = "KERBEROS"
 	KeywordLast         = "LAST"
@@ -180,6 +189,8 @@ const (
 	KeywordPolicy       = "POLICY"
 	KeywordPolicies     = "POLICIES"
 	KeywordPermissive   = "PERMISSIVE"
+	KeywordPrivileges   = "PRIVILEGES"
+	KeywordProcesslist  = "PROCESSLIST"
 	KeywordResource     = "RESOURCE"
 	KeywordRestrictive  = "RESTRICTIVE"
 	KeywordPopulate     = "POPULATE"
@@ -394,6 +405,7 @@ var reservedKeywords = NewSet(
 )
 
 var keywords = NewSet(
+	KeywordAccess,
 	KeywordAdd,
 	KeywordAdmin,
 	KeywordAfter,
@@ -420,9 +432,11 @@ var keywords = NewSet(
 	KeywordCache,
 	KeywordCase,
 	KeywordCast,
+	KeywordChanged,
 	KeywordCheck,
 	KeywordClear,
 	KeywordCluster,
+	KeywordClusters,
 	KeywordCodec,
 	KeywordCollate,
 	KeywordCollection,
@@ -463,6 +477,7 @@ var keywords = NewSet(
 	KeywordElse,
 	KeywordEnd,
 	KeywordEngine,
+	KeywordEngines,
 	KeywordEstimate,
 	KeywordEmbedded,
 	KeywordEmpty,
@@ -472,9 +487,11 @@ var keywords = NewSet(
 	KeywordExists,
 	KeywordExplain,
 	KeywordExpression,
+	KeywordExtended,
 	KeywordExtract,
 	KeywordFalse,
 	KeywordFetches,
+	KeywordFields,
 	KeywordFileSystem,
 	KeywordFill,
 	KeywordFinal,
@@ -504,6 +521,8 @@ var keywords = NewSet(
 	KeywordIlike,
 	KeywordIn,
 	KeywordIndex,
+	KeywordIndexes,
+	KeywordIndices,
 	KeywordInf,
 	KeywordInjective,
 	KeywordInner,
@@ -518,6 +537,7 @@ var keywords = NewSet(
 	KeywordJoin,
 	KeywordJSON,
 	KeywordKey,
+	KeywordKeys,
 	KeywordKill,
 	KeywordKerberos,
 	KeywordLast,
@@ -574,6 +594,8 @@ var keywords = NewSet(
 	KeywordPolicy,
 	KeywordPolicies,
 	KeywordPermissive,
+	KeywordPrivileges,
+	KeywordProcesslist,
 	KeywordResource,
 	KeywordRestrictive,
 	KeywordPopulate,

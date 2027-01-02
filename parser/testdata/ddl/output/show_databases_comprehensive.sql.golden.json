@@ -1,7 +1,7 @@
 [
   {
     "ShowPos": 0,
-    "StatementEnd": 81,
+    "StatementEnd": 80,
     "ShowType": "DATABASES",
     "Target": null,
     "NotLike": false,
@@ -26,6 +26,7 @@
       "LiteralPos": 76,
       "LiteralEnd": 80,
       "Literal": "JSON"
-    }
+    },
+    "FormatIsName": true
   }
 ]
